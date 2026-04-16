@@ -1,0 +1,220 @@
+{
+  "source": "ATP 3-09.50, The Field Artillery Cannon Battery, May 2016",
+  "description": "Battery-level employment data for AI FDO/FCO engine — organization by BCT type, positioning constraints, displacement criteria, survivability, and operational limitations",
+
+  "organizationByBCT": {
+    "ABCT": {
+      "name": "Armored Brigade Combat Team",
+      "battalion": "3 batteries of M109-series SP 155mm howitzers",
+      "guns_per_battery": 6,
+      "total_howitzers": 18,
+      "system": "M109A6/A7"
+    },
+    "IBCT": {
+      "name": "Infantry Brigade Combat Team",
+      "battalion": "2 batteries of M119-series towed 105mm + 1 battery of M777-series towed 155mm",
+      "guns_per_battery": 6,
+      "total_howitzers": 18,
+      "systems": ["M119A3", "M777A2"],
+      "exception": "Selected airborne units may have only 1 battery M119 + 1 battery M777, or a single battery of M119"
+    },
+    "SBCT": {
+      "name": "Stryker Brigade Combat Team",
+      "battalion": "3 batteries of M777-series towed 155mm howitzers",
+      "guns_per_battery": 6,
+      "total_howitzers": 18,
+      "system": "M777A2"
+    },
+    "ARNG_FA_BDE": {
+      "name": "Army National Guard Field Artillery Brigade",
+      "battalion": "Typically 3 x 4-gun firing batteries (vs 6-gun in active component)",
+      "guns_per_battery": 4,
+      "total_howitzers": 12
+    }
+  },
+
+  "howAmmoRangeTable": {
+    "description": "Consolidated howitzer ammunition and range capabilities from Table 1-1",
+    "M119": {
+      "caliber": "105mm",
+      "ranges": {
+        "HE_charge7_m": 11500,
+        "HE_charge8_m": 14000,
+        "RAP_m": 19500
+      },
+      "rateOfFire": {
+        "sustained": "3 rpm for 30 minutes",
+        "maximum": "8 rpm for 3 minutes"
+      }
+    },
+    "M109A5": {
+      "caliber": "155mm",
+      "ranges": {
+        "HE_zone7_m": 18000,
+        "HE_zone8_or_MACS5_m": 22000,
+        "RAP_zone8_or_MACS5_m": 30000
+      },
+      "rateOfFire": {
+        "sustained_zones1to7": "1 rpm",
+        "sustained_zone8": "1 rd every 3 min after initial burst",
+        "maximum": "4 rpm for 2 minutes"
+      },
+      "notes": "Excalibur NOT authorized for M109A5"
+    },
+    "M109A6": {
+      "caliber": "155mm",
+      "ranges": {
+        "HE_zone7_m": 18000,
+        "HE_zone8_or_MACS5_m": 22000,
+        "Excalibur_XM982_MACS4_m": 25300,
+        "Excalibur_M982_M982A1_MACS5_m": 37500,
+        "PGK_M795_zone8_or_MACS5_m": 22000,
+        "RAP_zone8_or_MACS5_m": 30000
+      },
+      "rateOfFire": {
+        "sustained_zones3to7": "1 rpm",
+        "sustained_zone8": "1 rpm for 60 min, then limited by tube temp sensor",
+        "maximum": "4 rpm for 2 minutes"
+      }
+    },
+    "M777": {
+      "caliber": "155mm",
+      "ranges": {
+        "HE_M4_charge7_white_m": 14800,
+        "HE_M119_zone8_or_MACS5_m": 24000,
+        "Excalibur_XM982_MACS4_m": 25400,
+        "Excalibur_M982_M982A1_MACS5_m": 37700,
+        "PGK_M549A1_RAP_zones7_8_MACS5_m": 27000,
+        "RAP_zone8_or_MACS5_m": 30000
+      },
+      "rateOfFire": {
+        "sustained": "2 rpm in accordance with thermal warning device",
+        "maximum": "4 rpm for 2 minutes"
+      }
+    },
+    "commonAmmunition": ["HE", "HC Smoke", "WP", "Illumination", "APICM", "DPICM", "M825 Smoke", "SCATMINE", "Excalibur"],
+    "commonFuzes": ["PD", "VT", "MT", "ET", "MTSQ", "Delay", "PGK"]
+  },
+
+  "employmentMethods": {
+    "battery": {
+      "description": "All howitzers operate from one centralized location. Maximum defensibility. One POC acts as battery FDC, other as BOC.",
+      "advantages": ["Maximum mutual support", "Easiest to defend", "Simplified C2"],
+      "disadvantages": ["Vulnerable to single counterfire strike", "Largest signature"]
+    },
+    "platoon": {
+      "description": "Firing platoons operate independently in separate locations. Each POC controls its howitzers. Standard operating method.",
+      "advantages": ["Dispersed against counterfire", "Independent operations capability"],
+      "disadvantages": ["Harder to mass fires", "Increased C2 complexity"]
+    },
+    "pairs_or_groups": {
+      "description": "Consider when counterfire threat is high and ground attack threat is low.",
+      "advantages": ["Maximum dispersion", "Hardest to target with counterfire"],
+      "disadvantages": ["Most difficult C2", "Reduced mutual support"]
+    },
+    "single_section": {
+      "description": "Least preferred method. Section is isolated and must provide own defense. Used only for special missions.",
+      "positioningOptions": {
+        "mated": "Howitzer close to prime mover — standard method, allows rapid displacement",
+        "separated": "Howitzer at distance from prime mover — special circumstances only",
+        "overwatch": "Prime mover a short distance away providing early warning and covering fires"
+      }
+    }
+  },
+
+  "survivability": {
+    "movementDistance": "300-500 meters removes the platoon or howitzers from the target footprint of most threat artillery systems",
+    "counterfire": "Indirect fire is the GREATEST threat to field artillery. Defense is dispersion + hardening + survivability moves.",
+    "displacementCriteria": {
+      "description": "Battery commander sets displacement criteria in the TSOP. FDC controls movement.",
+      "controlMethods": {
+        "centralized": "FDC directly controls all howitzer movement. Best for limited terrain or inexperienced crews.",
+        "decentralized": "Howitzers move at discretion of senior section chief within assigned firing areas. Harder to track."
+      },
+      "trackingTools": ["Howitzer tracking chart", "Howitzer position chart"]
+    },
+    "threats_priority": [
+      "Indirect fire (counterfire) — greatest threat",
+      "Armored/mechanized ground attack — displace to alternate position, avoid direct confrontation",
+      "Air attack — remain undetected; if detected, mass fire from crew-served weapons",
+      "Dismounted attack — engage outside perimeter, use Killer Junior missions on approaches",
+      "CBRN — avoidance first, protection second"
+    ]
+  },
+
+  "fdcResponsibilities": {
+    "description": "FDC key responsibilities from ATP 3-09.50 para 2-22 through 2-24",
+    "tasks": [
+      "AFATDS computer database management",
+      "Establish internal fire direction networks",
+      "Control movement of howitzers including survivability moves",
+      "Review fire missions for safety violations (FSCMs, intervening crests)",
+      "Perform tactical and, if required, technical fire direction",
+      "Validate use of precision munitions based on commander's guidance"
+    ],
+    "missionReview": {
+      "description": "FDC leaders quickly review each mission as received to ensure it is safe to fire and does not violate maneuver boundaries, restrictive FSCMs, or intervening crests. Then transmits to howitzers for individual data computation.",
+      "checkItems": [
+        "Maneuver boundary violations",
+        "Restrictive FSCM violations (NFA, RFL, etc.)",
+        "Intervening crest clearance",
+        "Safety T compliance",
+        "Precision munition authorization per commander's guidance"
+      ]
+    }
+  },
+
+  "positioningCriteria": {
+    "counterfire_threat": "Position areas must support maximum dispersion and hardening",
+    "ground_attack_threat": [
+      "Not located on platoon-size or larger avenues of approach",
+      "Observation posts for early warning",
+      "Supplemental positions for direct fire and tank-killer teams",
+      "Adequate defilade and terrain masking"
+    ],
+    "fdcPosition": "Outside the firing area to reduce detection. Position to communicate with higher HQ and howitzers. Does not routinely move — relies on cover and concealment.",
+    "deadSpace": "Areas that cannot be hit by indirect fire due to terrain masking. Battery defense diagram must identify dead space and assign Killer Junior targets to cover approaches through dead space."
+  },
+
+  "aiConstraintRules": {
+    "description": "Rules the AI FDO engine should enforce based on ATP 3-09.50",
+    "rules": [
+      {
+        "id": "BC-001",
+        "name": "Range check per weapon system and charge",
+        "condition": "Target range must fall within min/max range for the assigned system and available charges",
+        "pushback": "[Callsign], CANNOT COMPLY. Target at [range]m is beyond maximum range of [max_range]m for [system] at Charge [X]. Recommend [alternative]."
+      },
+      {
+        "id": "BC-002",
+        "name": "Ammunition authorization check",
+        "condition": "Precision munitions (Excalibur, PGK, Copperhead) require commander's guidance authorization. Excalibur not authorized on M109A5.",
+        "pushback": "[Callsign], CANNOT COMPLY. Excalibur/PGK not authorized per commander's guidance. Recommend HE with fuze [X]."
+      },
+      {
+        "id": "BC-003",
+        "name": "Rate of fire sustainment",
+        "condition": "Battery has exceeded max burst rate duration. Must throttle to sustained rate.",
+        "pushback": "[Callsign], rate of fire limited to sustained rate. Expect [X] rpm until barrel temperature permits increased rate."
+      },
+      {
+        "id": "BC-004",
+        "name": "Survivability move in progress",
+        "condition": "One or more howitzers are displacing for survivability. Reduced firing capability.",
+        "pushback": "[Callsign], [X] guns currently displacing. [Y] guns available to fire. Expect full capability in [Z] minutes."
+      },
+      {
+        "id": "BC-005",
+        "name": "FSCM violation",
+        "condition": "Target location falls within a restrictive FSCM (NFA, RFL) or outside a permissive FSCM (CFL, FSCL)",
+        "pushback": "[Callsign], CANNOT COMPLY. Target is within [FSCM type] [designation]. Clearance from [approving authority] required before firing."
+      },
+      {
+        "id": "BC-006",
+        "name": "Degraded battery status",
+        "condition": "One or more howitzers are degraded (digital system failure, mechanical issue)",
+        "pushback": "[Callsign], [X] guns operational, [Y] guns degraded. Mission will be fired with [X]-gun battery. Adjust expectations for volume of fire."
+      }
+    ]
+  }
+}

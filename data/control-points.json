@@ -1,0 +1,47 @@
+[
+  {
+    "id": "CP-IP",
+    "name": "Initial Point",
+    "abbreviation": "IP",
+    "type": "CONTROL_POINT",
+    "description": "A well-defined point used as a starting point for the run-in to the target. FW aircraft typically use IPs at 10-20nm from the target.",
+    "coordinates": "Named point or grid coordinate",
+    "impactOnCAS": "Line 1 of 9-line. Starting point for attack geometry. IP-to-target heading = Line 2. IP-to-target distance = Line 3 (in nm for FW)."
+  },
+  {
+    "id": "CP-BP",
+    "name": "Battle Position",
+    "abbreviation": "BP",
+    "type": "CONTROL_POINT",
+    "description": "Position from which RW aircraft launch attacks. BP-to-target distance in meters. Can be hasty (grid + size).",
+    "coordinates": "Named point, grid, or 'hasty BP center grid [grid], [size]'",
+    "impactOnCAS": "Line 1 of 9-line for RW. BP-to-target heading = Line 2. BP-to-target distance = Line 3 (in meters for RW). RW needs 'approval out of BP' restriction."
+  },
+  {
+    "id": "CP-CP",
+    "name": "Contact/Control Point",
+    "abbreviation": "CP",
+    "type": "CONTROL_POINT",
+    "description": "Point at which aircraft contacts the controlling agency or enters the operating area.",
+    "coordinates": "Named point or grid",
+    "impactOnCAS": "Used for initial routing. ASOC/DASC sends aircraft to CP where they contact JTAC."
+  },
+  {
+    "id": "CP-HA",
+    "name": "Holding Area",
+    "abbreviation": "HA",
+    "type": "CONTROL_POINT",
+    "description": "Area where aircraft orbit awaiting tasking. Assigned altitude block.",
+    "coordinates": "Named area or grid with altitude block",
+    "impactOnCAS": "Aircraft holds here after routing/check-in while JTAC develops attack plan. Multiple aircraft may hold at different altitudes in same area (stacking)."
+  },
+  {
+    "id": "CP-EGRESS",
+    "name": "Egress Point/Direction",
+    "abbreviation": "EGRESS",
+    "type": "CONTROL_POINT",
+    "description": "Direction and/or point aircraft uses to exit the target area after attack.",
+    "coordinates": "Cardinal direction + control point name + altitude",
+    "impactOnCAS": "Line 9 of 9-line. Should be deconflicted from threats, other aircraft, and friendly positions."
+  }
+]

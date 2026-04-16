@@ -1,0 +1,502 @@
+[
+  {
+    "platform": "FA-18E",
+    "designation": "F/A-18E Super Hornet",
+    "category": "FW",
+    "maxSpeedKtas": 1034,
+    "casSpeedKtas": 400,
+    "combatRadiusNm": 390,
+    "internalFuelLbs": 14400,
+    "externalFuelLbs": 16380,
+    "fuelBurnLbsPerHr": 5000,
+    "casAltitudeLow": 500,
+    "casAltitudeHigh": 25000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GBU-12",
+        "quantity": 2,
+        "laserCode": "1688",
+        "fuzing": "instantaneous"
+      },
+      {
+        "weaponId": "GBU-38",
+        "quantity": 2,
+        "fuzing": "instantaneous"
+      },
+      {
+        "weaponId": "M61A2",
+        "quantity": 578
+      }
+    ],
+    "sensors": [
+      "ATFLIR (AN/ASQ-228)",
+      "APG-79 AESA Radar"
+    ],
+    "capabilities": [
+      "CAT II coordinate generation",
+      "VDL",
+      "Link-16 (Timber)",
+      "DACAS",
+      "self-lase",
+      "buddy lase"
+    ],
+    "orbitPatterns": [
+      "racetrack",
+      "figure-8",
+      "wheel"
+    ],
+    "notes": "Primary Phase 1 platform. ATFLIR enables target correlation at range. Can self-designate for LGBs. VDL provides FMV downlink to JTAC. CAT II TLE for JDAM coordinate generation.",
+    "phase": 1
+  },
+  {
+    "platform": "FA-18F",
+    "designation": "F/A-18F Super Hornet",
+    "category": "FW",
+    "maxSpeedKtas": 1034,
+    "casSpeedKtas": 400,
+    "combatRadiusNm": 390,
+    "internalFuelLbs": 13550,
+    "externalFuelLbs": 16380,
+    "fuelBurnLbsPerHr": 5000,
+    "casAltitudeLow": 500,
+    "casAltitudeHigh": 25000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GBU-12",
+        "quantity": 2,
+        "laserCode": "1688",
+        "fuzing": "instantaneous"
+      },
+      {
+        "weaponId": "GBU-38",
+        "quantity": 2,
+        "fuzing": "instantaneous"
+      },
+      {
+        "weaponId": "M61A2",
+        "quantity": 578
+      }
+    ],
+    "sensors": [
+      "ATFLIR (AN/ASQ-228)",
+      "APG-79 AESA Radar"
+    ],
+    "capabilities": [
+      "CAT II coordinate generation",
+      "VDL",
+      "Link-16 (Timber)",
+      "DACAS",
+      "self-lase",
+      "buddy lase",
+      "FAC(A)-capable"
+    ],
+    "orbitPatterns": [
+      "racetrack",
+      "figure-8",
+      "wheel"
+    ],
+    "notes": "Two-seat variant. WSO can manage sensors while pilot flies. FAC(A) capable. Same performance as E model.",
+    "phase": 1
+  },
+  {
+    "platform": "A-10C",
+    "designation": "A-10C Thunderbolt II",
+    "category": "FW",
+    "maxSpeedKtas": 381,
+    "casSpeedKtas": 300,
+    "combatRadiusNm": 250,
+    "internalFuelLbs": 10700,
+    "externalFuelLbs": 7200,
+    "fuelBurnLbsPerHr": 3500,
+    "casAltitudeLow": 100,
+    "casAltitudeHigh": 20000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GAU-8",
+        "quantity": 1174
+      },
+      {
+        "weaponId": "AGM-65D",
+        "quantity": 4
+      },
+      {
+        "weaponId": "GBU-12",
+        "quantity": 2,
+        "laserCode": "1688"
+      },
+      {
+        "weaponId": "Mk-82",
+        "quantity": 4
+      }
+    ],
+    "sensors": [
+      "AN/AAQ-28(V)4 LITENING AT targeting pod",
+      "Sniper XR targeting pod (alternate)"
+    ],
+    "capabilities": [
+      "Sniper/Litening pod",
+      "self-lase",
+      "VDL",
+      "Link-16",
+      "DACAS",
+      "long loiter",
+      "FAC(A)-capable",
+      "NVG-compatible cockpit",
+      "HMCS",
+      "austere field operations"
+    ],
+    "orbitPatterns": [
+      "racetrack",
+      "figure-8",
+      "pop-up"
+    ],
+    "notes": "Primary CAS platform. 30mm GAU-8/A Avenger cannon (3,900 rpm). 11 hardpoints, 16,000 lb external payload. Extended loiter time. Low altitude operations under 1,000ft ceilings/1.5mi vis. 1,200 lb titanium cockpit armor. Can operate from austere forward bases. Up to 16,000 lbs mixed ordnance including Mk-82/84, AGM-65 Maverick, LGBs, JDAMs, SDB, laser-guided rockets, AIM-9 Sidewinder.",
+    "phase": 3
+  },
+  {
+    "platform": "MQ-9",
+    "designation": "MQ-9A Reaper",
+    "category": "UAV",
+    "maxSpeedKtas": 240,
+    "casSpeedKtas": 150,
+    "combatRadiusNm": 1000,
+    "internalFuelLbs": 3000,
+    "externalFuelLbs": 2600,
+    "fuelBurnLbsPerHr": 200,
+    "casAltitudeLow": 5000,
+    "casAltitudeHigh": 50000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GBU-12",
+        "quantity": 2,
+        "laserCode": "1688"
+      },
+      {
+        "weaponId": "AGM-114K",
+        "quantity": 4,
+        "laserCode": "1688"
+      }
+    ],
+    "sensors": [
+      "MTS-B Multi-Spectral Targeting System (EO/IR/laser designator/laser illuminator)",
+      "Lynx SAR/GMTI"
+    ],
+    "capabilities": [
+      "Extended loiter (14-27+ hrs armed, 42 hrs with external tanks)",
+      "LTD/laser designator",
+      "IR pointer",
+      "VDL (FMV downlink)",
+      "Link-16",
+      "DACAS",
+      "high off-boresight Hellfire (LOAL capable)",
+      "buddy lase",
+      "SATCOM BLOS control",
+      "SAR for JDAM targeting"
+    ],
+    "orbitPatterns": [
+      "wheel",
+      "figure-8",
+      "racetrack"
+    ],
+    "notes": "Slow speed (150-240 kts) means standard IP matrix too far. Orbits over target area. Wheel orbit 2.5-4.5nm ground range per JP 3-09.3. Communications delay ~1.2 seconds via SATCOM. 6 stores pylons: inboard 1,500 lb each, mid-wing 600 lb each, outer 200 lb each. Typical armed config: 4x AGM-114 Hellfire + 2x GBU-12 or 2x GBU-38. Crew: pilot + sensor operator in GCS. USAF primary hunter-killer UAV.",
+    "phase": 3
+  },
+  {
+    "platform": "AC-130J",
+    "designation": "AC-130J Ghostrider",
+    "category": "GUNSHIP",
+    "maxSpeedKtas": 300,
+    "casSpeedKtas": 200,
+    "combatRadiusNm": 500,
+    "internalFuelLbs": 40000,
+    "externalFuelLbs": 0,
+    "fuelBurnLbsPerHr": 6000,
+    "casAltitudeLow": 5000,
+    "casAltitudeHigh": 25000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GAU-23",
+        "quantity": 3000
+      },
+      {
+        "weaponId": "M102-105mm",
+        "quantity": 100
+      },
+      {
+        "weaponId": "GBU-39",
+        "quantity": 10
+      },
+      {
+        "weaponId": "AGM-176",
+        "quantity": 6
+      }
+    ],
+    "sensors": [
+      "Multiple EO/IR sensors",
+      "Radar",
+      "All-weather engagement"
+    ],
+    "capabilities": [
+      "Precision fires",
+      "Extended loiter",
+      "Through-weather engagement (H/U variants)",
+      "SOF gunship CFF format",
+      "Does not require CLEARED HOT"
+    ],
+    "orbitPatterns": [
+      "wheel"
+    ],
+    "notes": "Uses SOF Gunship Call for Fire (5-line) format per Figure III-32. Does not usually require type of TAC, CLEARED HOT, or JTAC to control fires. If JTAC on scene, works directly with them.",
+    "phase": 3
+  },
+  {
+    "platform": "F-15E",
+    "designation": "F-15E Strike Eagle",
+    "category": "FW",
+    "maxSpeedKtas": 1434,
+    "casSpeedKtas": 450,
+    "combatRadiusNm": 790,
+    "internalFuelLbs": 12915,
+    "externalFuelLbs": 21247,
+    "fuelBurnLbsPerHr": 8000,
+    "casAltitudeLow": 200,
+    "casAltitudeHigh": 30000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GBU-12",
+        "quantity": 4,
+        "laserCode": "1688",
+        "fuzing": "instantaneous"
+      },
+      {
+        "weaponId": "GBU-38",
+        "quantity": 4,
+        "fuzing": "instantaneous"
+      },
+      {
+        "weaponId": "M61A1",
+        "quantity": 500
+      }
+    ],
+    "sensors": [
+      "APG-82(V)1 AESA Radar",
+      "LANTIRN/Sniper/Litening targeting pod",
+      "IRST21"
+    ],
+    "capabilities": [
+      "CAT II coordinate generation",
+      "VDL",
+      "Link-16 (Timber)",
+      "DACAS",
+      "self-lase",
+      "buddy lase",
+      "all-weather day/night",
+      "auto terrain-following",
+      "CFTs for extended range",
+      "9G capable"
+    ],
+    "orbitPatterns": [
+      "racetrack",
+      "figure-8",
+      "wheel"
+    ],
+    "notes": "Two-seat dual-role fighter. Pilot + WSO. 23,000 lb external payload capacity across CFT hardpoints, wing pylons, fuselage stations. CFTs are non-jettisionable — permanently mounted. Can carry most weapons in USAF inventory. LANTIRN/Sniper/Litening enables self-designation for LGBs. Typical CAS config: 3x 2,000 lb JDAM + 3x 500 lb JDAM + 2x 500 lb Paveway + gun. FAC(A) capable from F-model.",
+    "phase": 3
+  },
+  {
+    "platform": "F-16C",
+    "designation": "F-16C Viper",
+    "category": "FW",
+    "maxSpeedKtas": 1176,
+    "casSpeedKtas": 400,
+    "combatRadiusNm": 360,
+    "internalFuelLbs": 7000,
+    "externalFuelLbs": 8000,
+    "fuelBurnLbsPerHr": 6000,
+    "casAltitudeLow": 200,
+    "casAltitudeHigh": 25000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GBU-12",
+        "quantity": 2,
+        "laserCode": "1688",
+        "fuzing": "instantaneous"
+      },
+      {
+        "weaponId": "GBU-38",
+        "quantity": 2,
+        "fuzing": "instantaneous"
+      },
+      {
+        "weaponId": "M61A1",
+        "quantity": 511
+      }
+    ],
+    "sensors": [
+      "APG-68(V)9 radar (or APG-83 AESA on Block 70/V)",
+      "Sniper XR/Litening targeting pod",
+      "HTS (HARM Targeting System)"
+    ],
+    "capabilities": [
+      "CAT II coordinate generation",
+      "VDL",
+      "Link-16 (Timber)",
+      "DACAS",
+      "self-lase",
+      "SEAD/DEAD (AGM-88 HARM)",
+      "HMCS",
+      "NVG-compatible cockpit",
+      "9G capable"
+    ],
+    "orbitPatterns": [
+      "racetrack",
+      "figure-8",
+      "wheel"
+    ],
+    "notes": "Single-seat multirole. 11 hardpoints (2 wingtip, 6 underwing, 2 underfuselage, 1 centerline). 17,000 lb max external. M61A1 20mm 511 rounds. Sniper XR/Litening enables self-designation for LGBs. Popular CAS platform. Block 50/52 includes HARM Targeting System for SEAD. Can carry most USAF air-to-ground munitions including JDAM, Paveway, Maverick, SDB, JSOW.",
+    "phase": 3
+  },
+  {
+    "platform": "AH-64E",
+    "designation": "AH-64E Apache Guardian",
+    "category": "RW",
+    "maxSpeedKtas": 164,
+    "casSpeedKtas": 126,
+    "combatRadiusNm": 150,
+    "internalFuelLbs": 2630,
+    "externalFuelLbs": 3220,
+    "fuelBurnLbsPerHr": 800,
+    "casAltitudeLow": 0,
+    "casAltitudeHigh": 15000,
+    "defaultLoadout": [
+      {
+        "weaponId": "AGM-114K",
+        "quantity": 16
+      },
+      {
+        "weaponId": "M230-30mm",
+        "quantity": 1200
+      },
+      {
+        "weaponId": "Hydra-70",
+        "quantity": 38
+      }
+    ],
+    "sensors": [
+      "MTADS/PNVS (Modernized Target Acquisition Designation Sight/Pilot Night Vision Sensor)",
+      "AN/APG-78 Longbow FCR (optional mast-mounted)",
+      "FLIR"
+    ],
+    "capabilities": [
+      "LRF/D (Laser Range Finder/Designator)",
+      "MUMT-X (Manned-Unmanned Teaming)",
+      "Link-16",
+      "self-lase",
+      "buddy lase",
+      "NOE flight",
+      "Longbow radar",
+      "UAV control",
+      "overwater capable",
+      "LOAL Hellfire"
+    ],
+    "orbitPatterns": [
+      "battle position",
+      "running fire",
+      "diving fire",
+      "NOE mask/unmask"
+    ],
+    "notes": "Tandem-seat attack helicopter: pilot (rear) + CPG co-pilot/gunner (front). 4 hardpoints on stub wings. M230 30mm chain gun (1,200 rounds, ~625 rpm). Up to 16x AGM-114 Hellfire (range 8,000m+) OR 76x Hydra 70 rockets OR mix. 2,500 lb steel armor. Endurance 2.5-3.5 hrs. ERFS tanks trade 4 Hellfires each for extended range. T700-GE-701D engines (2,000 shp each). CAS procedures differ from FW — uses Battle Positions (BPs), running/diving fire, mask/unmask. Uses 5-line CAS brief format for RW.",
+    "phase": 3
+  },
+  {
+    "platform": "UH-1Y",
+    "designation": "UH-1Y Venom",
+    "category": "RW",
+    "maxSpeedKtas": 164,
+    "casSpeedKtas": 135,
+    "combatRadiusNm": 129,
+    "internalFuelLbs": 2340,
+    "externalFuelLbs": 1210,
+    "fuelBurnLbsPerHr": 700,
+    "casAltitudeLow": 0,
+    "casAltitudeHigh": 15000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GAU-17A",
+        "quantity": 3000
+      },
+      {
+        "weaponId": "Hydra-70",
+        "quantity": 14
+      }
+    ],
+    "sensors": [
+      "FLIR (forward-looking infrared)",
+      "NVG-compatible glass cockpit",
+      "EGI (embedded GPS/INS)"
+    ],
+    "capabilities": [
+      "Troop transport (8 combat-equipped)",
+      "CASEVAC (6 litters)",
+      "door guns (M240D/GAU-16/GAU-21/GAU-17A)",
+      "Hydra 70 rockets on external hardpoints",
+      "NVG ops",
+      "85% parts commonality with AH-1Z",
+      "command & control",
+      "armed escort",
+      "Intrepid Tiger II EW pod"
+    ],
+    "orbitPatterns": [
+      "orbit",
+      "escort pattern",
+      "holding area"
+    ],
+    "notes": "USMC light utility helicopter. Crew: pilot, copilot, crew chief, gunner + 8 troops. Two external weapon hardpoints for rocket pods or gun pods. Door-mounted weapons: GAU-17A minigun, GAU-21 .50 cal, M240D 7.62mm. 4-blade composite rotor (23mm tolerant). Paired with AH-1Z Viper in HMLA squadrons. Primary roles: command & control, assault support, CASEVAC, armed escort. Can be configured as light gunship. Endurance 3+ hours. 125% greater payload than UH-1N predecessor.",
+    "phase": 3
+  },
+  {
+    "platform": "MH-60S",
+    "designation": "MH-60S Knighthawk",
+    "category": "RW",
+    "maxSpeedKtas": 180,
+    "casSpeedKtas": 140,
+    "combatRadiusNm": 245,
+    "internalFuelLbs": 2350,
+    "externalFuelLbs": 1800,
+    "fuelBurnLbsPerHr": 750,
+    "casAltitudeLow": 0,
+    "casAltitudeHigh": 15000,
+    "defaultLoadout": [
+      {
+        "weaponId": "GAU-17A",
+        "quantity": 3000
+      },
+      {
+        "weaponId": "AGM-114K",
+        "quantity": 4
+      }
+    ],
+    "sensors": [
+      "MTS-A (Multispectral Targeting System)",
+      "FLIR with laser rangefinder/designator/illuminator",
+      "NVG-compatible glass cockpit"
+    ],
+    "capabilities": [
+      "Armed Helo Kit (Hellfire, Hydra 70, guns)",
+      "CSAR",
+      "VERTREP (vertical replenishment)",
+      "AMCM (airborne mine countermeasures)",
+      "medevac (20 troops or litter patients)",
+      "9,000 lb external cargo hook",
+      "Link-16",
+      "Ku-band datalink",
+      "laser designator"
+    ],
+    "orbitPatterns": [
+      "orbit",
+      "holding area"
+    ],
+    "notes": "USN multi-mission helicopter. Based on UH-60L Black Hawk airframe with SH-60 naval systems. Glass cockpit common with MH-60R. Crew: pilot, copilot, 2 tactical aircrewmen. Armed Helo Kit ('batwing') adds Hellfire + Hydra 70 + forward-firing guns on external pylons. Door guns: M60D, M240D, GAU-17/A. FLIR with laser designator for Hellfire employment. Replaced CH-46 Sea Knight. Primary roles: VERTREP, CSAR, special warfare support, AMCM, armed helo. ~275 in USN inventory.",
+    "phase": 3
+  }
+]

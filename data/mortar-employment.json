@@ -1,0 +1,193 @@
+{
+  "source": "TC 3-22.90, Mortars, March 2017",
+  "description": "Mortar-specific employment data, ammunition tables, safety procedures, and FDC constraints for AI mortar FDC engine",
+
+  "mortarAmmoDetailed": {
+    "M224_60mm": {
+      "HE": [
+        { "designation": "M720", "fuze": "M734 Multi-option (PD/Delay/Prox/Near Surface Burst)", "maxRange_m": 3490, "minRange_handheld_m": 70, "notes": "Standard HE. Do NOT fire above charge 1 in handheld mode. Min 300m during training." },
+        { "designation": "M720A1", "fuze": "M734A1 Multi-option", "maxRange_m": 3490, "notes": "Improved version of M720" },
+        { "designation": "M720A2", "fuze": "M734A1 Multi-option", "maxRange_m": 3490, "notes": "Further improved M720" },
+        { "designation": "M888", "fuze": "M935 PD", "maxRange_m": 3490, "notes": "0.79 lb Comp B. PD fuze only — no multi-option." },
+        { "designation": "M768", "fuze": "M783 PD/Delay", "maxRange_m": 3490, "notes": "PD or delay fuze" },
+        { "designation": "M768A1", "fuze": "M783 PD/Delay", "maxRange_m": 3490, "notes": "Improved M768" },
+        { "designation": "M1061", "fuze": "M734A1 Multi-option", "maxRange_m": 3450, "notes": "Enhanced lethality cartridge. Insensitive munition. Slightly shorter max range." }
+      ],
+      "illumination": [
+        { "designation": "M721", "fuze": "M776 MTSQ", "maxRange_m": 3490, "candlepower": 325000, "burnTime_sec": 40, "notes": "Visible light ILLUM. Do not fire below charge 1." },
+        { "designation": "M767 IR", "fuze": "M776 MTSQ", "maxRange_m": 3490, "candlepower": 500, "burnTime_sec": 40, "notes": "IR illumination for NVD-equipped forces. Cannot be fired below charge 2." },
+        { "designation": "M83A3", "fuze": "M65A1 Time", "maxRange_m": 931, "candlepower": 250000, "burnTime_sec": 30, "notes": "Short range only. Firing below charge 2 results in duds." }
+      ],
+      "smoke": [
+        { "designation": "M722", "fuze": "M745 PD", "maxRange_m": 3490, "type": "WP", "notes": "Store below 111.4°F (WP melting point). Store vertically." },
+        { "designation": "M722A1", "fuze": "M783 PD/Delay", "maxRange_m": 3490, "type": "WP", "notes": "Improved M722 with PD/Delay fuze option" },
+        { "designation": "M302A1/A2", "fuze": "M527/M935/M936 PD", "type": "WP", "notes": "Legacy cartridge" }
+      ],
+      "constraints": {
+        "handheld_max_charge": 1,
+        "handheld_max_range_m": 1340,
+        "conventional_max_range_m": 3490,
+        "min_range_m": 45,
+        "training_min_range_m": 300
+      }
+    },
+
+    "M252_81mm": {
+      "HE": [
+        { "designation": "M821/M821A1", "fuze": "M734 Multi-option", "maxRange_m": 5608, "notes": "Standard 81mm HE" },
+        { "designation": "M821A2", "fuze": "M734A1 Multi-option", "maxRange_m": 5792, "notes": "Extended range variant" },
+        { "designation": "M889", "fuze": "M935 PD", "maxRange_m": 5536, "notes": "PD fuze only" },
+        { "designation": "M889A1", "fuze": "M935 PD", "maxRange_m": 5844, "notes": "Extended range, PD fuze" },
+        { "designation": "M889A2", "fuze": "M783 PD/Delay", "maxRange_m": 5792, "notes": "PD/Delay fuze option" },
+        { "designation": "M374A2", "fuze": "M524/M567 PD, M532 Proximity", "maxRange_m": 4500, "notes": "Legacy round. Shorter range. Has proximity fuze option." },
+        { "designation": "M374A3", "fuze": "M524/M567 PD, M532 Proximity", "maxRange_m": 4800, "notes": "Improved legacy round" }
+      ],
+      "illumination": [
+        { "designation": "M853A1", "fuze": "M772 MTSQ", "maxRange_m": 5100, "candlepower": 500000, "burnTime_sec": 60, "notes": "Standard visible ILLUM" },
+        { "designation": "M816 IR", "fuze": "M772 MTSQ", "maxRange_m": 5100, "burnTime_sec": 50, "notes": "IR illumination for NVD operations" },
+        { "designation": "M301A1/A2", "fuze": "M84 Time", "maxRange_m": 2150, "notes": "Short range ILLUM. Legacy round." }
+      ],
+      "smoke": [
+        { "designation": "M819", "fuze": "M772 MTSQ", "maxRange_m": 5100, "type": "WP", "notes": "WP screening/spotting. Store vertically below 111.4°F." },
+        { "designation": "M375 series", "type": "Colored Smoke", "maxRange_m": 4100, "colors": ["Red", "Green", "Yellow", "Violet"], "notes": "Marking/signaling smoke" }
+      ],
+      "constraints": {
+        "max_range_m": 5844,
+        "min_range_m": 70,
+        "charges": "0 through 4"
+      }
+    },
+
+    "M120_120mm": {
+      "HE": [
+        { "designation": "M934/M934A1", "fuze": "M734/M734A1 Multi-option", "maxRange_m": 7200, "weight_lbs": 31, "lethalRadius_m": 69, "notes": "Standard 120mm HE. Multi-option fuze (PD/Delay/Prox/NSB). Lethal radius approaches 155mm." },
+        { "designation": "M933", "fuze": "M745 PD", "maxRange_m": 7200, "notes": "PD fuze only variant" },
+        { "designation": "M57", "fuze": "M935 PD", "maxRange_m": 7200, "notes": "PD fuze variant. Lower temp limit (-28°F vs -50°F)." },
+        { "designation": "XM395 PGMM", "fuze": "GPS/Laser PD", "maxRange_m": 7200, "cep_m": 10, "notes": "Precision Guided Mortar Munition (Accelerated Precision Mortar Initiative). GPS + semi-active laser guidance. CEP <10m." }
+      ],
+      "illumination": [
+        { "designation": "M983 IR", "fuze": "M776 MTSQ", "maxRange_m": 6675, "burnTime_sec": 50, "notes": "IR illumination for NVD-equipped forces" },
+        { "designation": "M930/M930E1", "fuze": "M776 MTSQ", "maxRange_m_M930": 6800, "maxRange_m_M930E1": 6975, "candlepower": 1000000, "burnTime_sec": 60, "notes": "1 million candlepower visible ILLUM, 60 sec burn" },
+        { "designation": "M91", "fuze": "M776 MTSQ", "maxRange_m": 7100, "candlepower": 1000000, "burnTime_sec": 60, "notes": "1 million candlepower. Can only be fired from M120 and ground-mounted M121. Weight 27 lbs." }
+      ],
+      "smoke": [
+        { "designation": "M929/XM929", "fuze": "M734A1 Multi-option (M929) / M745 PD (XM929)", "maxRange_m": 7200, "type": "WP", "notes": "WP screening/spotting. Store vertically below 111.4°F." }
+      ],
+      "constraints": {
+        "max_range_m": 7200,
+        "min_range_m": 200,
+        "min_charge": 0,
+        "notes": "All rounds have minimum range of 200m at charge 0. Charge may vary per firing table."
+      }
+    }
+  },
+
+  "mortarSafetyT": {
+    "description": "Safety T construction for mortars mirrors artillery but with mortar-specific data. FDC constructs a safety diagram and safety T for EACH type of cartridge being fired.",
+    "requiredData": [
+      "Unit firing designation",
+      "Type of weapon and fire",
+      "Authorized projectile, fuze, and charge zone",
+      "Grid of platoon center",
+      "Azimuth of left and right limits",
+      "Minimum and maximum ranges and elevations",
+      "Special instructions for varying limits"
+    ],
+    "safetyDiagramContents": [
+      "Right and left azimuth limits with corresponding deflections",
+      "Maximum and minimum elevations per charge",
+      "Minimum fuze settings (when applicable) per charge",
+      "Minimum and maximum range lines",
+      "Direction and mounting azimuth",
+      "Separate diagrams for each ammunition type (e.g., HE and ILLUM have different limits)"
+    ],
+    "illuimSpecialRules": {
+      "minRange": "Use minimum range to determine minimum charge and range to BURST",
+      "maxRange": "Use maximum range to determine maximum charge and range to IMPACT (canister impact, not flare burnout)"
+    },
+    "exampleSafetyT_81mm": {
+      "HE_M821": {
+        "maxChg4_elevation": 1185,
+        "maxChg3_elevation": 1055,
+        "minChg0_elevation": 1256
+      },
+      "ILLUM_M853A1": {
+        "maxChg4_elevation": 1142,
+        "maxChg4_timeSetting": 45.5,
+        "maxChg3_elevation": 925,
+        "maxChg3_timeSetting": 35.1,
+        "minChg1_elevation": 1507,
+        "minChg1_timeSetting": 25.7
+      }
+    }
+  },
+
+  "mortarPositionSelection": {
+    "criteria": [
+      "Mission accomplishment (most important factor)",
+      "Tactical situation",
+      "Range criteria (target must be within range)",
+      "Target area coverage",
+      "Survivability",
+      "Overhead and mask clearance",
+      "Surface conditions (baseplate stability)",
+      "Communications (LOS to FDC)",
+      "Routes (ingress/egress for resupply)"
+    ],
+    "notes": "With automated fire direction systems (MFCS), mortar leaders are no longer limited to positions that produce a parallel sheaf. When automated systems unavailable, position must support M16/M19 plotting board operations."
+  },
+
+  "mortarFDCConstraintRules": {
+    "description": "Mortar-specific FDC pushback rules for the AI engine",
+    "rules": [
+      {
+        "id": "MC-001",
+        "name": "60mm handheld charge limit",
+        "condition": "M224 in handheld mode: HE cartridges cannot be fired above charge 1",
+        "pushback": "CANNOT COMPLY. Handheld mode limited to charge 1 maximum. Max range 1,340m. Switch to conventional mode or select different target."
+      },
+      {
+        "id": "MC-002",
+        "name": "Illumination minimum charge",
+        "condition": "60mm M767 IR ILLUM cannot be fired below charge 2. M83A3 below charge 2 results in duds.",
+        "pushback": "CANNOT COMPLY. [Round] requires minimum charge 2. Current charge insufficient."
+      },
+      {
+        "id": "MC-003",
+        "name": "120mm minimum range",
+        "condition": "All 120mm rounds have minimum range of 200m at charge 0",
+        "pushback": "CANNOT COMPLY. Target at [X]m is below minimum range of 200m. Recommend direct lay engagement or request 60mm support."
+      },
+      {
+        "id": "MC-004",
+        "name": "WP storage temperature warning",
+        "condition": "WP rounds stored above 111.4°F may have voids causing erratic performance",
+        "pushback": "Advisory: WP rounds may have been exposed to temperatures above 111.4°F. Verify storage conditions before firing."
+      },
+      {
+        "id": "MC-005",
+        "name": "Separate ILLUM safety diagram required",
+        "condition": "ILLUM rounds have different min/max elevations and time settings than HE. Safety T for ILLUM must be computed separately.",
+        "pushback": "Standby for ILLUM mission — computing separate safety data for illumination."
+      },
+      {
+        "id": "MC-006",
+        "name": "120mm PGMM authorization",
+        "condition": "XM395 Precision Guided Mortar Munition requires authorization per commander's guidance and GPS/laser designation coordination",
+        "pushback": "PGMM mission requires commander authorization and laser designator coordination. Confirm authorization and designator availability."
+      },
+      {
+        "id": "MC-007",
+        "name": "Max range by round type",
+        "condition": "Different HE round designations have different max ranges (e.g., M821=5608m vs M889A1=5844m for 81mm)",
+        "pushback": "Target at [X]m exceeds max range of [Y]m for [round]. Recommend [alternative round] with max range [Z]m, or request different fire support asset."
+      }
+    ]
+  },
+
+  "dangerCloseDistances": {
+    "all_mortars_m": 600,
+    "source": "JFIRE Table 94, JP 3-09.3",
+    "notes": "All mortar systems (60mm, 81mm, 120mm) have a danger close distance of 600m for all ammunition types."
+  }
+}

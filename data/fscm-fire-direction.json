@@ -1,0 +1,214 @@
+{
+  "source": "FM 3-09, Fire Support and Field Artillery Operations, August 2024",
+  "description": "Complete fire support coordination measures, clearance of fires procedures, and fire direction doctrine for AI engine",
+
+  "permissiveFSCMs": [
+    {
+      "id": "CFL",
+      "name": "Coordinated Fire Line",
+      "type": "permissive",
+      "definition": "A line beyond which conventional surface-to-surface direct and indirect fire support means may fire at any time within the boundaries of the establishing HQ without additional coordination, but does not eliminate the responsibility to coordinate the airspace required to conduct the mission.",
+      "established_by": "Brigade commander or equivalent (BN with higher HQ approval)",
+      "placement": "As close to the establishing unit as possible without interfering with supported forces. On identifiable terrain.",
+      "effect_on_fires": "Fires beyond the CFL do NOT require coordination with the ground commander in whose area the targets are located. Still must comply with ROE and law-of-war.",
+      "aiRule": "If target is beyond CFL, surface fires may be delivered without ground clearance. If target is short of CFL, positive clearance required from ground commander."
+    },
+    {
+      "id": "FSCL",
+      "name": "Fire Support Coordination Line",
+      "type": "permissive",
+      "definition": "A fire support coordination measure beyond which all fires must be coordinated with affected commanders prior to engagement and, short of the line, all fires must be coordinated with the establishing commander prior to engagement.",
+      "established_by": "Land or amphibious force commander (division or corps)",
+      "placement": "Normally on identifiable terrain. Closer to FLOT in defense than offense. Adjusts frequently in LSCO.",
+      "effect_on_fires": "JFLCC/JFMCC cannot employ fires long of FSCL without coordination. JFACC cannot employ fires short of FSCL without coordination with JFLCC/JFMCC.",
+      "aiRule": "Fires beyond FSCL require coordination with all affected commanders. Fires short of FSCL must be coordinated with the establishing commander."
+    },
+    {
+      "id": "FFA",
+      "name": "Free-Fire Area",
+      "type": "permissive",
+      "definition": "A specific region into which any weapon system may fire without additional coordination with the establishing headquarters.",
+      "established_by": "Division or higher commander with jurisdiction",
+      "placement": "On identifiable terrain when possible. Grid coordinates or GARS may be used.",
+      "effect_on_fires": "Any weapon system may fire into FFA without coordination. Consider establishing ACA to deconflict indirect fires and aircraft.",
+      "aiRule": "If target is within active FFA, no coordination required. Fire when ready."
+    },
+    {
+      "id": "KILLBOX",
+      "name": "Kill Box",
+      "type": "permissive",
+      "subtypes": {
+        "blue": "Facilitates attack of surface targets by surface-to-surface fires. No airspace coordination required within the kill box.",
+        "purple": "Enables joint fires — both air-to-surface and surface-to-surface fires simultaneously within the kill box."
+      },
+      "status_terminology": {
+        "open": "Kill box is active and fires may be delivered",
+        "closed": "Kill box is inactive, fires require normal coordination"
+      },
+      "aiRule": "If target is within an active (open) kill box, fires may be delivered per kill box type (blue=surface only, purple=joint)."
+    }
+  ],
+
+  "restrictiveFSCMs": [
+    {
+      "id": "NFA",
+      "name": "No-Fire Area",
+      "type": "restrictive",
+      "definition": "An area designated by the appropriate commander into which fires or their effects are prohibited.",
+      "established_by": "Any size unit",
+      "exceptions": [
+        "When the establishing HQ approves joint fires within the NFA on a mission-by-mission basis",
+        "When an enemy force within the NFA engages a friendly force and the engaged commander determines there is a requirement for immediate protection and responds with the minimal force needed to defend the force"
+      ],
+      "placement": "On identifiable terrain, by series of grids, or by radius from center point.",
+      "aiRule": "REJECT all fires into NFA unless one of the two exceptions is explicitly authorized. FDO response: 'CANNOT COMPLY, target is within NFA [designation]. Approval from [establishing HQ] required.'"
+    },
+    {
+      "id": "RFA",
+      "name": "Restrictive Fire Area",
+      "type": "restrictive",
+      "definition": "A location in which specific restrictions are imposed and into which fires that exceed those restrictions will not be delivered without coordination with the establishing headquarters.",
+      "established_by": "Maneuver BN or higher",
+      "restrictions_examples": ["Specific ammunition types prohibited", "Time restrictions", "Volume of fire limits", "Fuze type restrictions"],
+      "placement": "On identifiable terrain, by grid, or by radius. On-call RFAs may be prearranged.",
+      "aiRule": "Check all fires into RFA against the specific restrictions. If fire violates restrictions, reject and request coordination with establishing HQ."
+    },
+    {
+      "id": "RFL",
+      "name": "Restrictive Fire Line",
+      "type": "restrictive",
+      "definition": "A specific boundary established between converging, friendly surface forces that prohibits fires or their effects from crossing.",
+      "established_by": "Commander common to the converging forces",
+      "purpose": "Prevent fratricide and duplication of engagements by converging friendly forces",
+      "placement": "On identifiable terrain. In link-up operations, usually closer to the stationary force.",
+      "aiRule": "REJECT all fires whose effects would cross the RFL. No exceptions without explicit clearance from establishing commander."
+    }
+  ],
+
+  "additionalControlMeasures": [
+    {
+      "id": "FPF",
+      "name": "Final Protective Fire",
+      "type": "priority_target",
+      "definition": "An immediately available, prearranged barrier of fire designed to impede enemy movement across defensive line or areas.",
+      "characteristics": "Continuous fires on a planned target. Integrated with maneuver crew-served weapons final protective lines. Priority target for the assigned firing unit.",
+      "aiRule": "FPF is highest priority. When FPF is called, firing unit immediately engages regardless of current mission. FPF overrides all other fire missions."
+    },
+    {
+      "id": "ZF",
+      "name": "Zone of Fire",
+      "type": "control",
+      "definition": "An area within which a designated ground unit or fire support ship delivers, or is prepared to deliver, fire support.",
+      "aiRule": "FA unit fires within its assigned ZF. DS unit ZF corresponds to supported unit AO."
+    },
+    {
+      "id": "ACA",
+      "name": "Airspace Coordination Area",
+      "type": "airspace",
+      "definition": "A three-dimensional block of airspace in a target area, defined by an area on the ground and minimum/maximum altitudes, established to facilitate simultaneous attack of targets by multiple fire support means.",
+      "aiRule": "When ACA is active, fires must have max ordinate below the ACA floor or above the ACA ceiling, OR be time-deconflicted."
+    }
+  ],
+
+  "clearanceOfFires": {
+    "definition": "The process by which the supported commander ensures that fires or their effects will have no unintended consequences on friendly units or the scheme of maneuver.",
+    "responsibility": "Command responsibility at every level. Normally delegated to CP and executed by battle staff under lead of FSE.",
+    "methods": {
+      "permissive_fscm": "Fires beyond permissive FSCMs (CFL, FFA) may be delivered without positive clearance from ground commander",
+      "pre_cleared": "Fires on planned targets or into CFRZs can be pre-cleared during planning. Requires both air and ground coordination.",
+      "positive_clearance": "Required when fires are not pre-cleared or allowed by a permissive FSCM. Should be a battle drill in CPs. Best method: redundant drill on two nets (FS net and maneuver net)."
+    },
+    "positive_clearance_requirements": [
+      "Best available method of target location",
+      "Positive identification of targets as enemy",
+      "Eyes on target, if possible",
+      "Clearance from appropriate external elements if target is outside unit boundaries",
+      "Coordination with affected airspace users based on munition trajectory"
+    ],
+    "aiRule": "AI engine must check every fire mission against active FSCMs. If target falls within restrictive FSCM, reject unless exception criteria met. If target is beyond permissive FSCM, allow. If neither, require positive clearance."
+  },
+
+  "dangerClose_FM309": {
+    "definition": "A mandatory call alerting of an elevated risk to the closest friendly troops from the intended point of a weapon's impact requiring specific procedures for risk mitigation.",
+    "distances": {
+      "mortars_artillery_m": 600,
+      "naval_surface_fires_m": 750
+    },
+    "creeping_fire_rule": {
+      "mortars_artillery_max_adjustment_m": 100,
+      "nsfs_max_adjustment_m": 200,
+      "note": "The creeping fire method of adjustment will be used EXCLUSIVELY during danger close missions."
+    },
+    "caution": "Do not confuse the creeping fire method with risk-estimate distances or minimum safe distances. See JP 3-09.3 for air-to-surface danger close engagement procedures."
+  },
+
+  "fireDirection": {
+    "tactical": {
+      "description": "Primarily performed at the FA BN FDC. Includes processing calls for fire and determining appropriate method of fire, ammunition type and quantity, unit(s) to fire, and time of attack.",
+      "fireOrder": "The FDO's decision on what unit(s) will fire and how much and what type of ammunition will be fired, based on analysis of the target.",
+      "objectives": [
+        "Providing continuous, accurate, and responsive fires in all conditions",
+        "Maintaining flexibility to engage various target types over wide frontages",
+        "Massing fires of available units",
+        "Engaging a number and variety of targets simultaneously"
+      ]
+    },
+    "technical": {
+      "description": "The process of converting weapon/ammo characteristics, weapon/target locations, and MET information into firing data.",
+      "firingData": "Number and type of munitions/shell, fuze setting, aim point(s). Cannon units also provided charge and fuze type.",
+      "degradedMode": "When howitzer digital control is degraded, FDC may compute technical firing data for that section. Preferred method: operational howitzer locates next to degraded howitzer and shares firing data."
+    },
+    "fdcMissionChecks": [
+      "Safe to fire (Safety T compliance)",
+      "Does not violate maneuver boundaries",
+      "Does not violate restrictive FSCMs",
+      "Clears intervening crests",
+      "Validates precision munition authorization per commander's guidance",
+      "Airspace coordination for munition trajectory"
+    ]
+  },
+
+  "fiveRequirementsForAccurateFire": {
+    "description": "The five requirements that must be met for accurate predicted fire. Each requirement contributes to the accuracy of the firing solution.",
+    "requirements": [
+      {
+        "id": 1,
+        "name": "Target Location and Size",
+        "description": "Accurate target location is the most important requirement. Target location errors are the largest single contributor to inaccuracy."
+      },
+      {
+        "id": 2,
+        "name": "Firing Unit Location",
+        "description": "Accurate knowledge of the firing unit's position. GPS/survey provides this. Errors in unit location directly translate to errors on target."
+      },
+      {
+        "id": 3,
+        "name": "Weapon and Ammunition Information",
+        "description": "Muzzle velocity variations, projectile weight, fuze characteristics, propellant temperature. Calibration and lot management critical."
+      },
+      {
+        "id": 4,
+        "name": "Meteorological Information",
+        "description": "Wind speed/direction, air temperature, air density, and their effects on the trajectory. Met data degrades over time and distance."
+      },
+      {
+        "id": 5,
+        "name": "Computational Procedures",
+        "description": "Correct application of firing tables, GFTs, or automated systems to convert the other four requirements into firing data."
+      }
+    ]
+  },
+
+  "artilleryLimitations": {
+    "description": "Inherent FA limitations that the AI engine should model for realistic pushback",
+    "limitations": [
+      "Firing signature makes the unit vulnerable to detection by enemy TA assets",
+      "Limited self-defense capability against ground and air attacks",
+      "Limited ability to adequately engage moving targets",
+      "MLRS/HIMARS extremely high max ordinate requires close airspace coordination",
+      "Cannon barrel wear affects accuracy over time (MV degradation)",
+      "Propellant temperature affects muzzle velocity",
+      "Met data degrades over time — fires become less accurate as met ages"
+    ]
+  }
+}

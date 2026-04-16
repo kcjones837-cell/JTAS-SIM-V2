@@ -1,0 +1,1043 @@
+[
+  {
+    "id": "Mk-82",
+    "name": "Mk-82 / BLU-111",
+    "designation": "Mk-82",
+    "category": "UNGUIDED",
+    "guidance": "UNGUIDED",
+    "weightClass": "500 lb",
+    "weightLbs": 531,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "A-10C",
+      "F-16C",
+      "F-15E",
+      "AV-8B"
+    ],
+    "notes": "500 lb general purpose unguided bomb. Mk-82 (steel case) / BLU-111 (thermally insensitive). Low-drag (slick) or high-drag (retarded/Snake-eye) delivery.",
+    "phase": 1,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 285,
+    "msdInCover": 165,
+    "effectsRadius": 185
+  },
+  {
+    "id": "Mk-83",
+    "name": "Mk-83 / BLU-110",
+    "designation": "Mk-83",
+    "category": "UNGUIDED",
+    "guidance": "UNGUIDED",
+    "weightClass": "1,000 lb",
+    "weightLbs": 985,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E"
+    ],
+    "notes": "1,000 lb GP bomb.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 390,
+    "msdInCover": 180,
+    "effectsRadius": 205
+  },
+  {
+    "id": "Mk-84",
+    "name": "Mk-84 / BLU-117",
+    "designation": "Mk-84",
+    "category": "UNGUIDED",
+    "guidance": "UNGUIDED",
+    "weightClass": "2,000 lb",
+    "weightLbs": 1972,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E",
+      "A-10C"
+    ],
+    "notes": "2,000 lb GP bomb.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 405,
+    "msdInCover": 200,
+    "effectsRadius": 220
+  },
+  {
+    "id": "GBU-10",
+    "name": "GBU-10 Paveway II",
+    "designation": "GBU-10",
+    "category": "LGB",
+    "guidance": "LASER",
+    "weightClass": "2,000 lb",
+    "weightLbs": 2081,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E",
+      "F-16C"
+    ],
+    "notes": "Mk-84 body with Paveway II guidance. 2,000 lb LGB.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 380,
+    "msdInCover": 180,
+    "effectsRadius": 195
+  },
+  {
+    "id": "GBU-12",
+    "name": "GBU-12 Paveway II",
+    "designation": "GBU-12B/B",
+    "category": "LGB",
+    "guidance": "LASER",
+    "weightClass": "500 lb",
+    "weightLbs": 572,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "A-10C",
+      "MQ-9",
+      "F-16C",
+      "F-15E",
+      "AV-8B"
+    ],
+    "notes": "Mk-82 body with Paveway II guidance. Most common LGB in inventory.",
+    "phase": 1,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 270,
+    "msdInCover": 150,
+    "effectsRadius": 160
+  },
+  {
+    "id": "GBU-16",
+    "name": "GBU-16 Paveway II",
+    "designation": "GBU-16",
+    "category": "LGB",
+    "guidance": "LASER",
+    "weightClass": "1,000 lb",
+    "weightLbs": 1092,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E"
+    ],
+    "notes": "Mk-83 body with Paveway II guidance. 1,000 lb LGB.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 345,
+    "msdInCover": 170,
+    "effectsRadius": 195
+  },
+  {
+    "id": "GBU-24",
+    "name": "GBU-24/B Paveway III",
+    "designation": "GBU-24/B",
+    "category": "LGB",
+    "guidance": "LASER",
+    "weightClass": "2,000 lb",
+    "weightLbs": 2135,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E"
+    ],
+    "notes": "Mk-84/BLU-109 body with Paveway III low-level guidance. Improved terminal guidance over Paveway II.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 380,
+    "msdInCover": 180,
+    "effectsRadius": 200
+  },
+  {
+    "id": "GBU-49",
+    "name": "GBU-49 Enhanced Paveway II",
+    "designation": "GBU-49",
+    "category": "LGB",
+    "guidance": "GPS_LASER",
+    "weightClass": "500 lb",
+    "weightLbs": 572,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-16C",
+      "F-15E"
+    ],
+    "notes": "Dual-mode: GPS/INS + laser terminal. Can self-guide to GPS coordinates if laser is lost. Mk-82 body.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 270,
+    "msdInCover": 145,
+    "effectsRadius": 160
+  },
+  {
+    "id": "GBU-58",
+    "name": "GBU-58/59 Paveway II",
+    "designation": "GBU-58",
+    "category": "LGB",
+    "guidance": "LASER",
+    "weightClass": "250 lb",
+    "weightLbs": 324,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F"
+    ],
+    "notes": "Mk-81 body with Paveway II guidance. 250 lb LGB. Low collateral damage.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 210,
+    "msdInCover": 135,
+    "effectsRadius": 145
+  },
+  {
+    "id": "GBU-31",
+    "name": "GBU-31 JDAM",
+    "designation": "GBU-31",
+    "category": "JDAM",
+    "guidance": "GPS_INS",
+    "weightClass": "2,000 lb",
+    "weightLbs": 2036,
+    "cep": 5,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E",
+      "B-1B",
+      "B-52H"
+    ],
+    "notes": "Mk-84/BLU-109 body with GPS/INS JDAM tail kit. 2,000 lb class.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 380,
+    "msdInCover": 180,
+    "effectsRadius": 205
+  },
+  {
+    "id": "GBU-32",
+    "name": "GBU-32 JDAM",
+    "designation": "GBU-32",
+    "category": "JDAM",
+    "guidance": "GPS_INS",
+    "weightClass": "1,000 lb",
+    "weightLbs": 970,
+    "cep": 5,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E",
+      "AV-8B"
+    ],
+    "notes": "Mk-83 body with JDAM kit. 1,000 lb class. Used in Ex 3 (Appendix E) with airburst.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 340,
+    "msdInCover": 180,
+    "effectsRadius": 205
+  },
+  {
+    "id": "GBU-38",
+    "name": "GBU-38 JDAM",
+    "designation": "GBU-38/B",
+    "category": "JDAM",
+    "guidance": "GPS_INS",
+    "weightClass": "500 lb",
+    "weightLbs": 510,
+    "cep": 5,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "A-10C",
+      "F-16C",
+      "F-15E",
+      "B-1B",
+      "B-52H",
+      "MQ-9"
+    ],
+    "notes": "Mk-82 body with JDAM kit. 500 lb class. Most common JDAM.",
+    "phase": 1,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 270,
+    "msdInCover": 145,
+    "effectsRadius": 160
+  },
+  {
+    "id": "GBU-38v4",
+    "name": "GBU-38v4 JDAM LCDB",
+    "designation": "GBU-38v4",
+    "category": "JDAM",
+    "guidance": "GPS_INS",
+    "weightClass": "500 lb LCDB",
+    "weightLbs": 510,
+    "cep": 5,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E"
+    ],
+    "notes": "Low Collateral Damage Bomb body (BLU-126). Reduced fragmentation.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 185,
+    "msdInCover": 120,
+    "effectsRadius": 135
+  },
+  {
+    "id": "GBU-38v5",
+    "name": "GBU-38v5 JDAM LCDB",
+    "designation": "GBU-38v5",
+    "category": "JDAM",
+    "guidance": "GPS_INS",
+    "weightClass": "500 lb LCDB",
+    "weightLbs": 510,
+    "cep": 5,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E"
+    ],
+    "notes": "Low Collateral Damage Bomb body (BLU-129). Minimal fragmentation, focused blast.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 145,
+    "msdInCover": 85,
+    "effectsRadius": 95
+  },
+  {
+    "id": "GBU-54",
+    "name": "GBU-54 LJDAM",
+    "designation": "GBU-54",
+    "category": "LJDAM",
+    "guidance": "GPS_LASER",
+    "weightClass": "500 lb",
+    "weightLbs": 510,
+    "cep": 3,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E",
+      "F-16C"
+    ],
+    "notes": "GPS/INS + laser terminal seeker. Engages moving targets. Can fall back to GPS-only if laser lost.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 270,
+    "msdInCover": 145,
+    "effectsRadius": 160
+  },
+  {
+    "id": "GBU-39",
+    "name": "GBU-39 SDB I",
+    "designation": "GBU-39/B",
+    "category": "SDB",
+    "guidance": "GPS_INS",
+    "weightClass": "250 lb",
+    "weightLbs": 285,
+    "cep": 5,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "delay",
+      "impact",
+      "airburst"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E",
+      "F-16C",
+      "AC-130J",
+      "A-10C"
+    ],
+    "notes": "Small Diameter Bomb I. GPS/INS. Glide range 60+ nm from altitude. Low collateral damage. Carried in BRU-61 rack (4 per station).",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 225,
+    "msdInCover": 125,
+    "effectsRadius": 140
+  },
+  {
+    "id": "GBU-39-FLM",
+    "name": "GBU-39 SDB FLM",
+    "designation": "GBU-39 FLM",
+    "category": "SDB",
+    "guidance": "GPS_INS",
+    "weightClass": "250 lb",
+    "weightLbs": 285,
+    "cep": 5,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "delay",
+      "impact"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E"
+    ],
+    "notes": "Focused Lethality Munition variant. Composite case, minimal fragmentation. Extremely low collateral damage.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 100,
+    "msdInCover": 75,
+    "effectsRadius": 90
+  },
+  {
+    "id": "GBU-51",
+    "name": "GBU-51 LCDB",
+    "designation": "GBU-51",
+    "category": "LGB",
+    "guidance": "LASER",
+    "weightClass": "500 lb LCDB",
+    "weightLbs": 510,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "instantaneous",
+      "delay"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F"
+    ],
+    "notes": "500 lb LCDB with BLU-126 body. Low collateral damage LGB.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 175,
+    "msdInCover": 115,
+    "effectsRadius": 125
+  },
+  {
+    "id": "AGM-65D",
+    "name": "AGM-65D Maverick (IR)",
+    "designation": "AGM-65D",
+    "category": "MISSILE",
+    "guidance": "IR",
+    "weightClass": "300 lb warhead",
+    "weightLbs": 485,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "impact"
+    ],
+    "platforms": [
+      "A-10C",
+      "F-16C",
+      "FA-18E",
+      "FA-18F"
+    ],
+    "notes": "IR imaging guided. Fire-and-forget. Effective against armor. D=IR, E=laser, G=IR (improved CCD).",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 175,
+    "msdInCover": 100,
+    "effectsRadius": 115
+  },
+  {
+    "id": "AGM-65E",
+    "name": "AGM-65E Maverick (Laser)",
+    "designation": "AGM-65E",
+    "category": "MISSILE",
+    "guidance": "SAL",
+    "weightClass": "300 lb warhead",
+    "weightLbs": 485,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "impact"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "AV-8B"
+    ],
+    "notes": "Laser-guided Maverick. Requires continuous laser designation. USMC primary variant.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 175,
+    "msdInCover": 100,
+    "effectsRadius": 115
+  },
+  {
+    "id": "AGM-114K",
+    "name": "AGM-114K Hellfire II",
+    "designation": "AGM-114K",
+    "category": "MISSILE",
+    "guidance": "SAL",
+    "weightClass": "100 lb warhead",
+    "weightLbs": 107,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "impact"
+    ],
+    "platforms": [
+      "MQ-9",
+      "AH-1Z",
+      "AH-64E",
+      "MH-60S"
+    ],
+    "notes": "SAL homing. LOAL capable on MQ-9. K=SAL shaped charge, L=SAL blast-frag, N=SAL MAC (blast-frag), P=SAL tandem HEAT.",
+    "phase": 1,
+    "jfireReference": "Tables 99/100",
+    "msdPersonnel": 115,
+    "msdInCover": 80,
+    "effectsRadius": 95
+  },
+  {
+    "id": "AGM-114R",
+    "name": "AGM-114R Hellfire II",
+    "designation": "AGM-114R",
+    "category": "MISSILE",
+    "guidance": "SAL",
+    "weightClass": "100 lb warhead",
+    "weightLbs": 107,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "impact"
+    ],
+    "platforms": [
+      "MQ-9",
+      "AH-1Z",
+      "AH-64E"
+    ],
+    "notes": "Multi-purpose warhead variant. Single warhead replaces K/L/N/P variants.",
+    "phase": 3,
+    "jfireReference": "Tables 99/100",
+    "msdPersonnel": 130,
+    "msdInCover": 90,
+    "effectsRadius": 100
+  },
+  {
+    "id": "AGM-114R2",
+    "name": "AGM-114R2 Hellfire",
+    "designation": "AGM-114R2",
+    "category": "MISSILE",
+    "guidance": "SAL",
+    "weightClass": "100 lb warhead",
+    "weightLbs": 107,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "impact"
+    ],
+    "platforms": [
+      "MQ-9",
+      "AH-1Z",
+      "AH-64E"
+    ],
+    "notes": "Improved R variant.",
+    "phase": 3,
+    "jfireReference": "Tables 99/100",
+    "msdPersonnel": 145,
+    "msdInCover": 110,
+    "effectsRadius": 120
+  },
+  {
+    "id": "AGM-84",
+    "name": "AGM-84 SLAM-ER",
+    "designation": "AGM-84H/K",
+    "category": "MISSILE",
+    "guidance": "GPS_INS",
+    "weightClass": "500 lb warhead",
+    "weightLbs": 1380,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "impact"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F"
+    ],
+    "notes": "Standoff Land Attack Missile-Expanded Response. GPS/INS + IIR terminal. Long range standoff.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 230,
+    "msdInCover": 155,
+    "effectsRadius": 180
+  },
+  {
+    "id": "AGM-158A",
+    "name": "AGM-158A JASSM",
+    "designation": "AGM-158A",
+    "category": "MISSILE",
+    "guidance": "GPS_INS",
+    "weightClass": "1,000 lb warhead",
+    "weightLbs": 2250,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "impact",
+      "delay"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E",
+      "F-16C",
+      "B-1B",
+      "B-52H"
+    ],
+    "notes": "Joint Air-to-Surface Standoff Missile. Long-range cruise missile. Low observable. 200+ nm range.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 350,
+    "msdInCover": 150,
+    "effectsRadius": 170
+  },
+  {
+    "id": "AGM-176-II",
+    "name": "AGM-176 Griffin II",
+    "designation": "AGM-176 II",
+    "category": "MISSILE",
+    "guidance": "GPS_LASER",
+    "weightClass": "13 lb warhead",
+    "weightLbs": 33,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "impact",
+      "airburst"
+    ],
+    "platforms": [
+      "AC-130J"
+    ],
+    "notes": "Small precision-guided munition. GPS + SAL. Very low collateral damage. AC-130J primary.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 120,
+    "msdInCover": 75,
+    "effectsRadius": 90
+  },
+  {
+    "id": "AGM-176-III",
+    "name": "AGM-176 Griffin III",
+    "designation": "AGM-176 III",
+    "category": "MISSILE",
+    "guidance": "GPS_LASER",
+    "weightClass": "40 lb warhead",
+    "weightLbs": 60,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "impact",
+      "airburst"
+    ],
+    "platforms": [
+      "AC-130J"
+    ],
+    "notes": "Larger Griffin variant.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 165,
+    "msdInCover": 90,
+    "effectsRadius": 110
+  },
+  {
+    "id": "BLU-109",
+    "name": "BLU-109 Penetrator",
+    "designation": "BLU-109",
+    "category": "PGM",
+    "guidance": "GPS_INS",
+    "weightClass": "2,000 lb",
+    "weightLbs": 1925,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "delay"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-15E",
+      "F-16C"
+    ],
+    "notes": "Hardened penetrator warhead body. Used with GBU-24 (Paveway III) or GBU-31 (JDAM) guidance kits for bunker/hardened target attack.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 510,
+    "msdInCover": 195,
+    "effectsRadius": 225
+  },
+  {
+    "id": "M61A2",
+    "name": "M61A2 Vulcan 20mm",
+    "designation": "M61A2",
+    "category": "GUN",
+    "guidance": "DIRECT",
+    "weightClass": "N/A",
+    "weightLbs": 0,
+    "laserCodeRequired": false,
+    "fuzeOptions": [],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "F-16C",
+      "F-15E"
+    ],
+    "notes": "6-barrel rotary cannon. 6,000 rpm. F/A-18E/F: 578 rds. F-16C: 511 rds. F-15E: 500 rds.",
+    "phase": 1,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 100,
+    "msdInCover": 90,
+    "effectsRadius": 90
+  },
+  {
+    "id": "GAU-8",
+    "name": "GAU-8/A Avenger 30mm",
+    "designation": "GAU-8/A",
+    "category": "GUN",
+    "guidance": "DIRECT",
+    "weightClass": "N/A",
+    "weightLbs": 0,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "HEI",
+      "API"
+    ],
+    "platforms": [
+      "A-10C"
+    ],
+    "notes": "7-barrel rotary cannon. 3,900 rpm. 1,174 rounds. HEI/API mix. Effective vs light armor.",
+    "phase": 1,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 100,
+    "msdInCover": 80,
+    "effectsRadius": 90
+  },
+  {
+    "id": "AC130-25mm",
+    "name": "AC-130 25mm Bushmaster",
+    "designation": "GAU-12/U 25mm",
+    "category": "GUN",
+    "guidance": "DIRECT",
+    "weightClass": "N/A",
+    "weightLbs": 0,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "HEI"
+    ],
+    "platforms": [
+      "AC-130J"
+    ],
+    "notes": "25mm Bushmaster chain gun. AC-130J Ghostrider.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 105,
+    "msdInCover": 90,
+    "effectsRadius": 95
+  },
+  {
+    "id": "AC130-40mm",
+    "name": "AC-130 40mm Bofors",
+    "designation": "L/60 40mm",
+    "category": "GUN",
+    "guidance": "DIRECT",
+    "weightClass": "N/A",
+    "weightLbs": 0,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "PD"
+    ],
+    "platforms": [
+      "AC-130U"
+    ],
+    "notes": "40mm Bofors autocannon. AC-130U Spooky.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 90,
+    "msdInCover": 70,
+    "effectsRadius": 75
+  },
+  {
+    "id": "AC130-105mm",
+    "name": "AC-130 105mm Howitzer",
+    "designation": "M102 105mm",
+    "category": "GUN",
+    "guidance": "DIRECT",
+    "weightClass": "N/A",
+    "weightLbs": 0,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "PD",
+      "airburst"
+    ],
+    "platforms": [
+      "AC-130U",
+      "AC-130J"
+    ],
+    "notes": "105mm howitzer. Precision direct fire from orbit. Contact: 155m DC. Airburst: 195m DC.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 155,
+    "msdInCover": 105,
+    "effectsRadius": 120
+  },
+  {
+    "id": "AGR-20",
+    "name": "AGR-20 APKWS",
+    "designation": "AGR-20A/B/C/D",
+    "category": "ROCKET_GUIDED",
+    "guidance": "SAL",
+    "weightClass": "2.75 inch",
+    "weightLbs": 30,
+    "laserCodeRequired": true,
+    "fuzeOptions": [
+      "PD",
+      "airburst"
+    ],
+    "platforms": [
+      "A-10C",
+      "FA-18E",
+      "FA-18F",
+      "AH-1Z",
+      "AH-64E"
+    ],
+    "notes": "Advanced Precision Kill Weapon System. Laser-guided 2.75\" Hydra 70 rocket. Low collateral damage.",
+    "phase": 3,
+    "jfireReference": "Tables 99/100",
+    "msdPersonnel": 105,
+    "msdInCover": 65,
+    "effectsRadius": 70
+  },
+  {
+    "id": "Hydra-70-HE",
+    "name": "2.75\" Hydra 70 HE Rocket",
+    "designation": "M151/229",
+    "category": "ROCKET",
+    "guidance": "UNGUIDED",
+    "weightClass": "2.75 inch",
+    "weightLbs": 25,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "PD",
+      "airburst"
+    ],
+    "platforms": [
+      "A-10C",
+      "AH-1Z",
+      "AH-64E",
+      "UH-1Y",
+      "MH-60S"
+    ],
+    "notes": "Unguided 2.75\" HE rocket. 7 or 19 per pod. FW: 270m DC. RW range-dependent: 110-170m DC.",
+    "phase": 3,
+    "jfireReference": "Tables 99/100",
+    "msdPersonnel": 270,
+    "msdInCover": 260,
+    "effectsRadius": 265
+  },
+  {
+    "id": "Hydra-70-FLECH",
+    "name": "2.75\" Flechette Rocket",
+    "designation": "M255",
+    "category": "ROCKET",
+    "guidance": "UNGUIDED",
+    "weightClass": "2.75 inch",
+    "weightLbs": 25,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "proximity"
+    ],
+    "platforms": [
+      "AH-1Z",
+      "AH-64E"
+    ],
+    "notes": "Anti-personnel flechette warhead. 1,179 flechettes per round.",
+    "phase": 3,
+    "jfireReference": "Table 100",
+    "msdPersonnel": 235,
+    "msdInCover": 235,
+    "effectsRadius": 235
+  },
+  {
+    "id": "Mk-24-Zuni",
+    "name": "5\" Zuni Rocket",
+    "designation": "Mk-24",
+    "category": "ROCKET",
+    "guidance": "UNGUIDED",
+    "weightClass": "5 inch",
+    "weightLbs": 100,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "PD",
+      "proximity"
+    ],
+    "platforms": [
+      "FA-18E",
+      "FA-18F",
+      "AH-1Z"
+    ],
+    "notes": "5 inch unguided rocket. 4 per LAU-10 pod. FW: 250m DC. RW: 160-175m DC.",
+    "phase": 3,
+    "jfireReference": "Tables 99/100",
+    "msdPersonnel": 250,
+    "msdInCover": 215,
+    "effectsRadius": 220
+  },
+  {
+    "id": "M197-20mm",
+    "name": "M197 20mm (AH-1Z)",
+    "designation": "M197",
+    "category": "GUN",
+    "guidance": "DIRECT",
+    "weightClass": "20mm",
+    "weightLbs": 0,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "HEI"
+    ],
+    "platforms": [
+      "AH-1Z"
+    ],
+    "notes": "3-barrel 20mm Gatling. 750 rounds. Range-dependent DC: 45m (300m), 95m (800m), 155m (1500m).",
+    "phase": 3,
+    "jfireReference": "Table 100",
+    "msdPersonnel": 155,
+    "msdInCover": 140,
+    "effectsRadius": 140
+  },
+  {
+    "id": "M230-30mm",
+    "name": "M230 30mm (AH-64)",
+    "designation": "M230E1",
+    "category": "GUN",
+    "guidance": "DIRECT",
+    "weightClass": "30mm",
+    "weightLbs": 0,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "PD"
+    ],
+    "platforms": [
+      "AH-64E"
+    ],
+    "notes": "Chain gun. 1,200 rounds (M789 HEDP). Range-dependent DC: 55m (500m), 70m (1000m), 100m (1500m).",
+    "phase": 3,
+    "jfireReference": "Table 100",
+    "msdPersonnel": 100,
+    "msdInCover": 90,
+    "effectsRadius": 90
+  },
+  {
+    "id": "CBU-87",
+    "name": "CBU-87 CEM",
+    "designation": "CBU-87",
+    "category": "CEM",
+    "guidance": "UNGUIDED",
+    "weightClass": "950 lb",
+    "weightLbs": 950,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "timed"
+    ],
+    "platforms": [
+      "F-16C",
+      "F-15E"
+    ],
+    "notes": "Combined Effects Munition. 202 BLU-97 bomblets. Not recommended near friendlies.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 245,
+    "msdInCover": 225,
+    "effectsRadius": 230
+  },
+  {
+    "id": "CBU-103",
+    "name": "CBU-103 WCMD-CEM",
+    "designation": "CBU-103",
+    "category": "CEM",
+    "guidance": "GPS_INS",
+    "weightClass": "950 lb",
+    "weightLbs": 950,
+    "laserCodeRequired": false,
+    "fuzeOptions": [
+      "timed"
+    ],
+    "platforms": [
+      "F-16C",
+      "F-15E",
+      "B-1B",
+      "B-52H"
+    ],
+    "notes": "Wind Corrected Munitions Dispenser + CEM submunitions. GPS tail kit on CBU-87.",
+    "phase": 3,
+    "jfireReference": "Table 99",
+    "msdPersonnel": 225,
+    "msdInCover": 205,
+    "effectsRadius": 210
+  }
+]

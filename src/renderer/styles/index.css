@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* JTAC Simulator base styles */
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #111827;
+  color: #e5e7eb;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Radio transmission styles */
+.tx-jtac {
+  color: #93c5fd; /* blue-300 */
+}
+
+.tx-pilot {
+  color: #86efac; /* green-300 */
+}
+
+.tx-fdo {
+  color: #fcd34d; /* yellow-300 */
+}
+
+.tx-gfc {
+  color: #fdba74; /* orange-300 */
+}
+
+.tx-system {
+  color: #9ca3af; /* gray-400 */
+  font-style: italic;
+}
+
+/* Doctrine violation flash */
+.violation-hard {
+  border-left: 3px solid #ef4444;
+  padding-left: 8px;
+}
+
+.violation-soft {
+  border-left: 3px solid #f59e0b;
+  padding-left: 8px;
+}
+
+/* Kneeboard card styling */
+.kneeboard-card {
+  background-color: #1f2937;
+  border: 1px solid #374151;
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.8rem;
+}
+
+/* Scrollbar styling for dark theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* ── Tactical map military icons ── */
+.mil-marker {
+  background: transparent !important;
+  border: none !important;
+}
+
+.mil-icon-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+.mil-icon-label {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+  font-weight: 900;
+  margin-top: 2px;
+  padding: 1px 4px;
+  background: rgba(0, 0, 0, 0.7);
+  border-radius: 2px;
+  white-space: nowrap;
+  /* Crisp rendering at whole-pixel positions */
+  -webkit-font-smoothing: antialiased;
+  transform: translateZ(0);
+}
+
+/* ── MGRS grid label ── */
+.mgrs-grid-label {
+  background: rgba(0, 0, 0, 0.5) !important;
+  border: none !important;
+  border-radius: 2px;
+  color: #fbbf24;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 0 2px;
+  pointer-events: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Distance measurement label ── */
+.measure-label {
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid #fbbf24;
+  color: #fbbf24;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}

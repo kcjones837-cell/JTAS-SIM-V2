@@ -1,0 +1,80 @@
+[
+  {
+    "type": "FSCL",
+    "name": "Fire Support Coordination Line",
+    "description": "A line beyond which conventional surface-to-surface fire support means may fire at any time without additional coordination with the establishing HQ.",
+    "purpose": "Facilitates rapid engagement of targets beyond the line. Does NOT restrict fires short of the line.",
+    "permissive": true,
+    "impactOnCAS": "CAS targets beyond the FSCL require coordination with the establishing HQ for surface fires but CAS aircraft controlled by JTAC can still engage targets on either side with proper coordination.",
+    "jpReference": "Ch III, Figure III-18"
+  },
+  {
+    "type": "CFL",
+    "name": "Coordinated Fire Line",
+    "description": "A line beyond which conventional indirect fire support means may fire at any time within the zone of the establishing HQ without additional coordination.",
+    "purpose": "Expedites engagement of targets by surface indirect fire. Provides a measure of protection for friendly forces.",
+    "permissive": true,
+    "impactOnCAS": "CAS is not directly restricted by CFL but JTAC should be aware of indirect fires activity in the area for deconfliction.",
+    "jpReference": "Ch III, Figure III-18"
+  },
+  {
+    "type": "NFA",
+    "name": "No-Fire Area",
+    "description": "An area into which no fires or effects of fires are allowed. Exceptions require approval from the establishing HQ.",
+    "purpose": "Protects specific areas: friendly positions, civil infrastructure, religious/cultural sites, hospitals.",
+    "permissive": false,
+    "impactOnCAS": "CAS weapon effects MUST NOT enter the NFA. JTAC must ensure weapon impact point and effects radius do not encroach on NFA boundaries. Attack geometry must account for long/short misses.",
+    "jpReference": "Ch III, Figure III-18"
+  },
+  {
+    "name": "Restricted Fire Area",
+    "description": "An area in which specific restrictions are imposed and fires that exceed those restrictions require approval from the establishing HQ.",
+    "purpose": "Limits fires to specific conditions: certain weapon types, specific times, or specific targets only.",
+    "permissive": false,
+    "impactOnCAS": "JTAC must know and communicate the specific restrictions. May limit weapon types, fuzing, or attack geometry. Restrictions passed in remarks portion of 9-line.",
+    "jpReference": "Ch III, Figure III-18"
+  },
+  {
+    "type": "FFA",
+    "name": "Free-Fire Area",
+    "description": "A specific area into which any weapon system may fire without additional coordination with the establishing HQ.",
+    "purpose": "Facilitates rapid engagement in designated areas. No friendly forces expected in the area.",
+    "permissive": true,
+    "impactOnCAS": "CAS can engage freely within FFA boundaries. However, standard CAS procedures (9-line, correlation, clearance) still apply. FFA does not override type of control requirements.",
+    "jpReference": "Ch III, Figure III-18"
+  },
+  {
+    "type": "ACA",
+    "name": "Airspace Coordination Area",
+    "description": "A three-dimensional block of airspace in a target area, established to facilitate the simultaneous attack of targets by air and surface fires. ACAs provide a measure of safety that is reasonably safe from friendly surface-delivered nonnuclear fires.",
+    "purpose": "Deconflicts air and surface fires operating in the same area simultaneously.",
+    "permissive": false,
+    "impactOnCAS": "ACA is a RESTRICTION — always read back. Defines altitude, lateral, and time parameters for CAS aircraft. JTAC must pass ACA details in remarks/restrictions. Formal ACAs are on the ACO; informal ACAs are coordinated locally.",
+    "jpReference": "Ch III, Figures III-18, III-12"
+  },
+  {
+    "name": "Forward Line of Own Troops",
+    "description": "A line indicating the most forward positions of friendly forces at a specific time. Does not indicate the enemy situation.",
+    "purpose": "Provides reference for all participants. FAHs should be planned as close to parallel to FLOT as possible.",
+    "permissive": false,
+    "impactOnCAS": "JTAC uses FLOT as reference in situation update. FAH geometry planned relative to FLOT. Short weapons effects along bomb-fall line checked against FLOT.",
+    "jpReference": "Ch III, Figure III-18"
+  },
+  {
+    "type": "ROZ",
+    "name": "Restricted Operations Zone",
+    "description": "Airspace of defined dimensions designated to restrict specific operations to specific aircraft/activities.",
+    "purpose": "Typically used for UAV operations, artillery airspace, or special operations.",
+    "permissive": false,
+    "impactOnCAS": "CAS aircraft must avoid or coordinate transit through ROZs. JTAC passes ROZ information in situation update. May affect routing, holding, and attack geometry.",
+    "jpReference": "Ch III, Figure III-16"
+  },
+  {
+    "name": "Kill Box",
+    "description": "A three-dimensional area reference that enables the integration of joint fires. A kill box does not have a specific ground scheme of maneuver.",
+    "purpose": "Provides standardized area reference for coordinating fires across multiple agencies.",
+    "permissive": true,
+    "impactOnCAS": "Kill boxes must be checked as 'COLD' for CAS (no uncoordinated surface fires during CAS). JTAC verifies kill box status before routing aircraft.",
+    "jpReference": "Ch III, Figure III-18"
+  }
+]

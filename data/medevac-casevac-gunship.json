@@ -1,0 +1,243 @@
+{
+  "source": "ATP 4-02.2 (Medical Evacuation), GTA 08-01-004, MCWP 3-23.1 Appendix H",
+  "description": "MEDEVAC 9-Line request format, CASEVAC procedures, and SOF AC-130 Gunship 5-Line CFF",
+
+  "medevac9Line": {
+    "description": "Standard 9-Line MEDEVAC request format. Lines 1-5 MUST be transmitted during initial contact. Lines 6-9 may be transmitted while aircraft is en route. Entire transmission should take no longer than 25 seconds.",
+    "initiatingCall": "I HAVE A MEDEVAC REQUEST",
+    "lines": [
+      {
+        "line": 1,
+        "name": "Location of Pickup Site",
+        "format": "Grid coordinates (encrypted if nonsecure)",
+        "priority": "initial",
+        "notes": "Use 8-digit grid minimum. Include grid zone letters if SOP requires."
+      },
+      {
+        "line": 2,
+        "name": "Radio Frequency, Call Sign, and Suffix",
+        "format": "Frequency of radio at pickup site, call sign of person to contact",
+        "priority": "initial",
+        "notes": "Call sign and suffix may be transmitted in the clear. Frequency should be encrypted on nonsecure nets."
+      },
+      {
+        "line": 3,
+        "name": "Number of Patients by Precedence",
+        "format": "Brevity code + number of patients",
+        "priority": "initial",
+        "options": [
+          { "code": "A", "precedence": "URGENT", "timeframe": "Within 2 hours", "description": "Emergency case requiring immediate evacuation to save life, limb, or eyesight" },
+          { "code": "B", "precedence": "URGENT SURGICAL", "timeframe": "Within 2 hours", "description": "Requires surgical intervention within 2 hours to save life" },
+          { "code": "C", "precedence": "PRIORITY", "timeframe": "Within 4 hours", "description": "Patient will deteriorate to URGENT without evacuation within 4 hours" },
+          { "code": "D", "precedence": "ROUTINE", "timeframe": "Within 24 hours", "description": "Patient stable, requires further medical care within 24 hours" },
+          { "code": "E", "precedence": "CONVENIENCE", "timeframe": "No time constraint", "description": "Administrative move, not a medical emergency" }
+        ],
+        "notes": "If 2 or more categories in same request, insert 'BREAK' between each category."
+      },
+      {
+        "line": 4,
+        "name": "Special Equipment Required",
+        "format": "Brevity code",
+        "priority": "initial",
+        "options": [
+          { "code": "A", "equipment": "None" },
+          { "code": "B", "equipment": "Hoist", "description": "Cannot land helicopter, patient must be hoisted up" },
+          { "code": "C", "equipment": "Extraction Equipment", "description": "Patient trapped/encased, requires extraction tools" },
+          { "code": "D", "equipment": "Ventilator", "description": "Patient requires mechanical ventilation during transport" }
+        ]
+      },
+      {
+        "line": 5,
+        "name": "Number of Patients by Type",
+        "format": "L + number (litter) and/or A + number (ambulatory)",
+        "priority": "initial",
+        "notes": "Insert 'BREAK' between litter and ambulatory entries. L = litter (cannot sit), A = ambulatory (can sit)."
+      },
+      {
+        "line": 6,
+        "name": "Security of Pickup Site (Wartime) / Number and Type of Wounded (Peacetime)",
+        "format": "Brevity code",
+        "priority": "en_route",
+        "wartime_options": [
+          { "code": "N", "security": "No enemy troops in area" },
+          { "code": "P", "security": "Possibly enemy troops in area", "instruction": "Approach with caution" },
+          { "code": "E", "security": "Enemy troops in area", "instruction": "Approach with caution" },
+          { "code": "X", "security": "Enemy troops in area", "instruction": "Armed escort required" }
+        ],
+        "peacetime": "Report number and type of wounded (gunshot, shrapnel, burns, etc.)"
+      },
+      {
+        "line": 7,
+        "name": "Method of Marking Pickup Site",
+        "format": "Brevity code",
+        "priority": "en_route",
+        "options": [
+          { "code": "A", "method": "Panels", "notes": "Specify color" },
+          { "code": "B", "method": "Pyrotechnic signal" },
+          { "code": "C", "method": "Smoke signal", "notes": "Do not announce color — let aircrew identify to prevent enemy deception" },
+          { "code": "D", "method": "None" },
+          { "code": "E", "method": "Other", "notes": "Specify (e.g., IR strobe, VS-17 panel, chemlights)" }
+        ]
+      },
+      {
+        "line": 8,
+        "name": "Patient Nationality and Status",
+        "format": "Brevity code",
+        "priority": "en_route",
+        "options": [
+          { "code": "A", "status": "US Military" },
+          { "code": "B", "status": "US Civilian" },
+          { "code": "C", "status": "Non-US Military" },
+          { "code": "D", "status": "Non-US Civilian" },
+          { "code": "E", "status": "EPW (Enemy Prisoner of War)" }
+        ]
+      },
+      {
+        "line": 9,
+        "name": "CBRN Contamination (Wartime only)",
+        "format": "Brevity code — include only when contamination exists",
+        "priority": "en_route",
+        "options": [
+          { "code": "N", "contamination": "Nuclear" },
+          { "code": "B", "contamination": "Biological" },
+          { "code": "C", "contamination": "Chemical" }
+        ]
+      }
+    ],
+    "mist_report": {
+      "description": "MIST report is additional information sent after the 9-line when time permits. Some multinational partners require it.",
+      "format": ["M - Mechanism of injury", "I - Injury type/location", "S - Signs (vital signs, consciousness level)", "T - Treatment given"]
+    },
+    "sample": {
+      "call": "Dustoff 21, this is Reaper 12, I HAVE A MEDEVAC REQUEST, over.",
+      "line1": "Line 1: Grid NK 1234 5678, over.",
+      "line2": "Line 2: Freq 34.50, call sign Reaper 12, over.",
+      "line3": "Line 3: Alpha - 1, Charlie - 2, over.",
+      "line4": "Line 4: Alpha, over.",
+      "line5": "Line 5: Litter 1, Ambulatory 2, over.",
+      "line6": "Line 6: November, over.",
+      "line7": "Line 7: Charlie - purple smoke, over.",
+      "line8": "Line 8: Alpha, over.",
+      "line9": "Line 9: None, over."
+    }
+  },
+
+  "casevac": {
+    "description": "CASEVAC (Casualty Evacuation) uses non-medical vehicles or aircraft of opportunity. No structured 9-line format required — uses abbreviated request. CASEVAC prioritizes speed over medical capability. No Geneva Convention protections (vehicles are not marked with Red Cross). Used when tactical situation is too dangerous for dedicated MEDEVAC or when MEDEVAC is unavailable.",
+    "differences_from_medevac": [
+      "Uses any available vehicle or aircraft, not dedicated air ambulances",
+      "May have little or no medical equipment on board",
+      "Patient may not receive en route care during transport",
+      "Vehicles are not marked with Red Cross — no Geneva Convention protection",
+      "Does not follow structured 9-line request protocol",
+      "Prioritizes speed and proximity over medical capability"
+    ],
+    "abbreviated_request": {
+      "format": [
+        "Number of casualties and type (urgent/priority/routine)",
+        "Grid location for pickup",
+        "Special equipment needed (if any)",
+        "Pickup site security (enemy activity)",
+        "Method of marking",
+        "Brief description of wounds"
+      ],
+      "notes": "CASEVAC requests are typically made on the unit tactical net rather than a dedicated medical net. The ground commander makes the decision to CASEVAC based on the tactical situation and available assets."
+    }
+  },
+
+  "sofGunshipCFF": {
+    "description": "AC-130 Gunship 5-Line Call for Fire. Used instead of the standard CAS 9-line when working with AC-130 gunships. The 5-line is 'friendly-centric' — starts with friendly position rather than IP/heading. Transmission of the fire mission IS clearance to fire unless 'At My Command' is specified.",
+    "source": "MCWP 3-23.1 Appendix H, JP 3-09.3 Figure III-32",
+    "format": [
+      {
+        "line": 1,
+        "name": "Observer / Warning Order",
+        "format": "[AC-130 callsign], this is [terminal controller callsign], Fire Mission, over.",
+        "example": "Spooky 21, this is Talon 14, Fire Mission, over."
+      },
+      {
+        "line": 2,
+        "name": "Friendly Location / Mark",
+        "format": "My position is [TRP, grid, etc.] marked by [beacon, IR strobe, etc.]",
+        "example": "My position is grid NK 234 567, marked by IR strobe, over.",
+        "notes": "First priority is ALWAYS identifying friendly positions. Various aids: strobe lights, flares, IR tape, electronic beacons, radar reflectors."
+      },
+      {
+        "line": 3,
+        "name": "Target Location",
+        "format": "Target location is [magnetic bearing and range in meters, TRP, grid, etc.]",
+        "example": "Target location is bearing 270 magnetic, range 800 meters.",
+        "notes": "When using radar beacons, all target ranges and bearings are from the beacon location. Shorter offset = more accurate delivery."
+      },
+      {
+        "line": 4,
+        "name": "Target Description / Mark",
+        "format": "Target is [target description], marked by [IR pointer, tracer, etc.], over.",
+        "example": "Target is enemy squad in treeline, marked by IR pointer, over."
+      },
+      {
+        "line": 5,
+        "name": "Remarks",
+        "format": "Threats, danger close clearance, restrictions, At My Command, etc.",
+        "example": "Danger close, cleared danger close, Commander Smith initials JS. No fire north of the road.",
+        "notes": "Danger close distances: 600m for 105mm, 155m for 40mm, 105m for 25mm, 100m for 20/30mm. For closer fire, observer must accept responsibility for increased risk by stating 'Cleared Danger Close'."
+      }
+    ],
+    "specialProcedures": {
+      "clearance": "Transmission of the fire mission IS clearance to fire (unlike CAS 9-line which requires separate CLEARED HOT). Exception: if 'At My Command' is added to Line 5.",
+      "atMyCommand": "Add 'At My Command' on Line 5. Gunship will call 'Ready to Fire' when ready. Observer then says 'Fire' when ready.",
+      "adjustFire": "Adjust only for marking rounds or incorrect target. Adjust from impact by giving range (meters) and cardinal direction (north, south, east, west).",
+      "donts": [
+        "Do NOT ask the gunship to identify colors",
+        "Do NOT reference clock positions",
+        "Do NOT pass run-in headings or no-fire headings",
+        "Do NOT correct left/right or short/long — use cardinal directions and meters"
+      ]
+    },
+    "weatherMinimums": {
+      "below4500ftAGL": "Only forward weapons (20/25mm) available",
+      "below3000ftAGL": "No weapons capable of providing fire support"
+    },
+    "dangerCloseDistances": {
+      "105mm": 600,
+      "40mm": 155,
+      "25mm": 105,
+      "20mm_30mm": 100
+    }
+  },
+
+  "rwCAS5Line": {
+    "description": "Rotary-Wing CAS 5-Line Brief. Friendly-centric request used by non-JTAC qualified personnel (PLs, PSGs) when working with attack helicopters. Requires strong SA of both friendly and enemy positions. If SA is insufficient, use standard JTAC 9-Line instead.",
+    "authorization": "PLs and PSGs are authorized. SQD LDRs/SSGs only in extreme cases.",
+    "format": [
+      {
+        "line": 1,
+        "name": "Observer / Warning Order",
+        "format": "[Callsign], this is [callsign], requesting CAS, over."
+      },
+      {
+        "line": 2,
+        "name": "Friendly Location / Mark",
+        "format": "Friendlies are at [grid/TRP], marked by [VS-17 panel, IR strobe, etc.]",
+        "notes": "NEVER use the same marking technique for both friendly and enemy positions"
+      },
+      {
+        "line": 3,
+        "name": "Enemy Location / Mark",
+        "format": "Enemy is [cardinal/azimuth direction and distance from friendly position], marked by [IR pointer, tracer, etc.]",
+        "notes": "Always given using a different method from the enemy location marking"
+      },
+      {
+        "line": 4,
+        "name": "Target Description",
+        "format": "[Type, number, activity, protection] (e.g., '3 dismounts with RPGs in treeline')"
+      },
+      {
+        "line": 5,
+        "name": "Remarks / Restrictions",
+        "format": "FAH, LTL/PLT, surface-to-air threats, SEAD, ACAs, Danger Close + GFC initials, additional calls requested, GTL/hazards/weather, TOT/TTT"
+      }
+    ],
+    "notes": "RW CAS 5-Line is similar to the Army's CCA (Close Combat Attack) request but requires Type I/II/III control designation and more SA than a CCA request. Pilots, JTAC, and support personnel must be aware requests may come from non-JTAC qualified personnel — extra attention to clearance authorization."
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "source": "TC 3-09.81, Field Artillery Manual Cannon Gunnery, April 2016",
+  "description": "FDC constraint rules for AI fire direction officer — conditions under which the FDO rejects, modifies, or flags a fire mission",
+
+  "fiveRequirementsForAccurateFire": [
+    "Target location and size",
+    "Firing unit location",
+    "Weapon and ammunition information",
+    "Meteorological information",
+    "Computational procedures"
+  ],
+
+  "fdoDecisionConstraints": {
+    "description": "The FDO evaluates every fire mission against these constraints before issuing fire commands. Any violation results in pushback to the observer.",
+
+    "rangeConstraints": {
+      "outOfRange": {
+        "condition": "Target range exceeds maximum range for the selected charge",
+        "fdoResponse": "CANNOT COMPLY, TARGET IS OUT OF RANGE. Request observer select closer unit or FDO selects higher charge if available.",
+        "aiAction": "Compare target range to max range per charge from Table F Column 1. If no charge can reach, reject mission."
+      },
+      "belowMinRange": {
+        "condition": "Target range is less than minimum range for the selected charge at low angle",
+        "fdoResponse": "CANNOT COMPLY, TARGET IS BELOW MINIMUM RANGE. FDO may select lower charge or switch to high angle fire.",
+        "aiAction": "Compare target range to minimum range per charge. Min range at low angle occurs at max elevation (~800 mils for 155mm). Below that, high angle required."
+      },
+      "chargeSelection": {
+        "rule": "FDO selects the charge with the lowest Probable Error in Range (PER) that can reach the target",
+        "source": "TFT Charge Selection Table (Figure 7-8)",
+        "aiAction": "Enter charge selection table with range, select charge in gray-shaded zone (lowest PER). Consider barrel wear, max ordinate for airspace, and intervening crests."
+      }
+    },
+
+    "safetyConstraints": {
+      "safetyT": {
+        "description": "The Safety T defines the limits of safe fire — min/max QE, deflection limits, and min fuze settings derived from the range safety card",
+        "components": [
+          "Maximum QE (corresponds to maximum range line)",
+          "Minimum QE (corresponds to minimum range line or XO's min QE, whichever is higher)",
+          "Left deflection limit",
+          "Right deflection limit",
+          "Minimum fuze settings (MTSQ/ET and VT)"
+        ],
+        "fdoResponse": "CHECK FIRING — mission data falls outside Safety T limits",
+        "aiAction": "Compare computed QE to Safety T min/max QE. Compare computed deflection to lateral limits. If VT fuze, compare fuze setting to minimum VT setting."
+      },
+
+      "minimumQE": {
+        "description": "Lowest QE that ensures rounds clear all visible crests between the firing unit and the target",
+        "computation": "Min QE = Angle1 (site to crest) + Angle2 (5m vertical clearance) + Angle3 (complementary angle of site) + Angle4 (elevation at PCR) + Angle5 (2 forks safety factor)",
+        "vtFuzeClearance": {
+          "normal_terrain_m": 70,
+          "marshy_wet_terrain_m": 105,
+          "water_snow_ice_m": 140
+        },
+        "fdoResponse": "CANNOT COMPLY, QE IS BELOW MINIMUM QE FOR THIS POSITION. Decrease charge, fire high angle, or change fuze.",
+        "aiAction": "If computed QE < XO's reported min QE for any gun in the platoon, reject or modify mission."
+      },
+
+      "interveningCrest": {
+        "description": "Any obstruction between the firing unit and the target NOT visible from the firing unit",
+        "options": [
+          "Option 1 (preferred): Compute firing data to the crest including all nonstandard conditions, add 2 forks",
+          "Option 2: Compute min QE to the crest same as XO's min QE procedure",
+          "Option 3: Use trajectory tables in TFT appendix"
+        ],
+        "fdoResponse": "CANNOT COMPLY, ROUND WILL NOT CLEAR INTERVENING CREST AT CHARGE [X]. Recommend charge [Y] or high angle.",
+        "aiAction": "If known intervening crest exists, compute QE to crest + 2 forks. If mission QE is lower, reject and recommend higher charge or high angle."
+      },
+
+      "maxOrdinate": {
+        "description": "Maximum height of the trajectory above the gun position. Critical for airspace deconfliction.",
+        "source": "TFT Table G, Column 11",
+        "fdoResponse": "Advise ACA/JTAC of max ordinate for airspace deconfliction. If max ordinate conflicts with active ACA, coordinate before firing.",
+        "aiAction": "Extract max ordinate from Table G at the computed range/charge. Report to airspace control if it enters an active ACA or ROZ."
+      }
+    },
+
+    "angleT": {
+      "description": "The angle at the target between the observer-target line and the gun-target line. When Angle T ≥ 500 mils, the FDC MUST inform the observer because corrections will be magnified.",
+      "threshold_mils": 500,
+      "fdoResponse": "ANGLE T IS [X] MILS — observer corrections will be affected. Observer should reduce correction amounts.",
+      "aiAction": "Compute angle T from observer and gun positions. If ≥ 500 mils, include in MTO. Observer may need to cut corrections."
+    },
+
+    "probableErrorInRange": {
+      "description": "When PER ≥ 38 meters during a normal mission (or ≥ 25 meters during precision registration), the FDC must inform the observer.",
+      "normalThreshold_m": 38,
+      "precisionThreshold_m": 25,
+      "fdoResponse": "PER IS [X] METERS — inform observer for consideration in adjustment.",
+      "source": "TFT Table G, Column 3",
+      "aiAction": "Extract PER from Table G at range/charge. If ≥ threshold, include in MTO or additional info."
+    },
+
+    "traverseLimits": {
+      "description": "Each weapon system has a maximum traverse capability without relaying the piece (moving the trails).",
+      "m109": { "traverse_mils": 400, "notes": "Turret traverse, effectively unlimited in azimuth" },
+      "m777": { "traverse_mils": 400, "notes": "Left 400 mils, right 400 mils from center (800 total). Beyond requires re-laying." },
+      "m119": { "traverse_mils": 400, "notes": "Similar to M777. Faster to re-lay due to lighter weight." },
+      "fdoResponse": "Target is outside battery traverse limits. Re-lay required — expect delay of 2-3 minutes.",
+      "aiAction": "If target azimuth exceeds current battery traverse limits, advise observer of delay for re-laying."
+    },
+
+    "rateOfFireLimits": {
+      "description": "Sustained rate of fire must not be exceeded to prevent barrel overheating and premature tube wear",
+      "systems": {
+        "M119": { "max_rpm": 8, "max_duration_min": 2, "sustained_rpm": 3, "sustained_duration_min": 30 },
+        "M777": { "max_rpm": 5, "max_duration_min": 2, "sustained_rpm": 2, "sustained_duration_min": 30 },
+        "M109": { "max_rpm": 4, "max_duration_min": 3, "sustained_rpm": 1, "sustained_duration_min": "indefinite" }
+      },
+      "fdoResponse": "Rate of fire limited to sustained rate — battery has exceeded maximum burst rate.",
+      "aiAction": "Track rounds fired per gun. If max burst rate exceeded, throttle to sustained rate."
+    },
+
+    "dangerClose": {
+      "mortar_artillery_m": 600,
+      "naval_5inch_m": 750,
+      "rule": "When rounds will impact within danger close distance of ANY friendly troops, observer MUST declare DANGER CLOSE and provide GFC initials accepting risk.",
+      "fdoResponse": "TARGET IS DANGER CLOSE. Confirm GFC initials and acceptance of risk before firing.",
+      "aiAction": "Compute distance from target to nearest known friendly position. If within DC distance, require DANGER CLOSE declaration and GFC initials before issuing fire commands.",
+      "creepingFireRule": "In danger close situations, use creeping fire technique — adjustments of 100m or less, always creeping toward the target."
+    },
+
+    "ammunitionConstraints": {
+      "fuzeArmingDistance": {
+        "VT_M732": "Arms 3 seconds before time set. Known to arm up to 5.5 seconds early. Add 5.5 sec to TOF for minimum VT fuze setting.",
+        "PD": "Arms after leaving muzzle. No minimum time constraint."
+      },
+      "restrictedMunitions": {
+        "DPICM": "Cluster munitions — may be restricted by ROE/theater policy due to dud rate. FDO must verify authorization.",
+        "WP": "Incendiary — may be restricted near civilians. FDO must verify ROE authorization.",
+        "illumination": "Must consider illumination burnout height and drift. Determine max effective illumination area."
+      }
+    }
+  },
+
+  "highAngleFire": {
+    "description": "High angle fire is used when low angle fire cannot reach the target (dead space behind cover), when minimum range at low angle is too great, or when intervening crests prevent low angle engagement.",
+    "characteristics": [
+      "Increase in elevation DECREASES range (opposite of low angle)",
+      "Projectile arrives at steep angle — more effective against troops in trenches/fortifications",
+      "Longer time of flight — less responsive",
+      "Mortars fire ONLY high angle",
+      "Used for targets in defilade or reverse slopes"
+    ],
+    "fdoResponse": "Switching to high angle fire. Expect increased time of flight.",
+    "aiAction": "If target is in defilade, behind cover, or below min range at low angle, recommend high angle. Notify observer of increased TOF."
+  },
+
+  "mtoFormat": {
+    "description": "Message to Observer — the FDC's response to the observer's call for fire",
+    "elements": [
+      "Units to fire (which battery/battalion)",
+      "Changes to call for fire (any FDO modifications)",
+      "Number of rounds",
+      "Target number assignment"
+    ],
+    "additionalInfo": [
+      "PER if ≥ 38m",
+      "Angle T if ≥ 500 mils",
+      "TOF (for moving targets, aerial observers, high angle missions)",
+      "Laser PRF code (for Copperhead)"
+    ]
+  },
+
+  "fdcCommands": {
+    "SHOT": "Transmitted after each round in adjustment and after initial round in FFE. Observer acknowledges: SHOT, OUT.",
+    "SPLASH": "5 seconds before round impact. Observer: SPLASH, OUT. MUST be sent for aerial observers and high angle fire.",
+    "ROUNDS_COMPLETE": "All rounds specified in FFE have been fired.",
+    "CHECK_FIRING": "Immediate halt to firing. Used only for safety — may result in loaded rounds stuck in tubes.",
+    "CEASE_LOADING": "Stop loading rounds. Already-loaded rounds may be fired.",
+    "CANCEL_CHECK_FIRING": "Resume firing after CHECK FIRING."
+  }
+}

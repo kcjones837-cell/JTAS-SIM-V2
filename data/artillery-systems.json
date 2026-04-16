@@ -1,0 +1,397 @@
+[
+  {
+    "id": "M224",
+    "designation": "M224A1",
+    "name": "60mm Lightweight Mortar",
+    "type": "mortar",
+    "caliber": "60mm",
+    "category": "light_mortar",
+    "crew": 3,
+    "weight_lbs": 37.5,
+    "unit_assignment": "Infantry company mortar section (2 per section)",
+    "towed_by": "Man-portable",
+    "transportable_by": ["Man-pack", "UH-60", "CH-47", "Airdrop"],
+    "range": {
+      "max_conventional_m": 3490,
+      "max_handheld_m": 1340,
+      "min_m": 45
+    },
+    "rate_of_fire": {
+      "max_rpm": 30,
+      "max_duration_min": 4,
+      "sustained_rpm": 20,
+      "sustained_duration_min": 20
+    },
+    "ammunition": [
+      { "designation": "M720A1", "type": "HE", "weight_lbs": 4, "fuze": "PD/Delay", "notes": "Standard HE round" },
+      { "designation": "M888", "type": "HE", "weight_lbs": 3.5, "fuze": "Multi-option", "notes": "0.79 lb Comp B filler" },
+      { "designation": "M1061", "type": "HE Enhanced", "weight_lbs": 4, "fuze": "Multi-option", "notes": "Enhanced lethality/fragmentation, insensitive munition" },
+      { "designation": "M722A1", "type": "WP Smoke", "weight_lbs": 4, "fuze": "PD", "notes": "White phosphorus screening/marking" },
+      { "designation": "M721", "type": "Illumination", "weight_lbs": 3.7, "fuze": "Time", "notes": "Visible light illumination, 300,000 candlepower, 25 sec burn" },
+      { "designation": "M767", "type": "IR Illumination", "weight_lbs": 3.7, "fuze": "Time", "notes": "Infrared illumination for NVD-equipped forces" }
+    ],
+    "max_ordinate_m": 1340,
+    "dangerClose_m": 600,
+    "notes": "Can be fired in conventional (bipod) or handheld mode. Drop-fired or trigger-fired. M224A1 is 20% lighter than legacy M224. Ideal for close protective fires, urban combat, restricted terrain.",
+    "phase": 2
+  },
+  {
+    "id": "M252",
+    "designation": "M252A1",
+    "name": "81mm Medium Mortar",
+    "type": "mortar",
+    "caliber": "81mm",
+    "category": "medium_mortar",
+    "crew": 5,
+    "weight_lbs": 79,
+    "unit_assignment": "Infantry battalion mortar platoon",
+    "towed_by": "Man-portable (3-person carry)",
+    "transportable_by": ["Man-pack", "HMMWV", "UH-60", "CH-47"],
+    "range": {
+      "max_m": 5650,
+      "min_m": 70
+    },
+    "rate_of_fire": {
+      "max_rpm": 33,
+      "max_duration_min": 2,
+      "sustained_rpm": 15,
+      "sustained_duration_min": "indefinite"
+    },
+    "ammunition": [
+      { "designation": "M821A3", "type": "HE", "weight_lbs": 10.7, "fuze": "PD/Delay/Proximity", "notes": "Standard HE, 2.1 lb Comp B filler" },
+      { "designation": "M889A2", "type": "HE", "weight_lbs": 8, "fuze": "Multi-option", "notes": "Reduced-range practice HE (also lethal)" },
+      { "designation": "M819", "type": "WP Smoke", "weight_lbs": 9, "fuze": "PD", "notes": "White phosphorus smoke/screening" },
+      { "designation": "M853A1", "type": "Illumination", "weight_lbs": 9.2, "fuze": "Time", "notes": "Visible light, 500,000 candlepower, 60 sec burn" },
+      { "designation": "M816", "type": "IR Illumination", "weight_lbs": 9, "fuze": "Time", "notes": "Infrared illumination for NVD operations" },
+      { "designation": "M375", "type": "Smoke (colored)", "weight_lbs": 8.5, "fuze": "PD", "notes": "Red, green, yellow, violet smoke for marking" }
+    ],
+    "max_ordinate_m": 2300,
+    "dangerClose_m": 600,
+    "notes": "Based on British L16A2. Gravity-fired smoothbore. M252A1 is 12 lbs lighter using aluminum/titanium/kevlar. Can also fire M303 sub-caliber insert for 81mm ammunition in M120 mortar.",
+    "phase": 2
+  },
+  {
+    "id": "M120",
+    "designation": "M120/M121",
+    "name": "120mm Heavy Mortar",
+    "type": "mortar",
+    "caliber": "120mm",
+    "category": "heavy_mortar",
+    "crew": 5,
+    "weight_lbs": 320,
+    "unit_assignment": "Infantry battalion mortar platoon, Stryker mortar carrier (M1129)",
+    "towed_by": "M998 HMMWV with M1100 trailer",
+    "transportable_by": ["HMMWV/trailer", "M1064A3 tracked carrier", "M1129 Stryker mortar carrier", "CH-47"],
+    "range": {
+      "max_m": 7240,
+      "min_m": 200
+    },
+    "rate_of_fire": {
+      "max_rpm": 16,
+      "max_duration_min": 1,
+      "sustained_rpm": 4,
+      "sustained_duration_min": "indefinite"
+    },
+    "ammunition": [
+      { "designation": "M933A1", "type": "HE", "weight_lbs": 31, "fuze": "PD/Delay/Proximity", "notes": "Standard HE, lethal radius 69m" },
+      { "designation": "M929", "type": "WP Smoke", "weight_lbs": 30, "fuze": "PD", "notes": "White phosphorus smoke" },
+      { "designation": "M930", "type": "Illumination", "weight_lbs": 29, "fuze": "Time", "notes": "Visible light, 800,000 candlepower, 60 sec burn" },
+      { "designation": "XM395", "type": "Precision Guided Mortar Munition (PGMM)", "weight_lbs": 32, "fuze": "PD", "notes": "GPS/laser guided, CEP <10m, range 7,200m. Also called APMI." }
+    ],
+    "max_ordinate_m": 3500,
+    "dangerClose_m": 600,
+    "notes": "Based on Israeli Soltam K6. M120 is towed/dismounted variant, M121 is vehicle-mounted variant (M1064A3, M1129). HE round lethal radius 69m approaches 155mm capability. Can fire 81mm rounds with M303 sub-caliber insert.",
+    "phase": 2
+  },
+  {
+    "id": "M119",
+    "designation": "M119A3",
+    "name": "105mm Lightweight Towed Howitzer",
+    "type": "howitzer",
+    "caliber": "105mm",
+    "category": "light_artillery",
+    "crew": 7,
+    "weight_lbs": 4700,
+    "unit_assignment": "IBCT field artillery battalion (2 batteries of 6 guns)",
+    "towed_by": "M1097/M1152 HMMWV",
+    "transportable_by": ["HMMWV tow", "CH-47 sling load", "UH-60 (partial config)", "Airdrop", "C-130"],
+    "range": {
+      "max_standard_m": 11500,
+      "max_rap_m": 14000,
+      "min_m": 300,
+      "direct_fire_m": 2000
+    },
+    "rate_of_fire": {
+      "max_rpm": 8,
+      "max_duration_min": 2,
+      "sustained_rpm": 3,
+      "sustained_duration_min": 30
+    },
+    "ammunition": [
+      { "designation": "M1 HE", "type": "HE", "weight_lbs": 33, "fuze": "PD/VT/Delay", "notes": "Standard 105mm HE" },
+      { "designation": "M548 RAP", "type": "HE RAP", "weight_lbs": 31, "fuze": "PD/VT", "notes": "Rocket-assisted projectile, extends range to 14km" },
+      { "designation": "M314 Illumination", "type": "Illumination", "weight_lbs": 30, "fuze": "Time", "notes": "1,000,000 candlepower, 70 sec burn" },
+      { "designation": "M60 WP", "type": "WP Smoke", "weight_lbs": 29, "fuze": "PD", "notes": "White phosphorus smoke/incendiary" },
+      { "designation": "M84 Smoke", "type": "HC Smoke", "weight_lbs": 29, "fuze": "Time", "notes": "Hexachloroethane base-ejection smoke" },
+      { "designation": "M916 DPICM", "type": "DPICM", "weight_lbs": 33, "fuze": "Time", "notes": "Dual-purpose ICM, 18 M80 bomblets. Anti-armor/anti-personnel." }
+    ],
+    "max_ordinate_m": 5200,
+    "dangerClose_m": 600,
+    "notes": "American version of British L119 Light Gun. Used by airborne, air assault, and light infantry brigades. M119A3 adds digital fire control, GPS INU, and digital comms to FDC. Approximately 500 units in US inventory.",
+    "phase": 2
+  },
+  {
+    "id": "M777",
+    "designation": "M777A2",
+    "name": "155mm Lightweight Towed Howitzer",
+    "type": "howitzer",
+    "caliber": "155mm",
+    "category": "medium_artillery",
+    "crew": 8,
+    "weight_lbs": 9800,
+    "unit_assignment": "IBCT FA battalion (1 battery of 6 guns), SBCT FA battalion (3 batteries of 6 guns)",
+    "towed_by": "FMTV 5-ton truck",
+    "transportable_by": ["FMTV tow", "CH-47 sling load", "MV-22 external", "C-130", "C-17"],
+    "range": {
+      "max_standard_m": 24700,
+      "max_rap_m": 30000,
+      "max_excalibur_m": 40000,
+      "min_m": 500
+    },
+    "rate_of_fire": {
+      "max_rpm": 5,
+      "max_duration_min": 2,
+      "sustained_rpm": 2,
+      "sustained_duration_min": 30
+    },
+    "ammunition": [
+      { "designation": "M795", "type": "HE", "weight_lbs": 95, "fuze": "PD/VT/Delay", "notes": "Standard 155mm HE, insensitive munition" },
+      { "designation": "M549A1 RAP", "type": "HE RAP", "weight_lbs": 97, "fuze": "PD/VT", "notes": "Rocket-assisted, extends range to 30km" },
+      { "designation": "M982 Excalibur", "type": "GPS-guided HE", "weight_lbs": 106, "fuze": "PD/HOB", "notes": "GPS/INS guided, CEP <2m, range 40km. Can be used within 75-150m of friendlies." },
+      { "designation": "M1156 PGK", "type": "Precision Guidance Kit", "weight_lbs": 3, "fuze": "PD/VT", "notes": "GPS fuze that screws onto standard HE rounds. Reduces CEP to <30m. Works with M795." },
+      { "designation": "M485A2 Illumination", "type": "Illumination", "weight_lbs": 88, "fuze": "Time", "notes": "2,000,000 candlepower, 120 sec burn" },
+      { "designation": "M110A2 WP", "type": "WP Smoke", "weight_lbs": 90, "fuze": "PD", "notes": "White phosphorus smoke/incendiary" },
+      { "designation": "M825A1", "type": "HC Smoke", "weight_lbs": 95, "fuze": "Time", "notes": "WP felt wedge base-ejection smoke. Very effective screening." },
+      { "designation": "M864 DPICM", "type": "DPICM (base-bleed)", "weight_lbs": 95, "fuze": "Time", "notes": "72 M85/M42 bomblets, base-bleed extends range. Anti-armor/anti-personnel." },
+      { "designation": "M898 SADARM", "type": "Sensor-fuzed", "weight_lbs": 103, "fuze": "Time", "notes": "2 x autonomous anti-armor submunitions with IR/millimeter wave seekers" },
+      { "designation": "M712 Copperhead", "type": "Laser-guided", "weight_lbs": 138, "fuze": "PD", "notes": "Semi-active laser homing anti-armor. Requires laser designator. Range 3-16km." }
+    ],
+    "max_ordinate_m": 9500,
+    "dangerClose_m": 600,
+    "notes": "Titanium/aluminum construction at less than half the weight of M198. Digital fire control (M777A2). Excalibur-compatible. Used by Army SBCT, IBCT, and USMC. 2,500 rounds barrel life. Over 1,250 in service globally.",
+    "phase": 1
+  },
+  {
+    "id": "M109A7",
+    "designation": "M109A7 Paladin PIM",
+    "name": "155mm Self-Propelled Howitzer",
+    "type": "howitzer",
+    "caliber": "155mm",
+    "category": "heavy_artillery",
+    "crew": 4,
+    "weight_lbs": 78000,
+    "unit_assignment": "ABCT field artillery battalion (3 batteries of 6 guns)",
+    "towed_by": null,
+    "transportable_by": ["Self-propelled", "C-17", "C-5", "Rail", "Ship"],
+    "range": {
+      "max_standard_m": 24000,
+      "max_rap_m": 30000,
+      "max_excalibur_m": 40000,
+      "min_m": 500
+    },
+    "rate_of_fire": {
+      "max_rpm": 4,
+      "max_duration_min": 3,
+      "sustained_rpm": 1,
+      "sustained_duration_min": "indefinite"
+    },
+    "ammunition": [
+      { "designation": "M795", "type": "HE", "weight_lbs": 95, "fuze": "PD/VT/Delay", "notes": "Standard 155mm HE" },
+      { "designation": "M549A1 RAP", "type": "HE RAP", "weight_lbs": 97, "fuze": "PD/VT", "notes": "Rocket-assisted, extends range to 30km" },
+      { "designation": "M982 Excalibur", "type": "GPS-guided HE", "weight_lbs": 106, "fuze": "PD/HOB", "notes": "GPS/INS guided, CEP <2m, range 40+km" },
+      { "designation": "M1156 PGK", "type": "Precision Guidance Kit", "weight_lbs": 3, "fuze": "GPS-aided", "notes": "GPS fuze, reduces CEP to <30m on standard rounds" },
+      { "designation": "M485A2 Illumination", "type": "Illumination", "weight_lbs": 88, "fuze": "Time", "notes": "2,000,000 candlepower" },
+      { "designation": "M110A2 WP", "type": "WP Smoke", "weight_lbs": 90, "fuze": "PD", "notes": "White phosphorus" },
+      { "designation": "M864 DPICM", "type": "DPICM", "weight_lbs": 95, "fuze": "Time", "notes": "72 anti-armor/anti-personnel submunitions" },
+      { "designation": "M712 Copperhead", "type": "Laser-guided", "weight_lbs": 138, "fuze": "PD", "notes": "Semi-active laser homing" }
+    ],
+    "mobility": {
+      "engine": "Cummins diesel 600 hp",
+      "max_speed_mph": 35,
+      "road_range_miles": 217,
+      "chassis": "Bradley-derived tracked chassis"
+    },
+    "onboard_ammo_capacity": 40,
+    "max_ordinate_m": 9500,
+    "dangerClose_m": 600,
+    "notes": "Latest M109 variant. Bradley-derived chassis for commonality with ABCT. Digital fire control, automated ammunition handling, GPS/INS self-location. M992A3 FAASV provides ammo resupply. Approximately 300 M109A7 + 370 M109A6 in US inventory as of 2025. M1299 ERCA replacement cancelled March 2024.",
+    "phase": 2
+  },
+  {
+    "id": "M142",
+    "designation": "M142 HIMARS",
+    "name": "High Mobility Artillery Rocket System",
+    "type": "rocket_system",
+    "caliber": "227mm rockets / 610mm missiles",
+    "category": "rocket_artillery",
+    "crew": 3,
+    "weight_lbs": 35000,
+    "unit_assignment": "Division artillery, corps artillery, FA brigades",
+    "towed_by": null,
+    "transportable_by": ["Self-propelled (wheeled)", "C-130", "C-17", "C-5"],
+    "munitions": [
+      {
+        "designation": "M31A2 GMLRS Unitary",
+        "type": "GPS-guided rocket",
+        "caliber": "227mm",
+        "pods_per_launcher": 1,
+        "rounds_per_pod": 6,
+        "range_min_km": 15,
+        "range_max_km": 70,
+        "guidance": "GPS/INS",
+        "warhead": "200 lb HE blast/frag unitary",
+        "cep_m": 5,
+        "notes": "Primary precision rocket. High blast fragmentation warhead."
+      },
+      {
+        "designation": "M30A2 GMLRS-AW",
+        "type": "GPS-guided rocket",
+        "caliber": "227mm",
+        "pods_per_launcher": 1,
+        "rounds_per_pod": 6,
+        "range_min_km": 15,
+        "range_max_km": 70,
+        "guidance": "GPS/INS",
+        "warhead": "Alternative Warhead — tungsten preformed fragments",
+        "cep_m": 5,
+        "notes": "Airburst effect disperses tungsten pellets. Effective against personnel and light vehicles. Replaced cluster munitions."
+      },
+      {
+        "designation": "XM403 ER-GMLRS",
+        "type": "GPS-guided extended-range rocket",
+        "caliber": "227mm",
+        "pods_per_launcher": 1,
+        "rounds_per_pod": 6,
+        "range_min_km": 15,
+        "range_max_km": 150,
+        "guidance": "GPS/INS",
+        "warhead": "Unitary or Alternative Warhead",
+        "cep_m": 5,
+        "notes": "Extended range variant, nearly doubles GMLRS reach. Approved for production May 2024. New rocket motor and tail-driven flight controls."
+      },
+      {
+        "designation": "M57E1 ATACMS",
+        "type": "Tactical ballistic missile",
+        "caliber": "610mm",
+        "pods_per_launcher": 1,
+        "rounds_per_pod": 1,
+        "range_min_km": 70,
+        "range_max_km": 300,
+        "guidance": "GPS/INS",
+        "warhead": "500 lb HE unitary",
+        "cep_m": 10,
+        "notes": "Semi-ballistic missile. Single missile per pod. Being replaced by PrSM."
+      },
+      {
+        "designation": "PrSM",
+        "type": "Precision Strike Missile",
+        "caliber": "Missile",
+        "pods_per_launcher": 1,
+        "rounds_per_pod": 2,
+        "range_min_km": 60,
+        "range_max_km": 499,
+        "guidance": "GPS/INS",
+        "warhead": "Area-effects HE warhead",
+        "cep_m": 5,
+        "notes": "Next-gen replacement for ATACMS. 2 missiles per pod (vs 1 ATACMS). Entered operational service 2023. Future increments may add seeker for moving targets."
+      }
+    ],
+    "mobility": {
+      "engine": "Caterpillar diesel",
+      "max_speed_mph": 55,
+      "chassis": "FMTV 5-ton truck (M1140)"
+    },
+    "dangerClose_m": 600,
+    "notes": "C-130 transportable. Self-loading with integrated crane (5-10 min reload). Fires entire MLRS Family of Munitions. Interchangeable pods with M270. Shoot-and-scoot capability. 500+ in US inventory.",
+    "phase": 3
+  },
+  {
+    "id": "M270",
+    "designation": "M270A2 MLRS",
+    "name": "Multiple Launch Rocket System",
+    "type": "rocket_system",
+    "caliber": "227mm rockets / 610mm missiles",
+    "category": "rocket_artillery",
+    "crew": 3,
+    "weight_lbs": 55000,
+    "unit_assignment": "Division artillery, corps artillery",
+    "towed_by": null,
+    "transportable_by": ["Self-propelled (tracked)", "C-17", "C-5", "Rail", "Ship"],
+    "munitions": [
+      {
+        "designation": "M31A2 GMLRS Unitary",
+        "type": "GPS-guided rocket",
+        "caliber": "227mm",
+        "pods_per_launcher": 2,
+        "rounds_per_pod": 6,
+        "range_min_km": 15,
+        "range_max_km": 70,
+        "guidance": "GPS/INS",
+        "warhead": "200 lb HE unitary",
+        "cep_m": 5
+      },
+      {
+        "designation": "M30A2 GMLRS-AW",
+        "type": "GPS-guided rocket",
+        "caliber": "227mm",
+        "pods_per_launcher": 2,
+        "rounds_per_pod": 6,
+        "range_min_km": 15,
+        "range_max_km": 70,
+        "guidance": "GPS/INS",
+        "warhead": "Alternative Warhead — tungsten fragments"
+      },
+      {
+        "designation": "XM403 ER-GMLRS",
+        "type": "GPS-guided extended-range rocket",
+        "caliber": "227mm",
+        "pods_per_launcher": 2,
+        "rounds_per_pod": 6,
+        "range_min_km": 15,
+        "range_max_km": 150,
+        "guidance": "GPS/INS",
+        "warhead": "Unitary or Alternative Warhead"
+      },
+      {
+        "designation": "M57E1 ATACMS",
+        "type": "Tactical ballistic missile",
+        "caliber": "610mm",
+        "pods_per_launcher": 2,
+        "rounds_per_pod": 1,
+        "range_min_km": 70,
+        "range_max_km": 300,
+        "guidance": "GPS/INS",
+        "warhead": "500 lb HE unitary"
+      },
+      {
+        "designation": "PrSM",
+        "type": "Precision Strike Missile",
+        "caliber": "Missile",
+        "pods_per_launcher": 2,
+        "rounds_per_pod": 2,
+        "range_min_km": 60,
+        "range_max_km": 499,
+        "guidance": "GPS/INS",
+        "warhead": "Area-effects HE"
+      }
+    ],
+    "mobility": {
+      "engine": "Cummins VTA903 diesel 500 hp",
+      "max_speed_mph": 40,
+      "chassis": "Bradley-derived tracked chassis"
+    },
+    "dangerClose_m": 600,
+    "notes": "Two-pod launcher (double the HIMARS load). 12 rockets or 2 ATACMS or 4 PrSM. All 12 rockets can fire in under 60 seconds. Tracked chassis provides cross-country mobility. M270A2 upgrade adds HIMARS-standard UFCS fire control. 225+ M270A1 and 160+ M270A2 in US inventory.",
+    "phase": 3
+  }
+]

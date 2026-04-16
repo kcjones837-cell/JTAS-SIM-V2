@@ -1,0 +1,146 @@
+{
+  "source": "NTTP 3-02.2 / MCWP 3-31.6, Supporting Arms Coordination in Amphibious Operations, May 2004; FM 3-09 (Aug 2024); JFIRE",
+  "description": "Naval Surface Fire Support data for AI sim — ship capabilities, NSFS CFF procedures, danger close, capabilities and limitations",
+
+  "shipWeaponSystems": {
+    "Mk45_5inch_54cal": {
+      "designation": "Mk 45 Mod 2 (5\"/54 caliber)",
+      "caliber_mm": 127,
+      "barrel_length_calibers": 54,
+      "rate_of_fire": {
+        "continuous_rpm": 20,
+        "sustained_rpm": 12,
+        "notes": "Sustained rate depends on magazine crew proficiency"
+      },
+      "range": {
+        "max_conventional_m": 23700,
+        "max_conventional_nm": 12.8,
+        "direct_fire_m": 5000
+      },
+      "ammunition": [
+        { "type": "HE-CVT", "designation": "Mk 80 Mod 0", "fuze": "VT/PD", "notes": "Standard HE with controlled variable time fuze" },
+        { "type": "HE-PD", "fuze": "Point detonating", "notes": "Standard point detonating round" },
+        { "type": "Illumination", "designation": "Mk 48", "notes": "Starshell, 2 burning at all times is standard illumination" },
+        { "type": "WP", "notes": "White phosphorus smoke/incendiary" },
+        { "type": "VT-FRAG", "notes": "Variable time fragmentation" }
+      ],
+      "platforms": ["DDG-51 Arleigh Burke (1 mount)", "CG-47 Ticonderoga (2 mounts)"],
+      "magazine_capacity": {
+        "DDG_51": "500-550 rounds",
+        "CG_47": "~600 rounds per magazine"
+      },
+      "notes": "Primary US Navy NSFS gun. Computerized GFCS. Can fire while underway. GPS-guided rounds in development."
+    },
+    "Mk45_5inch_62cal": {
+      "designation": "Mk 45 Mod 4 (5\"/62 caliber)",
+      "caliber_mm": 127,
+      "barrel_length_calibers": 62,
+      "rate_of_fire": {
+        "continuous_conventional_rpm": 20,
+        "continuous_ergm_rpm": 10,
+        "sustained_conventional_rpm": 12,
+        "sustained_ergm_rpm": 4
+      },
+      "range": {
+        "max_conventional_m": 24000,
+        "max_ergm_nm": 63,
+        "notes": "ERGM extends range to 41+ miles, max objective 63nm"
+      },
+      "ammunition_additions": [
+        { "type": "ERGM", "designation": "Extended Range Guided Munition", "guidance": "GPS/INS", "cep_m": 20, "submunitions": 72, "notes": "5\"/127mm GPS-guided projectile. Near-vertical attack angle — effective vs defilade targets. Autoloader holds 10 ERGM or 20 conventional." }
+      ],
+      "platforms": ["DDG-81+ Arleigh Burke Flight IIA/III (1 mount)", "Select CG-47 Ticonderoga (backfit)"],
+      "notes": "Long-range variant. ERGM has high trajectory unlike flat conventional NSFS — requires ROZ around ship and target."
+    },
+    "Tomahawk": {
+      "designation": "TLAM / TACTOM (Block IV Tactical Tomahawk)",
+      "type": "Cruise missile",
+      "range_nm": 1000,
+      "speed": "Subsonic",
+      "warhead": "1,000 lb unitary or submunitions",
+      "guidance": "GPS/INS + TERCOM + DSMAC, two-way SATCOM datalink",
+      "platforms": ["DDG-51 (VLS)", "CG-47 (VLS)", "SSN/SSGN (torpedo tubes/VLS)"],
+      "capabilities": [
+        "In-flight retargeting via two-way SATCOM",
+        "Loiter capability — can orbit on station awaiting CFF",
+        "Programmable fly-in heading for fratricide avoidance",
+        "Submarine launch minimizes adversary awareness"
+      ],
+      "cff_response_time": "< 10 minutes when missile is in loiter",
+      "notes": "Used for deep strike, interdiction, and CFF when NSFS guns cannot reach. TACTOM can respond to emergent CFF in loiter mode. Coordination through TSC/SACC."
+    }
+  },
+
+  "nsfsMissions": {
+    "operational": [
+      { "mission": "Destruction", "definition": "Fires delivered to destroy target's combat effectiveness. Target so damaged it cannot function or be restored." },
+      { "mission": "Neutralization", "definition": "Fires to render target ineffective or unusable temporarily." },
+      { "mission": "Harassing", "definition": "Fires to disturb rest, curtail movement, and lower morale." },
+      { "mission": "Interdiction", "definition": "Fires placed on area or point to prevent enemy use." },
+      { "mission": "Suppression", "definition": "Fires on or about a weapons system to degrade performance below mission threshold." },
+      { "mission": "Illumination", "definition": "Fires placing illumination round ~2,000ft above and ~1,000yd beyond target. Standard: 2 starshells burning at all times." }
+    ],
+    "tactical": ["Direct Support (DS)", "General Support (GS)", "Reinforcing", "General Support-Reinforcing (GS-R)"]
+  },
+
+  "nsfsCapabilities": [
+    "Mobility — can reposition to best support LF, maneuver to avoid counterbattery, select favorable GTL",
+    "High rate of fire — large volumes of precisely delivered ordnance in short time. Advantageous for neutralization fires.",
+    "Flat trajectory — accurate attack of recessed forward slope targets presenting vertical face",
+    "Narrow deflection — effective fires on narrow, long-axis targets parallel to GTL. Enhances close support when GTL parallels front lines.",
+    "Ordnance variety — spotter can select most effective combination for target",
+    "Computerized GFCS — ships fire accurately while underway, quick reaction time, direct fire possible under favorable conditions",
+    "Ammunition replenishment — UNREP and VERTREP allow ships to remain on station",
+    "Prolonged support — capable of remaining on station for extended periods"
+  ],
+
+  "nsfsLimitations": [
+    "Ship position accuracy — vital for fire control solution. GPS/radar beacon can compensate.",
+    "Ineffective against defilade targets — high velocity flat trajectory. Mitigated by repositioning for favorable GTL or reduced charges/high angle.",
+    "Excessive range dispersion — initial salvo error from spotter/ship position errors. Close support not always possible perpendicular to front lines.",
+    "Hydrography — shallow water, reefs, mines restrict maneuvering. Forces ships into undesirable positions.",
+    "Changing GTL — ship maneuvering changes GTL. Can lead to masked target or firing perpendicular to front lines. Report GTL changes every 5 degrees to SFCP.",
+    "Weather and visibility — affects navigation accuracy and spotter's ability to acquire targets and adjust fires.",
+    "Magazine capacity — DDG: 500-550 rounds, CG: ~600 rounds. Percentage retained for self-defense.",
+    "Communications — all via voice radio. Susceptible to degradation from equipment failure, jamming, atmospherics."
+  ],
+
+  "nsfsDangerClose": {
+    "distance_m": 750,
+    "creeping_fire_max_adjustment_m": 200,
+    "notes": "NSFS danger close is 750m (vs 600m for mortars/artillery). Creeping fire adjustments limited to 200m (vs 100m for artillery). Greater distance due to range dispersion characteristics of naval guns."
+  },
+
+  "nsfsTerminology": {
+    "SALVO": "A simultaneous discharge of two or more guns. Used to mass fires on target.",
+    "STRADDLE": "Spotting made when some rounds fall short and some beyond the target in a multi-gun salvo. Spotter announces STRADDLE followed by correction to place mean point of impact on target.",
+    "CHECK_SOLUTION": "Order sent by spotter for ship to check fire control solution when excessive initial or salvo-to-salvo error is observed.",
+    "FRESH_TARGET": "Order to engage a higher priority target. Ship interrupts fire on original target. New target location sent as correction from last impacted salvo.",
+    "NEGLECT": "Used by ship to indicate last salvo was fired on incorrect data.",
+    "GUNS_UP_READY_TO_FIRE": "Ship reports ready to engage. CFF format complete, fire control solution computed.",
+    "SHOT": "Ship reports round(s) fired.",
+    "SPLASH": "Warning 5 seconds before round impact.",
+    "DARK_STAR": "Illumination round that fails to properly ignite."
+  },
+
+  "nsfsForSimulator": {
+    "description": "Key data for the AI naval fire support ship entity in the sim",
+    "aiShipBehaviors": [
+      "Accept CFF via voice on designated NSFS net",
+      "Compute fire control solution using ship position + target coordinates",
+      "Report GUNS UP READY TO FIRE when solution computed",
+      "Fire on command or per pre-cleared authorization",
+      "Report SHOT after each salvo",
+      "Report SPLASH 5 seconds before impact",
+      "Accept corrections in meters (direction and distance) from spotter",
+      "Report ammunition expenditure and remaining rounds",
+      "Report GTL changes when maneuvering",
+      "Reject missions that violate FSCMs (NFA, RFA, RFL)",
+      "Apply NSFS danger close procedures (750m, 200m max adjustment)",
+      "Process FRESH TARGET interruptions",
+      "Report CHECK SOLUTION when spotter requests",
+      "Announce NEGLECT when firing data was incorrect"
+    ],
+    "phase": 3
+  }
+}

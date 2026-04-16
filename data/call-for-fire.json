@@ -1,0 +1,245 @@
+{
+  "source": "FM 3-09.30 (6-30), Chapters 6-7, Final Draft 31 May 2001",
+  "description": "Call for Fire (CFF) format and adjustment procedures for observed indirect fire",
+  "note": "Authentication procedures excluded per project decision — all comms in the clear",
+
+  "callForFire": {
+    "description": "A call for fire is a concise message prepared by the observer containing all information needed by the FDC to determine the method of target attack. Sent in three transmissions with read back after each.",
+    "transmissions": [
+      {
+        "transmission": 1,
+        "name": "Observer ID and Warning Order",
+        "elements": [
+          {
+            "element": "Observer Identification",
+            "description": "Tells the FDC who is calling for fire",
+            "format": "[Observer callsign] THIS IS [FO callsign]",
+            "example": "Z57 THIS IS Z71"
+          },
+          {
+            "element": "Warning Order",
+            "description": "Clears the net for the fire mission. Contains type of mission, size of element to FFE, and method of target location.",
+            "options": {
+              "type_of_mission": [
+                { "command": "ADJUST FIRE", "use": "Observer believes adjustment must be made due to questionable target location or lack of registration corrections" },
+                { "command": "FIRE FOR EFFECT", "use": "Observer is certain target location is accurate and first volley should achieve desired effect" },
+                { "command": "SUPPRESS", "use": "Quickly bring fire on a target that is not active, followed by target identification. Duration associated." },
+                { "command": "IMMEDIATE SUPPRESSION", "use": "Target has taken friendly maneuver or elements under fire. Followed by target location." },
+                { "command": "IMMEDIATE SMOKE", "use": "Smoke required immediately. Followed by target location." }
+              ],
+              "method_of_target_location": [
+                { "command": "(none)", "method": "Grid", "notes": "The word GRID is NOT announced" },
+                { "command": "POLAR", "method": "Polar Plot", "notes": "Target located relative to observer position" },
+                { "command": "SHIFT [known point/target number]", "method": "Shift from Known Point", "notes": "Target located relative to a preexisting known point" },
+                { "command": "LASER GRID", "method": "Laser Grid", "notes": "Higher accuracy grid from laser rangefinder" },
+                { "command": "LASER POLAR", "method": "Laser Polar", "notes": "Laser-derived direction and distance from observer" }
+              ]
+            },
+            "example": "ADJUST FIRE, OVER"
+          }
+        ]
+      },
+      {
+        "transmission": 2,
+        "name": "Target Location",
+        "elements": [
+          {
+            "element": "Target Location",
+            "methods": {
+              "grid": {
+                "format": "GRID [6 or 8 digit grid]",
+                "notes": "6-digit grids normally sent. 8-digit for registration points or greater accuracy required. OT direction sent after entire initial CFF.",
+                "example": "GRID NK180513, OVER"
+              },
+              "polar": {
+                "format": "DIRECTION [mils], DISTANCE [meters], [UP/DOWN] [meters]",
+                "notes": "Observer location must be known to FDC. Vertical shift is how far above/below observer.",
+                "example": "DIRECTION 4520, DISTANCE 2300, DOWN 35, OVER"
+              },
+              "shift": {
+                "format": "DIRECTION [mils], [LEFT/RIGHT] [meters], [ADD/DROP] [meters], [UP/DOWN] [meters]",
+                "notes": "Lateral shift in meters, range shift to nearest 100m, vertical shift to nearest 5m (only if ≥35m)",
+                "example": "DIRECTION 5210, LEFT 380, ADD 400, DOWN 35, OVER"
+              },
+              "laser_grid": {
+                "format": "GRID [8 or 10 digit grid]",
+                "notes": "Higher accuracy. Corrections sent as grid to burst location in adjust fire."
+              },
+              "laser_polar": {
+                "format": "DIRECTION [mils to nearest 1 mil], DISTANCE [meters to nearest 10m], [vertical angle in mils]",
+                "notes": "Laser data sent to nearest 1 mil for direction and vertical angle, nearest 10m for distance"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "transmission": 3,
+        "name": "Target Description, Method of Engagement, Method of Fire and Control",
+        "elements": [
+          {
+            "element": "Target Description",
+            "contents": ["What the target is", "What the target is doing", "Number of elements", "Degree of protection", "Target size and shape if significant"],
+            "size_format": {
+              "rectangular": "[length] BY [width], ATTITUDE [azimuth to nearest 100 mils]",
+              "circular": "RADIUS [meters]",
+              "linear": "length, width, and attitude"
+            },
+            "example": "INFANTRY PLATOON IN THE OPEN"
+          },
+          {
+            "element": "Method of Engagement",
+            "subelements": [
+              {
+                "name": "Type of Adjustment",
+                "options": [
+                  { "type": "Area Fire", "notes": "Standard without request. Used for area targets." },
+                  { "type": "Precision Fire", "command": "DESTRUCTION", "notes": "One weapon on a point target. Used for registration or destruction." }
+                ]
+              },
+              {
+                "name": "Danger Close",
+                "command": "DANGER CLOSE",
+                "mortar_artillery_distance_meters": 600,
+                "naval_5inch_distance_meters": 750,
+                "notes": "Included when rounds will impact within these distances of friendly troops"
+              },
+              {
+                "name": "Trajectory",
+                "options": [
+                  { "type": "Low Angle", "notes": "Standard without request" },
+                  { "type": "High Angle", "command": "HIGH ANGLE", "notes": "Mortars fire only high angle" }
+                ]
+              },
+              {
+                "name": "Ammunition",
+                "notes": "Shell HE with fuze quick is standard. Observer only announces if requesting other than standard.",
+                "example_requests": ["ILLUMINATION", "DPICM", "SMOKE", "WP", "ICM", "VT"]
+              },
+              {
+                "name": "Distribution (Sheaf)",
+                "options": [
+                  { "type": "Standard", "notes": "BCS assumes circular target with 100m radius" },
+                  { "type": "Converged", "command": "CONVERGE", "notes": "All rounds on specific point, for small hard targets" },
+                  { "type": "Open", "command": "OPEN", "notes": "Max effective burst width separation" },
+                  { "type": "Special", "notes": "Linear, rectangular, circular, or irregular of any length/width. If length ≥ 5x width, BCS assumes linear." }
+                ]
+              }
+            ]
+          },
+          {
+            "element": "Method of Fire and Control",
+            "options": [
+              { "command": "FIRE WHEN READY", "notes": "Standard without request" },
+              { "command": "AT MY COMMAND", "notes": "Observer controls time of delivery. Remains in effect until CANCEL AT MY COMMAND." },
+              { "command": "CANNOT OBSERVE", "notes": "Observer cannot see target but believes target exists at location" },
+              { "command": "TIME ON TARGET [time]", "notes": "Observer specifies when rounds should impact. Times must be synchronized." },
+              { "command": "TIME TO TARGET [min:sec]", "notes": "Time after HACK statement when rounds should impact" },
+              { "command": "CONTINUOUS ILLUMINATION", "notes": "Illumination fired at intervals for uninterrupted lighting" },
+              { "command": "CHECK FIRING", "notes": "Immediate halt in firing. Use only when necessary (safety)." },
+              { "command": "CEASE LOADING", "notes": "Suspension of loading. May fire already-loaded rounds." },
+              { "command": "CONTINUOUS FIRE", "notes": "Load and fire as rapidly as possible within prescribed ROF" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+
+  "messageToObserver": {
+    "description": "After FDC receives the CFF, it determines how the target will be attacked and announces the decision as an MTO.",
+    "elements": [
+      { "element": "Unit(s) to Fire", "description": "Battery or batteries that will fire the mission" },
+      { "element": "Changes to Call for Fire", "description": "Any change to what the observer requested" },
+      { "element": "Number of Rounds", "description": "Rounds per tube in FFE" },
+      { "element": "Target Number", "description": "Assigned to each mission for subsequent corrections processing" }
+    ],
+    "example": "Z, 2 ROUNDS, TARGET AF1027, OVER"
+  },
+
+  "fdcCommands": [
+    { "command": "SHOT", "description": "Transmitted after each round in adjustment and after initial round in FFE. Observer acknowledges: SHOT, OUT." },
+    { "command": "SPLASH", "description": "5 seconds before round detonation. Observer responds: SPLASH, OUT. Must be sent for aerial observers and high-angle fire." },
+    { "command": "ROUNDS COMPLETE", "description": "All rounds specified in FFE have been fired." }
+  ],
+
+  "adjustmentProcedures": {
+    "spottings": {
+      "sequence": ["Height of Burst (air/graze)", "Range (over/short)", "Deviation (left/right)"],
+      "range_spottings": ["OVER", "SHORT", "TARGET", "RANGE CORRECT", "DOUBTFUL", "LOST", "UNOBSERVED"],
+      "deviation_spottings": ["LINE", "LEFT [mils]", "RIGHT [mils]"],
+      "hob_spottings": ["AIR [mils]", "GRAZE", "MIXED", "MIXED AIR", "MIXED GRAZE"]
+    },
+    "corrections": {
+      "sequence": ["Deviation", "Range", "Height of Burst"],
+      "deviation_correction": "Spotting in mils × OT factor (OT distance in thousands). Expressed to nearest 10m. Corrections < 30m not sent except for destruction or refinement.",
+      "range_correction": "ADD (if short) or DROP (if over). Observer attempts to move round from burst to target along OT line.",
+      "hob_correction": "UP or DOWN to nearest 5 meters. Target HOB for FFE is 20 meters."
+    },
+    "techniques": [
+      { "name": "Successive Bracketing", "use": "Inexperienced observers or precise adjustment required. Mathematically ensures FFE within 50m of target.", "sequence": "Establish bracket → split bracket repeatedly (800→400→200→100→50m)" },
+      { "name": "Hasty Bracketing", "use": "Responsive fires needed, experienced observer. Use bracket as yardstick for correction.", "rounds": "Typically 2 rounds to FFE" },
+      { "name": "One Round Adjustment", "use": "Experienced observer or laser rangefinder. Spot first round, calculate correction, FFE.", "rounds": "1 round to FFE" },
+      { "name": "Creeping Fire", "use": "DANGER CLOSE missions. Range changes of 100m or less, creeping rounds to target.", "notes": "Never make large range corrections near friendlies" }
+    ]
+  },
+
+  "subsequentCorrections": {
+    "sequence": [
+      "Direction (if changed >100 mils)",
+      "Danger Close / Cancel Danger Close",
+      "Trajectory",
+      "Method of Fire",
+      "Distribution",
+      "Projectile",
+      "Fuze",
+      "Volume",
+      "Deviation",
+      "Range",
+      "Height of Burst",
+      "Target Description",
+      "Mission Type / Method of Control",
+      "Splash",
+      "Repeat"
+    ]
+  },
+
+  "endOfMission": {
+    "format": "END OF MISSION, [BDA], OVER",
+    "bda_examples": ["RPG SILENCED", "BMP NEUTRALIZED", "3 TANKS DESTROYED"],
+    "options_after_ffe": [
+      { "result": "Accurate and sufficient", "action": "END OF MISSION, [BDA], OVER" },
+      { "result": "Accurate, sufficient, replot desired", "action": "RECORD AS TARGET, END OF MISSION, [BDA], OVER" },
+      { "result": "Inaccurate and sufficient", "action": "[refinement corrections], END OF MISSION, [BDA], OVER" },
+      { "result": "Inaccurate and insufficient", "action": "[corrections], REPEAT or [corrections], ADJUST FIRE, OVER" },
+      { "result": "Accurate and insufficient", "action": "REPEAT, OVER" }
+    ]
+  },
+
+  "sampleMissions": {
+    "grid_mission": {
+      "observer": "Z57 THIS IS Z71, ADJUST FIRE, OVER",
+      "fdc_readback": "THIS IS Z57, ADJUST FIRE OUT",
+      "target_location": "GRID NK180513, OVER",
+      "fdc_readback2": "GRID NK180513, OUT",
+      "target_desc": "INFANTRY PLATOON IN THE OPEN, ICM IN EFFECT, OVER",
+      "mto": "Z, 2 ROUNDS, TARGET AF1027, OVER"
+    },
+    "polar_mission": {
+      "observer": "Z56 THIS IS Z31, FIRE FOR EFFECT, POLAR, OVER",
+      "target_location": "DIRECTION 4520, DISTANCE 2300, DOWN 35, OVER",
+      "target_desc": "INFANTRY COMPANY IN OPEN, ICM, OVER",
+      "mto": "Y, VT, 3 ROUNDS, TARGET AF2036, OVER"
+    },
+    "shift_mission": {
+      "observer": "H66 THIS IS H44, ADJUST FIRE SHIFT AA7733, OVER",
+      "target_location": "DIRECTION 5210, LEFT 380, ADD 400, DOWN 35, OVER",
+      "target_desc": "COMBAT OP IN OPEN, ICM IN EFFECT, OVER",
+      "mto": "H, 1 ROUND, TARGET AA7742, OVER"
+    },
+    "immediate_suppression": {
+      "observer": "H18 THIS IS H24, IMMEDIATE SUPPRESSION, GRID 211432, OVER",
+      "fdc_readback": "THIS IS H18, IMMEDIATE SUPPRESSION, GRID 211432, OUT"
+    }
+  }
+}

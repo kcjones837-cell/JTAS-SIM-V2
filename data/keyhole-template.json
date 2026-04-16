@@ -1,0 +1,18 @@
+{
+  "description": "A holding template that restricts aircraft to specific sectors around a center point (Echo point). Used when unbriefed, passed by JTAC during routing.",
+  "format": "Keyhole in effect, Echo point is [grid], proceed [direction] [distance], angels [altitude block]",
+  "example": "Latch 65, keyhole in effect, Echo point is November Uniform nine one eight three five seven, proceed Alpha ten, angels 14-16.",
+  "sectors": [
+    "Alpha (N)",
+    "Bravo (NE)",
+    "Charlie (E)",
+    "Delta (SE)",
+    "Echo (center)",
+    "Foxtrot (S)",
+    "Golf (SW)",
+    "Hotel (W)",
+    "India (NW)"
+  ],
+  "jpReference": "Ch V, Para 3.c(4)",
+  "notes": "JTAC must pass Echo point before giving holding instructions using keyhole. Lines 1-3 can be abbreviated: 'Lines 1 through 3 from the overhead' or 'Lines 1 through 3 C10.'"
+}

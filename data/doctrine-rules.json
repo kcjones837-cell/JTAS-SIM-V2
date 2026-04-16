@@ -1,0 +1,720 @@
+[
+  {
+    "id": "HR-001",
+    "name": "9-Line Readback — Lines 4 & 6",
+    "severity": "HARD",
+    "appliesTo": [
+      5
+    ],
+    "description": "Pilot must read back Line 4 (target elevation) and Line 6 (target location) after receiving the 9-line brief. For BOC, readback must come from aircraft weapon/navigation system.",
+    "condition": "After JTAC passes 9-line, pilot response must contain elevation value AND target location grid/coordinates. For BOC attacks, the readback coordinates must come from the aircraft system, not copied from JTAC's transmission.",
+    "failureResponse": "AI pilot requests: '[Callsign], say again lines 4 and 6.' If JTAC does not provide readback confirmation, pilot requests: '[JTAC callsign], confirm readback correct.'",
+    "jpReference": "Ch V, Para 6.c(1)(2)(5)(6)",
+    "keywords": [
+      "readback",
+      "read back",
+      "I read",
+      "copy lines",
+      "confirm",
+      "readback correct",
+      "good readback"
+    ]
+  },
+  {
+    "id": "HR-002",
+    "name": "Restriction Readback",
+    "severity": "HARD",
+    "appliesTo": [
+      6
+    ],
+    "description": "ALL passed restrictions shall be read back by the pilot. This includes: danger close, ACAs, FAHs, TOT/TTT, PLA, lateral/altitude separation, and approval out of BP.",
+    "condition": "Every item identified as a restriction must appear in the pilot's readback transmission.",
+    "failureResponse": "AI pilot reads back all restrictions. If JTAC passes a restriction and pilot misses it, JTAC restates with emphasis. If pilot reads back incorrectly, JTAC corrects: 'Be advised, final attack headings 1-8-0 through 2-1-0.'",
+    "jpReference": "Ch V, Para 6.b, 6.c",
+    "keywords": [
+      "restriction",
+      "read back",
+      "readback",
+      "danger close",
+      "FAH",
+      "ACA",
+      "TOT",
+      "PLA"
+    ]
+  },
+  {
+    "id": "HR-003",
+    "name": "Danger Close Declaration",
+    "severity": "HARD",
+    "appliesTo": [
+      6,
+      5
+    ],
+    "description": "When ordnance will impact within the published minimum safe distance (MSD) of friendly positions, JTAC MUST declare 'Danger Close' and include the ground force commander's initials indicating acceptance of risk.",
+    "condition": "System calculates distance from Line 6 (target location) to Line 8 (nearest friendlies). If distance < MSD for the weapon type being employed, danger close MUST be declared. MSD values from JFIRE tables.",
+    "failureResponse": "AI pilot challenges: '[JTAC callsign], confirm friendlies [direction] [distance] — that appears to be within danger close range for [weapon type]. Request you declare danger close with ground commander initials.' Attack will NOT proceed without danger close declaration and GFC initials.",
+    "jpReference": "Ch V, Para 6.b(1)",
+    "jfireReference": "Risk Estimate Distance Tables",
+    "keywords": [
+      "danger close",
+      "minimum safe distance",
+      "MSD",
+      "risk accepted",
+      "GFC initials",
+      "cleared danger close"
+    ]
+  },
+  {
+    "id": "HR-004",
+    "name": "Target Correlation Required",
+    "severity": "HARD",
+    "appliesTo": [
+      7
+    ],
+    "description": "Correlation is REQUIRED on each and every CAS attack. For BOC, correlation is complete with correct readback of Lines 4, 6, and restrictions from aircraft system. For BOT, aircraft must achieve TALLY, CAPTURED, or CONTACT prior to commencing attack run.",
+    "condition": "Before any weapon release: BOC requires valid system readback. BOT requires aircrew positive target identification call (TALLY/CAPTURED/CONTACT).",
+    "failureResponse": "AI pilot will NOT call 'IN' without positive correlation. If unable to correlate, requests: 'Unable to correlate, request additional talk-on' or 'Request alternate mark.' Will not accept ambiguous 'that's your target' — requires specific description.",
+    "jpReference": "Ch V, Para 7",
+    "keywords": [
+      "correlate",
+      "correlation",
+      "tally",
+      "captured",
+      "contact",
+      "positive ID",
+      "is your target"
+    ]
+  },
+  {
+    "id": "HR-005",
+    "name": "Laser Code/LTL for LGW Employment (General — see HR-005A and SR-023 for refined logic)",
+    "severity": "HARD",
+    "appliesTo": [
+      5,
+      6
+    ],
+    "description": "GENERAL RULE: When using laser-guided weapons, laser designation must be coordinated. HOWEVER, this rule is refined by HR-005A (ground/third-party lase — code and LTL REQUIRED) and SR-023 (aircraft self-lase — code NOT required from JTAC, each pilot uses own pre-set code). The doctrine engine should evaluate HR-005A and SR-023 first to determine which applies based on the lasing platform specified (or implied) in Line 7.",
+    "condition": "LGW selected. Evaluate: (1) Is a ground/third-party lasing platform specified in Line 7? → Apply HR-005A (code + LTL required). (2) Is the aircraft self-lasing with onboard targeting pod? → Apply SR-023 (no code/LTL required from JTAC). (3) If lasing method is ambiguous or not specified → AI pilot should clarify who is lasing.",
+    "failureResponse": "AI pilot evaluates lasing method. If ground/third-party: requests code and LTL per HR-005A. If self-lase: proceeds with own code, no request needed. If unclear: asks 'Confirm lasing platform — are we self-lasing or is there a ground designator?'",
+    "jpReference": "Ch V, Para 5.d(7), Para 6.a(1)",
+    "keywords": [
+      "laser",
+      "code",
+      "LTL",
+      "laser-target line",
+      "sparkle",
+      "lase",
+      "designat",
+      "1688",
+      "PRF",
+      "self lase",
+      "self-lase",
+      "ground lase",
+      "buddy lase"
+    ]
+  },
+  {
+    "id": "HR-006",
+    "name": "Clearance Required Before Weapon Release",
+    "severity": "HARD",
+    "appliesTo": [
+      8
+    ],
+    "description": "For Type 1 and Type 2 control, the JTAC must issue 'CLEARED HOT' before the aircraft can release weapons. For Type 3, aircraft operates within pre-approved parameters but 'CLEARED TO ENGAGE' was issued at game plan.",
+    "condition": "Aircraft calls 'IN from [direction]'. JTAC must respond with 'CLEARED HOT', 'CONTINUE DRY', or 'ABORT' before weapon release. No ordnance release without explicit clearance for Type 1/2.",
+    "failureResponse": "AI pilot will not release ordnance without clearance. If no clearance received by release point, calls 'OFF DRY [direction]' and returns to holding. If 'CONTINUE DRY' received, completes dry pass and awaits further instructions.",
+    "jpReference": "Ch V, Para 8.d",
+    "keywords": [
+      "cleared hot",
+      "cleared to engage",
+      "continue dry",
+      "abort",
+      "clearance"
+    ]
+  },
+  {
+    "id": "HR-007",
+    "name": "Type 1 Visual Requirements",
+    "severity": "HARD",
+    "appliesTo": [
+      8
+    ],
+    "description": "For Type 1 control, the JTAC must be VISUAL with the attacking aircraft AND the target at the time of weapons release. This provides the highest level of terminal attack control.",
+    "condition": "Type 1 control selected in game plan → JTAC must have visual acquisition of both aircraft and target simultaneously before issuing CLEARED HOT.",
+    "failureResponse": "If JTAC loses visual with aircraft or target during Type 1 control, JTAC must either abort, switch to Type 2 (if positive means available), or direct continue dry until visual reacquired.",
+    "jpReference": "Ch III, Figure III-13; Ch V, Para 8",
+    "keywords": [
+      "type 1",
+      "visual",
+      "tally",
+      "sight"
+    ]
+  },
+  {
+    "id": "HR-008",
+    "name": "Ground IR Sparkle — VISUAL + TALLY/CONTACT SPARKLE Required",
+    "severity": "HARD",
+    "appliesTo": [
+      7
+    ],
+    "description": "When ground forces employ IR sparkle for marking, attacking aircrews MUST call VISUAL AND (TALLY or CONTACT SPARKLE) prior to receiving weapons release authorization.",
+    "condition": "Line 7 specifies ground IR sparkle → aircrew must confirm both VISUAL (sees the friendly IR source) and TALLY or CONTACT SPARKLE (has acquired the target end of the sparkle) before clearance can be issued.",
+    "failureResponse": "AI pilot calls 'VISUAL, TALLY' or 'VISUAL, CONTACT SPARKLE' before proceeding. If only one condition met, states which and requests additional support: 'VISUAL your sparkle, but NO JOY on the target — request STEADY.'",
+    "jpReference": "Ch V, Para 7.b(3)(e)4",
+    "keywords": [
+      "visual",
+      "tally",
+      "contact sparkle",
+      "sparkle",
+      "IR"
+    ]
+  },
+  {
+    "id": "SR-001",
+    "name": "Check-In Completeness",
+    "severity": "SOFT",
+    "appliesTo": [
+      2
+    ],
+    "description": "Aircraft check-in should include all MNPOPCA elements. Missing elements reduce JTAC SA but do not halt the mission.",
+    "condition": "Check-in transmission contains all 7 MNPOPCA elements: Mission number, Number/type, Position, Ordnance, Playtime, Capabilities, Abort code.",
+    "failureResponse": "AI pilot delivers complete check-in. If JTAC passes incomplete check-in for incoming aircraft, debrief notes the gap. JTAC may ask for specific missing items.",
+    "jpReference": "Ch V, Para 3.d, Figure V-5",
+    "keywords": [
+      "mission number",
+      "ordnance",
+      "playtime",
+      "capabilities",
+      "abort code"
+    ]
+  },
+  {
+    "id": "SR-002",
+    "name": "Situation Update Completeness",
+    "severity": "SOFT",
+    "appliesTo": [
+      3
+    ],
+    "description": "Situation update should cover threats, enemy, friendlies, artillery, and clearance authority at minimum. Incomplete updates reduce aircrew SA.",
+    "condition": "Situation update contains: threat info, enemy situation, friendly situation. Artillery and clearance authority recommended.",
+    "failureResponse": "AI pilot acknowledges what was passed. May ask for missing critical elements: 'Say current SA threat status' or 'Confirm friendly positions.'",
+    "jpReference": "Ch V, Para 4.a, Figures V-6, V-7",
+    "keywords": [
+      "situation",
+      "threat",
+      "friendly",
+      "enemy",
+      "artillery"
+    ]
+  },
+  {
+    "id": "SR-003",
+    "name": "9-Line Pacing and Sequencing",
+    "severity": "SOFT",
+    "appliesTo": [
+      5
+    ],
+    "description": "CAS brief should be read in 3 transmissions of 3 lines each at a moderate pace. Elements should NOT be passed piecemeal over several minutes and out of sequence.",
+    "condition": "9-line delivered as 3 coherent blocks (L1-3, L4-6, L7-9) without excessive delays or out-of-order delivery.",
+    "failureResponse": "Tracked for debrief. AI pilot copies regardless of pacing but debrief notes if transmission was fragmented or out of sequence.",
+    "jpReference": "Ch V, Para 5.d",
+    "keywords": []
+  },
+  {
+    "id": "SR-004",
+    "name": "Brevity Code Usage",
+    "severity": "SOFT",
+    "appliesTo": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "description": "CAS participants should use standard brevity codes for clearer and more concise communications. Improper brevity usage tracked for debrief.",
+    "condition": "JTAC uses recognized brevity terms in proper context.",
+    "failureResponse": "Tracked for debrief. AI pilot always uses correct brevity.",
+    "jpReference": "Ch V, Para 8.c(2)",
+    "keywords": []
+  },
+  {
+    "id": "SR-005",
+    "name": "Time Efficiency Between Steps",
+    "severity": "SOFT",
+    "appliesTo": [
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "description": "Excessive time between steps delays effects on target and burns playtime. Time between each step is tracked and scored in debrief.",
+    "condition": "Time between steps measured. Flagged if exceeding reasonable thresholds (configurable).",
+    "failureResponse": "Tracked for debrief. AI debrief asks: 'You took [X] minutes between [step] and [step]. What factors were you considering?'",
+    "jpReference": "General",
+    "keywords": []
+  },
+  {
+    "id": "SR-006",
+    "name": "Authentication",
+    "severity": "SOFT",
+    "appliesTo": [
+      2
+    ],
+    "description": "If not using secure communications, authentication should be used to determine if a station on the net is friendly.",
+    "condition": "If comms are unsecure, JTAC and aircrew should authenticate.",
+    "failureResponse": "Tracked for debrief. In Phase 1, secure comms assumed unless scenario specifies otherwise.",
+    "jpReference": "Ch V, Para 3.b",
+    "keywords": [
+      "authenticate",
+      "authentication"
+    ]
+  },
+  {
+    "id": "SR-007",
+    "name": "FAH Geometry — Not Over Friendlies",
+    "severity": "SOFT",
+    "appliesTo": [
+      6,
+      4
+    ],
+    "description": "As a technique, FAHs should not be planned over friendly positions (occupied HAs, BPs, observation posts). FAHs should be as close to parallel to FLOT as possible.",
+    "condition": "System checks if the FAH line passes over known friendly positions.",
+    "failureResponse": "Tracked for debrief. AI pilot may note: 'Be advised, that FAH puts us over friendly positions at [location].'",
+    "jpReference": "Ch V, Para 2.b(5)(b)",
+    "keywords": [
+      "final attack heading",
+      "FAH",
+      "over friendlies"
+    ]
+  },
+  {
+    "id": "SR-008",
+    "name": "Abort Code Readback",
+    "severity": "SOFT",
+    "appliesTo": [
+      2
+    ],
+    "description": "If abort code is passed during check-in, the JTAC should read back the abort code to ensure accuracy.",
+    "condition": "Pilot passes abort code → JTAC readback should contain the same code.",
+    "failureResponse": "Tracked for debrief. AI pilot passes abort code and expects JTAC confirmation.",
+    "jpReference": "Ch V, Para 3.d(5)(g)3",
+    "keywords": [
+      "abort code",
+      "abort"
+    ]
+  },
+  {
+    "id": "SR-009",
+    "name": "Mark/Designation Method Handling",
+    "severity": "SOFT",
+    "appliesTo": [
+      5,
+      7
+    ],
+    "description": "Line 7 specifies the mark type (WP, smoke, IR sparkle, laser, IDF, direct fire, no mark). Each mark type has specific handling procedures for correlation. AI pilot must respond appropriately to each mark type.",
+    "condition": "Line 7 contains a mark type. AI pilot behavior varies by mark type: laser requires code/LTL, IR sparkle requires VISUAL+TALLY/CONTACT SPARKLE, IDF mark requires correction from mark, no mark indicates BOC.",
+    "failureResponse": "Tracked for debrief. AI pilot requests mark type clarification if Line 7 is ambiguous. If mark falls out or is unusable, AI pilot reports and JTAC determines alternate plan.",
+    "jpReference": "Ch V, Para 2.b(4), Para 7.b(3)",
+    "keywords": [
+      "white phosphorus",
+      "wp",
+      "smoke",
+      "ir sparkle",
+      "ir pointer",
+      "no mark",
+      "idf mark",
+      "direct fire",
+      "mark on deck",
+      "mark fall",
+      "from the mark"
+    ]
+  },
+  {
+    "id": "SR-010",
+    "name": "TOT Coordination",
+    "severity": "SOFT",
+    "appliesTo": [
+      6,
+      8
+    ],
+    "description": "TOT is passed last in remarks/restrictions to indicate end of that section. TOT synchronizes the attack with fire and movement. If aircrew cannot make TOT, they state what TOT they can make. 'Push when ready' or 'Immediate' are alternatives.",
+    "condition": "TOT is passed in restrictions and read back by pilot. If pilot cannot make TOT, pilot provides alternate TOT. 'Immediate' implies urgency that may result in task-shedding.",
+    "failureResponse": "AI pilot reads back TOT. If unable to make TOT, states: 'Unable TOT [time], earliest TOT [time].' Debrief tracks TOT compliance.",
+    "jpReference": "Ch V, Para 6.b(6)",
+    "keywords": [
+      "tot",
+      "time on target",
+      "push when ready",
+      "immediate",
+      "standby tot",
+      "ttt",
+      "time to target",
+      "tot approved"
+    ]
+  },
+  {
+    "id": "SR-011",
+    "name": "Timing Calls (10-Second / Time of Flight)",
+    "severity": "SOFT",
+    "appliesTo": [
+      8,
+      9
+    ],
+    "description": "Aircrew may call 'TEN SECONDS' prior to roll-in, weapon release, or laser-on as a timing coordination call. Time of flight (TOF) is reported after weapon release to inform JTAC of time to impact.",
+    "condition": "If JTAC requests 'TEN SECONDS to roll-in', pilot provides the call. After weapon release, pilot reports TOF: '[X] seconds to impact.'",
+    "failureResponse": "AI pilot provides timing calls when requested. Reports TOF after weapon release. System uses TOF for impact timing and fratricide check window.",
+    "jpReference": "Ch V, Para 6.a(6), Para 8",
+    "keywords": [
+      "ten seconds",
+      "10 seconds",
+      "time of fall",
+      "seconds to impact",
+      "time to impact",
+      "10-seconds to roll-in"
+    ]
+  },
+  {
+    "id": "SR-012",
+    "name": "Type 3 Engagement Window",
+    "severity": "SOFT",
+    "appliesTo": [
+      8,
+      9,
+      10
+    ],
+    "description": "Type 3 control uses 'CLEARED TO ENGAGE' with a time window (e.g., 'time 40-45'). Aircraft calls 'COMMENCING ENGAGEMENT' at start and 'ENGAGEMENT COMPLETE' at end. Multiple attacks within the window do not require individual clearance.",
+    "condition": "Game plan specifies Type 3. JTAC passes engagement window in restrictions. Pilot operates autonomously within window but must comply with all other restrictions (FAH, altitude, etc.).",
+    "failureResponse": "AI pilot acknowledges engagement window, reads back time window. Calls COMMENCING ENGAGEMENT and ENGAGEMENT COMPLETE. Conducts multiple attacks within window as needed. Does not exceed time window.",
+    "jpReference": "Ch V, Para 8; Ch III, Para 10",
+    "keywords": [
+      "cleared to engage",
+      "engagement window",
+      "commencing engagement",
+      "engagement complete",
+      "time window"
+    ]
+  },
+  {
+    "id": "SR-013",
+    "name": "Abort/Terminate Procedures",
+    "severity": "SOFT",
+    "appliesTo": [
+      8
+    ],
+    "description": "Abort can be called by anyone at any time. If abort code was established during check-in, the challenge-reply method is used. Without an abort code, 'ABORT, ABORT, ABORT' is standard. A new abort code must be established if comms are compromised.",
+    "condition": "JTAC or any participant calls ABORT with proper code (if established) or triple ABORT call. Aircraft immediately ceases attack and egresses.",
+    "failureResponse": "AI pilot responds to ABORT immediately. If abort code is used, validates against check-in code. Reports OFF [direction] after aborting. If comms suspected compromised, requests new abort code.",
+    "jpReference": "Ch V, Para 8.e, Figure V-10",
+    "keywords": [
+      "abort",
+      "abort abort abort",
+      "knock it off",
+      "terminate",
+      "abort code",
+      "abort delta"
+    ]
+  },
+  {
+    "id": "SR-014",
+    "name": "Keyhole Holding Template",
+    "severity": "SOFT",
+    "appliesTo": [
+      1
+    ],
+    "description": "Keyhole is a holding template with sectors around a center point (Echo point). JTAC must pass Echo point grid before giving holding instructions using keyhole references. Sectors: A(N), B(NE), C(E), D(SE), E(center), F(S), G(SW), H(W), I(NW).",
+    "condition": "JTAC passes 'Keyhole in effect, Echo point is [grid]' before referencing keyhole sectors. Pilot acknowledges and proceeds to assigned sector/altitude.",
+    "failureResponse": "AI pilot acknowledges keyhole and Echo point. Reads back sector and altitude. If keyhole not briefed but JTAC references sectors, requests Echo point. Lines 1-3 of 9-line can be abbreviated: 'Lines 1-3 from the overhead' or 'Lines 1-3 C10.'",
+    "jpReference": "Ch V, Para 3.c(4)",
+    "keywords": [
+      "keyhole",
+      "echo point",
+      "keyhole in effect",
+      "from the overhead",
+      "lines 1-3",
+      "lines 1 through 3"
+    ]
+  },
+  {
+    "id": "SR-015",
+    "name": "Enhanced Target Description",
+    "severity": "SOFT",
+    "appliesTo": [
+      7
+    ],
+    "description": "Used in high-threat or low-altitude ingress to help aircrew find the target when they only have seconds to acquire. Describes what the target area looks like from the aircrew's perspective on the FAH. Aircrew is NOT required to call CONTACT during the description.",
+    "condition": "JTAC provides enhanced target description after readbacks and before attack. Description is tailored to match aircrew perspective on the assigned FAH.",
+    "failureResponse": "AI pilot listens to enhanced target description without interrupting. Uses the description to build mental picture for target acquisition on attack run.",
+    "jpReference": "Ch V, Para 7.b(3)(g)6",
+    "keywords": [
+      "enhanced target",
+      "when you roll in",
+      "you will see",
+      "expect your mark",
+      "target description"
+    ]
+  },
+  {
+    "id": "SR-016",
+    "name": "Reattack Procedures",
+    "severity": "SOFT",
+    "appliesTo": [
+      10
+    ],
+    "description": "After effects assessment, JTAC may direct reattack on same target or nearby target. Can change game plan mid-mission (e.g., BOC to BOT). Corrections given as cardinal direction + distance from previous impacts. If same target: 'CONTINUE for reattack, restrictions remain the same.'",
+    "condition": "JTAC determines reattack needed. For same target with same restrictions, abbreviated call is used. For game plan change, JTAC states changes. New 9-line NOT required if same or nearby target.",
+    "failureResponse": "AI pilot acknowledges reattack. If same restrictions, confirms: 'Same restrictions.' If corrections given, applies correction from previous impact point. If game plan changes, acknowledges new method of attack.",
+    "jpReference": "Ch V, Para 9.a(3)",
+    "keywords": [
+      "reattack",
+      "re-attack",
+      "continue for",
+      "same restrictions",
+      "same ordnance",
+      "same 9-line",
+      "change to game plan",
+      "from your last impacts",
+      "adjust"
+    ]
+  },
+  {
+    "id": "SR-017",
+    "name": "Reattack with Same Restrictions Shorthand",
+    "severity": "SOFT",
+    "appliesTo": [
+      10
+    ],
+    "description": "Abbreviated reattack call: 'Same ordnance, same 9-line, same restrictions' allows rapid reattack without full re-brief. JTAC must ensure previous restrictions are still applicable.",
+    "condition": "JTAC uses shorthand for reattack on same target. Pilot confirms understanding of all original restrictions still being in effect.",
+    "failureResponse": "AI pilot confirms: 'Copy same restrictions.' If any restriction may have changed (e.g., friendly movement), AI pilot queries: 'Confirm friendlies still [direction] [distance].'",
+    "jpReference": "Ch V, Para 9.a(3)(e)(g)",
+    "keywords": [
+      "same restrictions",
+      "same ordnance",
+      "same 9-line",
+      "restrictions remain"
+    ]
+  },
+  {
+    "id": "SR-018",
+    "name": "Gun-Target Line References",
+    "severity": "SOFT",
+    "appliesTo": [
+      3,
+      6
+    ],
+    "description": "Gun-target line (GTL) is the bearing from an artillery position to its target, passed in degrees magnetic. Used for deconfliction between artillery fires and CAS aircraft. Passed in situation update and/or remarks.",
+    "condition": "If artillery is active, GTL should be passed so CAS aircraft can avoid the gun-target line during attack runs.",
+    "failureResponse": "AI pilot acknowledges GTL and factors it into attack geometry. Debrief tracks whether GTL was passed when artillery was active.",
+    "jpReference": "Ch V, Para 4.a; Ch III, Figures III-12 through III-15",
+    "keywords": [
+      "gun target line",
+      "gun-target line",
+      "gtl",
+      "firing generally",
+      "direction of fire"
+    ]
+  },
+  {
+    "id": "SR-019",
+    "name": "Weather Data in Situation Update",
+    "severity": "SOFT",
+    "appliesTo": [
+      3,
+      6
+    ],
+    "description": "Weather information (winds, ceiling, visibility) should be passed in situation update or remarks. Surface winds affect weapon delivery, smoke drift, and LGB acquisition. Crosswinds >30kts may affect laser acquisition probability.",
+    "condition": "Weather data present in situation update or remarks. System stores weather for reference during attack planning.",
+    "failureResponse": "AI pilot acknowledges weather. May factor winds into ordnance recommendation: 'With those winds, recommend headwind delivery for LGB.' Debrief tracks whether weather was passed.",
+    "jpReference": "Ch V, Para 4.a; Ch V, Para 2.b(5)(f)",
+    "keywords": [
+      "weather",
+      "winds",
+      "ceiling",
+      "visibility",
+      "wind",
+      "knots",
+      "overcast",
+      "clear in the target area"
+    ]
+  },
+  {
+    "id": "SR-020",
+    "name": "Approval Forward of Battle Position (RW)",
+    "severity": "SOFT",
+    "appliesTo": [
+      6,
+      8
+    ],
+    "description": "RW aircraft require explicit approval to move forward of their assigned Battle Position. This is a restriction passed in remarks. JTAC may approve forward of BP for specific weapons (e.g., 'approved forward of BP for rockets and guns').",
+    "condition": "RW aircraft assigned a BP. To employ weapons that require closer range (rockets, guns), JTAC must explicitly approve forward of BP.",
+    "failureResponse": "AI pilot (RW) does not move forward of BP without explicit approval. If tasked with weapons requiring closer range, requests: 'Request approval forward of BP for [weapon type].'",
+    "jpReference": "Ch V, Para 6.b(5); Ch III, Para 14",
+    "keywords": [
+      "approved forward",
+      "approval forward",
+      "approval out of bp",
+      "forward of bp",
+      "pushing"
+    ]
+  },
+  {
+    "id": "SR-021",
+    "name": "Target Sort/Prioritization",
+    "severity": "SOFT",
+    "appliesTo": [
+      4,
+      7
+    ],
+    "description": "For multiple targets, JTAC may direct sort order (e.g., 'sort north-to-south'). Each aircraft in a flight is assigned specific targets. Sort order may be influenced by winds, threats, or tactical priority.",
+    "condition": "Multiple targets present. JTAC assigns targets to specific aircraft and directs sort order.",
+    "failureResponse": "AI pilot acknowledges sort assignment. Confirms which target is assigned. If sort order unclear, requests clarification: 'Confirm my target is the [description].'",
+    "jpReference": "Ch V, Para 4.b(4), Para 5.d(6)(c)",
+    "keywords": [
+      "sort",
+      "sorting",
+      "sort north",
+      "sort south",
+      "your target is",
+      "east vehicle",
+      "west vehicle",
+      "lead vehicle"
+    ]
+  },
+  {
+    "id": "SR-022",
+    "name": "Linear/Area Target Format",
+    "severity": "SOFT",
+    "appliesTo": [
+      5
+    ],
+    "description": "Line 6 may contain two grids to define a linear target (e.g., enemy in treeline). JTAC should pre-brief in game plan that Line 6 will be a set of grids. Target orientation and axis may be passed in Line 5 or remarks.",
+    "condition": "Line 6 contains two or more grid coordinates defining a linear or area target. Both grids require readback.",
+    "failureResponse": "AI pilot reads back both grids from system. Confirms target axis orientation. For bomber employment, builds weapon pattern around the target centroid.",
+    "jpReference": "Ch V, Para 5.d(6)(c)2",
+    "keywords": [
+      "linear target",
+      "set of 2",
+      "set of grids",
+      "from grid",
+      "to grid",
+      "oriented",
+      "axis"
+    ]
+  },
+  {
+    "id": "HR-005A",
+    "name": "Laser Code/LTL — Ground or Third-Party Lase (HARD)",
+    "severity": "HARD",
+    "appliesTo": [
+      5,
+      6
+    ],
+    "description": "When a GROUND-BASED laser designator (JTAC, JFO, recon team) or a THIRD-PARTY AIRCRAFT is providing terminal guidance for LGWs, the laser PRF code MUST be passed in Line 7 and the Laser-Target Line (LTL) MUST be passed in remarks. Line 7 format: '[Lasing platform callsign] laser, [code]'. This also applies to buddy-lase scenarios where one aircraft lases for another.",
+    "condition": "Line 7 specifies a lasing platform OTHER than the delivering aircraft (ground callsign, JFO, recon team, buddy aircraft). LGW is the selected weapon. → Laser code MUST be in Line 7 AND LTL MUST be in remarks (degrees magnetic from designator to target).",
+    "failureResponse": "AI pilot requests: '[JTAC callsign], say laser code and laser-target line.' If lasing platform callsign not identified in Line 7: 'Request lasing platform callsign and code.' Attack will NOT proceed without code and LTL when ground/third-party lase is specified.",
+    "jpReference": "Ch V, Para 5.d(7)(b), Para 6.a(1)(2)",
+    "keywords": [
+      "laser",
+      "code",
+      "LTL",
+      "laser-target line",
+      "laser target line",
+      "lasing",
+      "1688",
+      "1511",
+      "1731",
+      "PRF",
+      "ground lase",
+      "buddy lase",
+      "third party",
+      "lonewolf laser",
+      "spartan laser",
+      "laser hand off"
+    ]
+  },
+  {
+    "id": "SR-023",
+    "name": "Laser Code — Aircraft Self-Lase (NOT Required from JTAC)",
+    "severity": "SOFT",
+    "appliesTo": [
+      5,
+      6,
+      4
+    ],
+    "description": "When an aircraft is SELF-LASING with its onboard targeting pod (ATFLIR, Sniper, Litening), the laser PRF code does NOT need to be passed by the JTAC. Each pilot sets their own code on deck pre-mission and knows their own code. LTL does NOT apply because the laser originates from the aircraft, not a fixed ground position. Line 7 should still indicate the method (e.g., 'no mark' for BOT self-lase, or simply omit laser designation from Line 7). The JTAC's assumption that pilots will self-designate is valid for ATFLIR/Sniper/Litening-equipped platforms employing their own LGBs.",
+    "condition": "LGB selected as ordnance AND no ground/third-party lasing platform specified in Line 7 AND aircraft is self-lase capable (ATFLIR, Sniper, Litening). → No laser code or LTL required from JTAC. Each pilot uses their own pre-set code.",
+    "failureResponse": "Tracked for debrief. AI pilot knows its own laser code (set during scenario config). Does not request code from JTAC when self-lasing. If JTAC requests a readback of laser code, pilot provides it from onboard system. If JTAC passes a code anyway, pilot uses the passed code.",
+    "jpReference": "Ch V, Para 5.d(7); Ch III, Figure III-7",
+    "jfireReference": "Self-designation procedures",
+    "keywords": [
+      "self lase",
+      "self-lase",
+      "self designate",
+      "atflir",
+      "sniper",
+      "litening",
+      "targeting pod",
+      "onboard",
+      "own bomb"
+    ]
+  },
+  {
+    "id": "HR-009",
+    "name": "Mid-Mission Ordnance/Game Plan Change Validation",
+    "severity": "HARD",
+    "appliesTo": [
+      4,
+      6,
+      7
+    ],
+    "description": "When ordnance or game plan is changed mid-mission (e.g., aircrew requests switching from JDAM to LGB, or JTAC changes from BOC to BOT), the doctrine engine must re-validate all dependent elements. A change in weapon guidance type (GPS→laser, or laser→GPS) triggers a cascade of checks because the attack paradigm changes fundamentally. JTAC confirms the update and both parties acknowledge the new weapon/method.",
+    "condition": "Ordnance or method of attack changes after initial game plan was passed. System detects the change and re-validates: (1) If new weapon is laser-guided AND no ground/third-party lase: self-lase assumed, no code required from JTAC. (2) If new weapon is laser-guided AND ground/third-party lase specified: laser code and LTL required (HR-005A). (3) If guidance type changed: Line 7 may need updating. (4) JTAC must confirm the change. (5) Readbacks of any changed restrictions required.",
+    "failureResponse": "AI pilot acknowledges ordnance change. If switching to LGB with self-lase: confirms weapon and fuzing, proceeds with own laser code. If switching to LGB with ground lase but no code passed: requests code and LTL. If JTAC does not confirm the change: pilot requests confirmation before proceeding. System logs the ordnance change event in the timeline for debrief.",
+    "jpReference": "Ch V, Para 4.b, Para 9.a(3)",
+    "keywords": [
+      "update ordnance",
+      "update to gameplan",
+      "change to game plan",
+      "change ordnance",
+      "request update",
+      "switch to",
+      "approved",
+      "update to",
+      "new ordnance"
+    ]
+  },
+  {
+    "id": "SR-024",
+    "name": "Weapon Nomenclature Disambiguation",
+    "severity": "SOFT",
+    "appliesTo": [
+      4,
+      5,
+      2
+    ],
+    "description": "JTACs and aircrew may use informal, abbreviated, or ambiguous weapon names during radio transmissions. The AI must recognize and disambiguate these. Common ambiguities include: 'mk38' (could be GBU-38 JDAM or Mk-38 25mm chain gun), 'mk82' vs 'GBU-38' (same bomb body, different guidance — unguided vs GPS), '500 pounder' (could be Mk-82, GBU-12, GBU-38, GBU-49), 'LGB' (which LGB? GBU-10/12/16/24/49/51/54/58?), 'JDAM' (which JDAM? GBU-31/32/38?). When nomenclature is ambiguous and the guidance type cannot be determined, the AI should clarify.",
+    "condition": "Weapon name used in transmission does not unambiguously map to a single weapon in the object library OR could refer to weapons with different guidance types (which affects the entire attack paradigm).",
+    "failureResponse": "AI pilot clarifies: 'Confirm [weapon name] — is that [option A] or [option B]?' For example: 'Confirm mk38 — is that GBU-38 JDAM or Mk-82 general purpose?' If context makes the weapon obvious (e.g., 'GBU' prefix clearly means guided), no clarification needed. Tracked for debrief if ambiguous weapon name used without clarification.",
+    "jpReference": "General — good radio discipline",
+    "keywords": [
+      "mk38",
+      "mk-38",
+      "mk82",
+      "mk-82",
+      "500 pounder",
+      "500 pound",
+      "lgb",
+      "jdam",
+      "gp bomb",
+      "general purpose"
+    ]
+  }
+]

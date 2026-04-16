@@ -1,0 +1,255 @@
+[
+  {
+    "id": "SA-21",
+    "natoDesignation": "SA-21 Growler",
+    "russianDesignation": "S-400 Triumf",
+    "grauIndex": "40R6",
+    "type": "long_range_SAM",
+    "category": "strategic_sam",
+    "description": "Long-range, mobile surface-to-air missile system. Most capable Russian IADS component. Can engage aircraft, cruise missiles, ballistic missiles, and stealth targets. Typically integrated with Pantsir-S1 for close-in defense.",
+    "radar": {
+      "acquisition": { "name": "91N6E Big Bird", "type": "S-band phased array", "range_km": 340, "tracks": 300, "notes": "Panoramic detection, anti-jamming" },
+      "engagement": { "name": "92N6E Grave Stone", "type": "X-band multi-function phased array", "range_km": 340, "simultaneous_tracks": 20, "simultaneous_engagements": 6, "notes": "Digital beam steering. Successor to 30N6E Flap Lid." },
+      "allAltitude": { "name": "96L6E Cheese Board", "type": "All-altitude acquisition", "range_km": 300, "notes": "Supplements Big Bird for low-altitude detection. 5 min deploy time." },
+      "rwrCode": "SA-21 / S-400"
+    },
+    "missiles": [
+      { "designation": "40N6", "range_max_km": 400, "altitude_max_km": 30, "guidance": "Active radar homing + inertial + command", "speed_mach": 14, "notes": "Very long range. Engages AWACS, tankers, strategic aircraft. Full operational capability achieved ~2020." },
+      { "designation": "48N6E/E2", "range_max_km": 250, "altitude_max_km": 27, "guidance": "Semi-active radar homing + command", "speed_mach": 6.8, "notes": "Primary long-range missile. Same as S-300PMU2 missile. Proven in service." },
+      { "designation": "9M96E2", "range_max_km": 120, "altitude_max_km": 30, "guidance": "Active radar homing + inertial", "speed_mach": 5, "notes": "Medium-range agile missile. Effective vs maneuvering targets and PGMs. Active seeker — fire and forget." },
+      { "designation": "9M96E", "range_max_km": 40, "altitude_max_km": 20, "guidance": "Active radar homing + inertial", "speed_mach": 5, "notes": "Short-range agile missile. Quick reaction for close-in threats." }
+    ],
+    "engagement_envelope": {
+      "max_range_km": 400,
+      "min_range_km": 2,
+      "max_altitude_km": 30,
+      "min_altitude_m": 10,
+      "max_target_speed_mach": 14,
+      "simultaneous_targets": 36,
+      "simultaneous_guided_missiles": 72,
+      "reaction_time_sec": 10
+    },
+    "mobility": {
+      "deploy_time_min": 5,
+      "displacement_time_min": 5,
+      "chassis": "MZKT-7930 8x8 wheeled"
+    },
+    "countermeasures_resistance": "High. Frequency agile, digital signal processing, ECCM capable. Burns through most tactical jamming. Effective vs low-RCS targets at reduced range (~50% of max).",
+    "operators": ["Russia", "China", "Turkey", "India", "Belarus"],
+    "tacticalImplications": "Denies airspace at extreme range. Forces standoff tactics, low-altitude ingress, or SEAD/DEAD before CAS operations. JTAC must coordinate with SEAD assets before operating within SA-21 engagement envelope. Kill chain: detect at 340km, engage at 250km+ (48N6), 120km (9M96E2), 40km (9M96E). Layered defense — hardest to suppress.",
+    "phase": 3
+  },
+  {
+    "id": "SA-22",
+    "natoDesignation": "SA-22 Greyhound",
+    "russianDesignation": "Pantsir-S1 (96K6)",
+    "type": "short_range_SPAAGM",
+    "category": "shorad",
+    "description": "Combined short-to-medium range surface-to-air missile and anti-aircraft gun system. Self-propelled, all-in-one TELAR. Designed to protect S-300/S-400 sites and ground forces from aircraft, PGMs, and cruise missiles.",
+    "radar": {
+      "acquisition": { "name": "1RS1-1E", "type": "S-band phased array", "range_km": 36, "notes": "360-degree search, IFF integrated" },
+      "tracking": { "name": "1RS2", "type": "Dual-band tracking (radar + EO)", "range_km": 24, "notes": "Phased array tracking radar + EO/IR tracker for passive operation. Can track in radar-silent mode." },
+      "rwrCode": "SA-22 / Pantsir"
+    },
+    "weapons": {
+      "missiles": {
+        "designation": "57E6",
+        "quantity": 12,
+        "range_max_km": 20,
+        "range_min_km": 1.5,
+        "altitude_max_km": 10,
+        "altitude_min_m": 5,
+        "guidance": "Radio command + optical tracking",
+        "speed_mach": 3.3,
+        "notes": "Vs tactical aircraft: 20km range, 10km alt. Vs cruise missiles: 12km range, 6km alt. Vs PGMs: 7km range. Range halved for crossing targets."
+      },
+      "guns": {
+        "designation": "2A38M",
+        "caliber_mm": 30,
+        "quantity": 2,
+        "rate_of_fire_rpm_each": 2500,
+        "effective_range_km": 4,
+        "effective_altitude_km": 3,
+        "ammo_capacity": 1400,
+        "notes": "Twin 30mm autocannons. 5,000 rpm combined. Secondary ground target capability."
+      }
+    },
+    "engagement_envelope": {
+      "missile_max_range_km": 20,
+      "missile_min_range_km": 1.5,
+      "gun_max_range_km": 4,
+      "gun_min_range_m": 200,
+      "max_altitude_km": 10,
+      "min_altitude_m": 5,
+      "simultaneous_targets": 4,
+      "reaction_time_sec": 4
+    },
+    "mobility": {
+      "deploy_time_min": 5,
+      "max_speed_kmh": 90,
+      "chassis": "KamAZ-6560 8x8 or MZKT-7930"
+    },
+    "countermeasures_resistance": "Moderate-High. Dual-mode tracking (radar + EO/IR) allows passive engagement. Resistant to ARM attacks when using optical mode. Vulnerable to coordinated SEAD with multiple simultaneous threats.",
+    "operators": ["Russia", "Algeria", "Syria", "UAE", "Iraq", "Iran", "Serbia"],
+    "tacticalImplications": "Point defense system. Typically co-located with S-300/S-400 to fill the close-in gap. Creates a continuous engagement zone from 200m/5m altitude to 20km/10km altitude. EO tracker allows engagement without radar emission. JTAC must assume optical tracking even without RWR indication. Gun engagement at 4km is nearly impossible to defeat with countermeasures.",
+    "phase": 3
+  },
+  {
+    "id": "SA-8",
+    "natoDesignation": "SA-8 Gecko",
+    "russianDesignation": "9K33 Osa / Osa-AKM",
+    "type": "short_range_SAM",
+    "category": "shorad",
+    "description": "Highly mobile, low-altitude, short-range tactical SAM system. First mobile SAM with engagement radars on a single vehicle (TELAR). Fully amphibious. Still widely fielded despite 1970s design.",
+    "radar": {
+      "acquisition": { "name": "1S51M3-2 Land Roll", "type": "H-band pulse", "range_km": 30, "notes": "360-degree acquisition. Mounted on TELAR." },
+      "tracking": { "name": "Land Roll tracking", "type": "J-band monopulse", "range_km": 20, "notes": "Automatic tracking with J-band engagement radar" },
+      "guidance": { "type": "Radio command", "notes": "Two J-band parabolic dish antennas for missile tracking, I-band uplink for command" },
+      "rwrCode": "SA-8 / Land Roll"
+    },
+    "missiles": [
+      { "designation": "9M33M2", "range_max_km": 10, "altitude_max_km": 5, "speed_mach": 2.4, "notes": "Osa-AK variant. 6-round box launcher." },
+      { "designation": "9M33M3", "range_max_km": 15, "altitude_max_km": 12, "speed_mach": 2.4, "notes": "Osa-AKM variant. Extended range and altitude. Most common in-service variant." }
+    ],
+    "engagement_envelope": {
+      "max_range_km": 15,
+      "min_range_km": 1.5,
+      "max_altitude_km": 12,
+      "min_altitude_m": 25,
+      "simultaneous_targets": 1,
+      "missiles_ready": 6,
+      "reaction_time_sec": 26
+    },
+    "mobility": {
+      "deploy_time_min": 4,
+      "max_speed_road_kmh": 80,
+      "max_speed_water_kmh": 8,
+      "chassis": "BAZ-5937 6x6 amphibious",
+      "amphibious": true
+    },
+    "countermeasures_resistance": "Low-Moderate. Vulnerable to ECM and chaff. Radio command guidance susceptible to jamming. No passive/optical backup on base model.",
+    "operators": ["Russia", "Syria", "Cuba", "Poland", "Greece", "Ecuador", "Libya", "Ukraine"],
+    "tacticalImplications": "Divisional-level SHORAD. Typically found 5-10km behind FLOT covering maneuver units. Amphibious — can occupy unexpected positions near water obstacles. Single-target engagement limits its capacity. Relatively long reaction time (26 sec) creates a window for fast-movers. Vulnerable to SEAD/ARM attacks.",
+    "phase": 3
+  },
+  {
+    "id": "SA-11",
+    "natoDesignation": "SA-11 Gadfly / SA-17 Grizzly",
+    "russianDesignation": "9K37 Buk / Buk-M1 / Buk-M2",
+    "type": "medium_range_SAM",
+    "category": "medium_range_sam",
+    "description": "Medium-range, mobile SAM system. Each TELAR has its own integrated fire control radar — a key improvement over SA-6. Can operate independently or as part of a battery. Proven combat system (responsible for MH17 shootdown). Successor to SA-6 Gainful.",
+    "radar": {
+      "acquisition": { "name": "9S18M1 Snow Drift / 9S36", "type": "X-band pulse Doppler", "range_km": 120, "notes": "Battalion-level acquisition radar. Can hand off to TELAR or TEL." },
+      "engagement": { "name": "9S35 Fire Dome", "type": "X/Ku-band CW illumination + pulse tracking", "range_km": 85, "notes": "Mounted on each TELAR. Allows independent engagement. Simultaneous illumination of 1 target per TELAR." },
+      "rwrCode": "SA-11 / Fire Dome"
+    },
+    "missiles": [
+      { "designation": "9M38 (SA-11 Gadfly)", "range_max_km": 32, "altitude_max_km": 14, "guidance": "Semi-active radar homing", "speed_mach": 3, "warhead_kg": 70, "notes": "Original missile. SARH guidance. 700kg total weight." },
+      { "designation": "9M317 (SA-17 Grizzly)", "range_max_km": 50, "altitude_max_km": 25, "guidance": "Semi-active radar homing + inertial midcourse", "speed_mach": 4, "notes": "Improved missile for Buk-M1-2 and Buk-M2. Extended range, anti-ballistic missile capability." },
+      { "designation": "9M317M (Buk-M3 / SA-27)", "range_max_km": 70, "altitude_max_km": 35, "guidance": "Active radar homing + inertial", "speed_mach": 5, "notes": "Latest missile. Active seeker — fire and forget. Vertical launch. Buk-M3 system." }
+    ],
+    "engagement_envelope": {
+      "max_range_km_9M38": 32,
+      "max_range_km_9M317": 50,
+      "min_range_km": 3,
+      "max_altitude_km": 14,
+      "max_altitude_km_9M317": 25,
+      "min_altitude_m": 15,
+      "missiles_per_telar": 4,
+      "simultaneous_targets_per_battery": 6,
+      "reaction_time_sec": 22
+    },
+    "mobility": {
+      "deploy_time_min": 5,
+      "max_speed_kmh": 65,
+      "chassis": "GM-569 tracked (TELAR), MAZ-7930 wheeled (Buk-M2/M3)"
+    },
+    "countermeasures_resistance": "Moderate-High (Buk-M1/M2). SARH guidance requires continuous illumination — vulnerable to notching and terrain masking. Buk-M3 with active seeker is fire-and-forget. Digital ECCM in M2/M3 variants.",
+    "operators": ["Russia", "Ukraine", "Belarus", "Syria", "Egypt", "Finland", "Georgia", "Venezuela"],
+    "tacticalImplications": "Division-level medium range SAM. Typically positioned 10-20km behind FLOT. Each TELAR operates independently with own radar — harder to suppress than systems relying on single fire control radar. SARH guidance means TELAR must illuminate target continuously until impact — aircraft can exploit this by terrain masking or notching. Battery of 4 TELARs can engage 4 targets simultaneously. The system that shot down MH17 — demonstrated effectiveness at 33,000 ft.",
+    "phase": 3
+  },
+  {
+    "id": "ZSU-23-4",
+    "natoDesignation": "ZSU-23-4 Shilka",
+    "russianDesignation": "ZSU-23-4 Shilka",
+    "natoRadar": "Gun Dish",
+    "type": "SPAAG",
+    "category": "aaa",
+    "description": "Self-propelled, radar-guided anti-aircraft gun system with four 23mm autocannons. Revolutionary SPAAG when introduced. Extremely effective against low-flying aircraft and helicopters. Also used for ground fire support.",
+    "radar": {
+      "search": { "name": "RPK-2 Tobol (Gun Dish)", "range_km": 20, "notes": "J-band radar. Very narrow beam — difficult to detect but limited range." },
+      "tracking": { "range_km": 18, "lock_time_sec": 20, "notes": "Automatic tracking with lead computation. Can fire on the move." },
+      "rwrCode": "Gun Dish"
+    },
+    "armament": {
+      "guns": {
+        "designation": "2A7 (2A7M improved)",
+        "caliber_mm": 23,
+        "quantity": 4,
+        "rate_of_fire_rpm_each": 850,
+        "combined_rpm": 3400,
+        "effective_aa_range_m": 2500,
+        "max_altitude_m": 1500,
+        "max_slant_range_m": 5000,
+        "ammo_capacity": 2000,
+        "ammo_mix": "3:1 ratio — 3x HEI-T : 1x API-T",
+        "notes": "Water-cooled. Fired in 2-3 round bursts per barrel. Can engage ground targets. Devastating against helicopters."
+      }
+    },
+    "engagement_envelope": {
+      "effective_aa_range_m": 2500,
+      "max_altitude_m": 1500,
+      "min_altitude_m": 0,
+      "max_slant_range_m": 5000,
+      "reaction_time_sec": 20
+    },
+    "mobility": {
+      "max_speed_road_kmh": 50,
+      "max_speed_offroad_kmh": 30,
+      "range_km": 450,
+      "chassis": "Modified PT-76 tracked",
+      "amphibious": false,
+      "fording_m": 1
+    },
+    "countermeasures_resistance": "Low. Radar only — no IR/EO backup on base model. Vulnerable to ARM. Optical sights available as backup. Can be linked to external acquisition radars for early warning.",
+    "operators": ["Russia", "Ukraine", "Syria", "Iraq", "Egypt", "Libya", "Vietnam", "Cuba", "Afghanistan"],
+    "tacticalImplications": "Regimental SHORAD. Employed in pairs 200m apart, 400m behind battalion leading elements. Extremely lethal zone inside 2.5km / 1500m altitude — aircraft entering this envelope face wall of 3,400+ rpm automatic fire. Forces aircraft above 5,000 ft AGL or use standoff weapons. Also suppresses ATGM launch sites. JTAC must route CAS aircraft to avoid Shilka positions or suppress with SEAD first. Even without radar, optical engagement remains dangerous. Very common — expect in any near-peer or legacy threat environment.",
+    "phase": 1
+  },
+  {
+    "id": "DShK",
+    "natoDesignation": "DShK / DShKM",
+    "russianDesignation": "DShK 1938 / DShKM",
+    "type": "HMG",
+    "category": "aaa_gun",
+    "description": "Soviet 12.7mm heavy machine gun widely used in anti-aircraft role. Mounted on ground tripod, vehicle pintle, or dedicated AA mount. Ubiquitous in every conflict zone worldwide. Simple, reliable, and deadly against low-flying helicopters.",
+    "armament": {
+      "caliber_mm": 12.7,
+      "cartridge": "12.7x108mm",
+      "rate_of_fire_rpm": 600,
+      "effective_aa_range_m": 1500,
+      "max_aa_range_m": 2400,
+      "effective_altitude_m": 1000,
+      "max_altitude_m": 1500,
+      "feed": "Belt-fed, 50-round belts",
+      "muzzle_velocity_mps": 860,
+      "weight_gun_kg": 34,
+      "weight_tripod_kg": 30,
+      "notes": "Manual aiming — no radar. Optical/iron sights with AA ring sight. Often mounted on technicals. API rounds can penetrate light armor and helicopter fuselage."
+    },
+    "engagement_envelope": {
+      "effective_aa_range_m": 1500,
+      "effective_altitude_m": 1000,
+      "max_range_m": 2400,
+      "max_altitude_m": 1500,
+      "guidance": "Manual / optical",
+      "reaction_time_sec": 3
+    },
+    "countermeasures_resistance": "None. Purely manual/optical aiming. No radar signature, no IR signature until firing. Impossible to detect with RWR. Only warning is muzzle flash and tracer.",
+    "operators": "Worldwide — every conflict zone. Over 80 countries.",
+    "tacticalImplications": "The most common anti-aircraft threat for CAS aircraft. No RWR warning. JTAC cannot rely on EW to detect. Must be visually located or reported by ground forces. Effective against helicopters and slow-movers (A-10, MQ-9) below 1500m AGL. Fast-movers above 5000ft are generally safe but still at risk during low-altitude ingress/egress. Often massed — multiple DShK in mutually supporting positions. Found on technicals, buildings, and hilltops. Treat as ubiquitous in any threat environment.",
+    "phase": 1
+  }
+]

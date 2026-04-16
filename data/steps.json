@@ -1,0 +1,850 @@
+[
+  {
+    "step": 1,
+    "name": "Routing / Safety of Flight (Ingress)",
+    "whoInitiates": "JTAC/FAC(A)",
+    "requiredElements": [
+      {
+        "id": "rsof_other_aos",
+        "name": "Other AOS",
+        "description": "Callsign, operating altitude, and frequency of other aircraft on station",
+        "required": true,
+        "examples": [
+          "Latch 65, you are the only aircraft on station",
+          "Be advised, Venom 15 is in the overhead, block 12-14 on Green"
+        ]
+      },
+      {
+        "id": "rsof_hold_instructions",
+        "name": "Holding Instructions",
+        "description": "Directive for aircraft to hold at specified location/altitude",
+        "required": true,
+        "format": "Maintain [location] [altitude block]",
+        "examples": [
+          "Maintain Chevy-Dodge 14-15",
+          "Proceed Frog-Gambler angels twenty-five"
+        ]
+      },
+      {
+        "id": "rsof_threats",
+        "name": "Immediate Threats",
+        "description": "Any threats to safety of flight on ingress route",
+        "required": false,
+        "examples": [
+          "There is a ZSU-23-4 vicinity of compound 34"
+        ]
+      },
+      {
+        "id": "rsof_weather_terrain",
+        "name": "Significant Weather/Terrain",
+        "description": "Weather or terrain hazards along route",
+        "required": false
+      },
+      {
+        "id": "rsof_keyhole",
+        "name": "Keyhole Template",
+        "description": "If using unbriefed keyhole, pass center point before holding instructions",
+        "required": false,
+        "format": "Keyhole in effect, Echo point is [grid], proceed [direction] [distance], angels [altitude]"
+      }
+    ],
+    "mandatoryReadbacks": [],
+    "severity": "SOFT",
+    "aiPilotBehavior": "AI pilot reports position on ingress. Requests routing instructions if not provided. Reports 'established' at hold point. Acknowledges other AOS information. If given keyhole, reads back echo point.",
+    "detectionKeywords": [
+      "routing",
+      "safety of flight",
+      "ingress",
+      "transit",
+      "en route",
+      "inbound",
+      "approaching",
+      "maintain",
+      "proceed",
+      "report passing",
+      "established",
+      "angels",
+      "hold"
+    ],
+    "jpReference": "Ch V, Para 3.c, Figure V-4",
+    "notes": "JTAC shall respond with holding instructions upon initial contact to establish control. If unsure of aircraft position/altitude, must request before giving routing."
+  },
+  {
+    "step": 2,
+    "name": "CAS Check-In (MNPOPCA)",
+    "whoInitiates": "Aircraft",
+    "requiredElements": [
+      {
+        "id": "checkin_msn",
+        "name": "Mission Number",
+        "description": "ATO-assigned mission number",
+        "required": true,
+        "examples": [
+          "Mission number 1541"
+        ]
+      },
+      {
+        "id": "checkin_num_type",
+        "name": "Number and Type",
+        "description": "Number and type of aircraft",
+        "required": true,
+        "examples": [
+          "2 by F/A-18E"
+        ]
+      },
+      {
+        "id": "checkin_position",
+        "name": "Position and Altitude",
+        "description": "Current position relative to known point and altitude block",
+        "required": true,
+        "examples": [
+          "Currently 20nm north of Ford, block 20-21"
+        ]
+      },
+      {
+        "id": "checkin_ordnance",
+        "name": "Ordnance",
+        "description": "All ordnance with laser codes and fuzing options",
+        "required": true,
+        "examples": [
+          "500 rounds 20mm, 1 by GBU-12, 1 by GBU-38 each aircraft, laser codes Rumble 31-1688, Rumble 32-1731, instantaneous and delayed fuzing"
+        ]
+      },
+      {
+        "id": "checkin_playtime",
+        "name": "Playtime/TOS",
+        "description": "Time on station in minutes",
+        "required": true,
+        "format": "minutes",
+        "examples": [
+          "25 minutes time on station"
+        ]
+      },
+      {
+        "id": "checkin_capabilities",
+        "name": "Capabilities",
+        "description": "FAC(A), sensors, Link-16, VDL code, SITREPs, map/GRG version",
+        "required": true,
+        "examples": [
+          "ATFLIR, CAT II coordinate generation capable, Timber Sweet, VDL code 4927, SITREP C and micro-GRG 15-17 onboard"
+        ]
+      },
+      {
+        "id": "checkin_abort",
+        "name": "Abort Code",
+        "description": "Challenge-reply abort code or 'none' if secure comms",
+        "required": true,
+        "examples": [
+          "Abort code Bravo Romeo Tango",
+          "Abort code none"
+        ]
+      }
+    ],
+    "mandatoryReadbacks": [
+      "JTAC reads back abort code to ensure accuracy (if passed)"
+    ],
+    "severity": "SOFT",
+    "aiPilotBehavior": "AI pilot delivers full MNPOPCA check-in per Figure V-5. Includes laser codes for all LGBs, Hellfire model if applicable, bomb fuzing options. Can check in 'as fragged' if on ATO and JTAC has copy. Will ask JTAC for any missing info: 'Do you have Papa Hellfire aboard?' If JTAC says 'hold your check-in', pilot holds until directed.",
+    "detectionKeywords": [
+      "check in",
+      "checking in",
+      "as fragged",
+      "mission number",
+      "ordnance",
+      "playtime",
+      "abort code",
+      "time on station",
+      "capabilities",
+      "MNPOPCA",
+      "send your check-in"
+    ],
+    "jpReference": "Ch V, Para 3.d, Figure V-5",
+    "notes": "Mnemonic MNPOPCA: Mission, Number/type, Position, Ordnance, Playtime, Capabilities, Abort. JTAC should be directive about when to take check-in. May abbreviate or delay."
+  },
+  {
+    "step": 3,
+    "name": "Situation Update",
+    "whoInitiates": "JTAC/FAC(A)",
+    "requiredElements": [
+      {
+        "id": "situp_threats",
+        "name": "SA Threats",
+        "description": "General locations, type, time of last observed SA fires",
+        "required": true,
+        "examples": [
+          "The current surface-to-air threat is an SA-6 at KJ 123 456, just west of MSR Tampa"
+        ]
+      },
+      {
+        "id": "situp_enemy",
+        "name": "Enemy Situation",
+        "description": "General disposition, targeting priority. Avoid grids here — target locations go in 9-line",
+        "required": true,
+        "examples": [
+          "A light armored company attempting to flank us to the north and two companies dug in 3 klicks to our west"
+        ]
+      },
+      {
+        "id": "situp_friendly",
+        "name": "Friendly Situation",
+        "description": "Use geographic references, phase lines, checkpoints. Avoid passing grids (6-digit max if needed). Include ALL friendlies that may be factors during TOS.",
+        "required": true,
+        "examples": [
+          "Friendlies are two companies in the vicinity of OP 2, one on the high ground and the other in a blocking position to the east"
+        ]
+      },
+      {
+        "id": "situp_artillery",
+        "name": "Artillery/IDF",
+        "description": "Firing units, location, callsign, frequency, direction of fire, status",
+        "required": false,
+        "examples": [
+          "Artillery is located at Firebase 5E, firing generally west"
+        ]
+      },
+      {
+        "id": "situp_clearance",
+        "name": "Clearance Authority",
+        "description": "Who has control. Omit if speaker has control.",
+        "required": false,
+        "examples": [
+          "Savage 13 has control"
+        ]
+      },
+      {
+        "id": "situp_ordnance",
+        "name": "Ordnance Expectations",
+        "description": "Expected ordnance for desired effects, any restrictions",
+        "required": false,
+        "examples": [
+          "Plan on using your GP bombs to disrupt the light armor"
+        ]
+      },
+      {
+        "id": "situp_remarks",
+        "name": "Remarks",
+        "description": "Hazards, weather, JTAC capabilities, intent for aircraft, additional radio calls",
+        "required": false,
+        "examples": [
+          "Winds on the deck are 10-knots out of the west. Savage is laser and IR capable"
+        ]
+      }
+    ],
+    "mandatoryReadbacks": [],
+    "severity": "SOFT",
+    "aiPilotBehavior": "AI pilot acknowledges situation update. States whether they have current SITREP/SUC. May ask for clarification on ambiguous threat positions or friendly locations. Stores all passed data in tactical awareness model. Should state 'ready for game plan' when prepared.",
+    "detectionKeywords": [
+      "situation",
+      "sit update",
+      "sitrep",
+      "friendlies",
+      "enemy",
+      "threat",
+      "surface to air",
+      "artillery",
+      "clearance",
+      "hazards",
+      "weather",
+      "scheme of maneuver",
+      "disposition"
+    ],
+    "jpReference": "Ch V, Para 4.a, Figures V-6, V-7",
+    "notes": "Length and depth must be balanced with urgency. Break into manageable transmissions. TIC situations may have abbreviated updates. SUCs (Situation Update Codes) can be passed via ASOC/DASC to reduce JTAC workload."
+  },
+  {
+    "step": 4,
+    "name": "Game Plan",
+    "whoInitiates": "JTAC/FAC(A)",
+    "requiredElements": [
+      {
+        "id": "gp_type_control",
+        "name": "Type of Control",
+        "description": "Type 1, 2, or 3",
+        "required": true,
+        "format": "Type [1/2/3]"
+      },
+      {
+        "id": "gp_method_attack",
+        "name": "Method of Attack",
+        "description": "Bomb on Target (BOT) or Bomb on Coordinate (BOC)",
+        "required": true
+      },
+      {
+        "id": "gp_effects",
+        "name": "Effects Desired / Ordnance",
+        "description": "Ground commander's desired effects or specific ordnance requested",
+        "required": false,
+        "examples": [
+          "One GBU-38 instantaneous fuzing each aircraft",
+          "I need all BRDMs and enemy personnel destroyed"
+        ]
+      },
+      {
+        "id": "gp_interval",
+        "name": "Interval",
+        "description": "Simultaneous or sequential timing. If sequential, specify interval.",
+        "required": false,
+        "examples": [
+          "Simultaneous impact",
+          "30 seconds between aircraft"
+        ]
+      },
+      {
+        "id": "gp_digits",
+        "name": "Line 6 Digits",
+        "description": "Number of digits to expect in target location",
+        "required": false
+      },
+      {
+        "id": "gp_coord_attack",
+        "name": "Coordinated Attack Info",
+        "description": "For multi-element: type (combined/sectored), timing, flow, separation",
+        "required": false,
+        "examples": [
+          "Sectored simultaneous attack, Latch 65 to the east, Venom 11 to the west"
+        ]
+      }
+    ],
+    "mandatoryReadbacks": [],
+    "severity": "SOFT",
+    "aiPilotBehavior": "AI pilot reads back type of control and method of attack. Confirms ordnance selection is compatible with stated effects. May suggest alternate ordnance: 'Recommend GBU-12 for that target type.' Calls 'ready for 9-line' when prepared to copy. For multi-element, acknowledges attack order.",
+    "detectionKeywords": [
+      "game plan",
+      "type 1",
+      "type 2",
+      "type 3",
+      "bomb on target",
+      "bomb on coordinate",
+      "BOT",
+      "BOC",
+      "advise when ready",
+      "interval",
+      "simultaneous",
+      "sequential",
+      "sectored",
+      "combined"
+    ],
+    "jpReference": "Ch V, Para 4.b",
+    "notes": "Minimum info: type of control + method of attack. Avoid repeating info that will be in the 9-line. For multi-element use 'in order' to establish response cadence."
+  },
+  {
+    "step": 5,
+    "name": "CAS 9-Line Brief",
+    "whoInitiates": "JTAC/FAC(A)",
+    "requiredElements": [
+      {
+        "id": "9l_line1",
+        "name": "Line 1: IP/BP",
+        "description": "Initial Point (FW) or Battle Position (RW) by name or grid",
+        "required": true,
+        "format": "IP/BP name or grid"
+      },
+      {
+        "id": "9l_line2",
+        "name": "Line 2: Heading + Offset",
+        "description": "Degrees magnetic from IP/BP to target. Offset L/R if restriction exists.",
+        "required": true,
+        "format": "3-digit magnetic heading"
+      },
+      {
+        "id": "9l_line3",
+        "name": "Line 3: Distance",
+        "description": "IP-to-target in nm (FW) or BP-to-target in meters (RW)",
+        "required": true
+      },
+      {
+        "id": "9l_line4",
+        "name": "Line 4: Target Elevation",
+        "description": "Target elevation in feet MSL (sequential digits). MSL assumed unless stated otherwise.",
+        "required": true,
+        "format": "feet MSL"
+      },
+      {
+        "id": "9l_line5",
+        "name": "Line 5: Target Description",
+        "description": "Concise, accurate. Describe the actual target, not the container.",
+        "required": true,
+        "examples": [
+          "Five APCs in the open",
+          "HVT in 2-story building"
+        ]
+      },
+      {
+        "id": "9l_line6",
+        "name": "Line 6: Target Location",
+        "description": "Grid (include 100km square ID), lat/lon, offset from known point, or 'from your TALLY'",
+        "required": true
+      },
+      {
+        "id": "9l_line7",
+        "name": "Line 7: Mark/Terminal Guidance",
+        "description": "'No mark' for BOC. Mark type for BOT. If laser: callsign of lasing platform + 'laser' + code.",
+        "required": true,
+        "examples": [
+          "No mark",
+          "IR sparkle",
+          "Cryptic 10 laser, 1688"
+        ]
+      },
+      {
+        "id": "9l_line8",
+        "name": "Line 8: Friendlies",
+        "description": "Cardinal/sub-cardinal direction FROM TARGET to closest friendlies + distance in meters",
+        "required": true,
+        "format": "[Cardinal] [distance meters]",
+        "examples": [
+          "South 300",
+          "Northwest 500"
+        ]
+      },
+      {
+        "id": "9l_line9",
+        "name": "Line 9: Egress",
+        "description": "Direction + control point + altitude. Word 'egress' spoken before instructions.",
+        "required": true,
+        "examples": [
+          "Egress North to Moon, block 15-17"
+        ]
+      }
+    ],
+    "mandatoryReadbacks": [
+      "Line 4 (Target Elevation) — MANDATORY",
+      "Line 6 (Target Location) — MANDATORY, from aircraft system for BOC",
+      "All restrictions — MANDATORY"
+    ],
+    "severity": "HARD",
+    "aiPilotBehavior": "AI pilot copies 9-line. Reads back Lines 4, 6 (from aircraft system for BOC), and all restrictions. For BOC, readback comes from weapon/aircraft system. For BOT where no grid was passed in L6, pilot includes target location during readback for SA. If readback incorrect, JTAC restates with voice inflection. Pilot requests clarification on any unclear or missing lines.",
+    "detectionKeywords": [
+      "9 line",
+      "nine line",
+      "9-line",
+      "IP",
+      "BP",
+      "heading",
+      "offset",
+      "distance",
+      "elevation",
+      "target description",
+      "target location",
+      "mark",
+      "friendlies",
+      "egress",
+      "line 1",
+      "line 2",
+      "line 3",
+      "line 4",
+      "line 5",
+      "line 6",
+      "line 7",
+      "line 8",
+      "line 9",
+      "advise when ready for 9-line"
+    ],
+    "jpReference": "Ch V, Para 5, Figure V-8",
+    "notes": "Brief read in 3 transmissions of 3 lines each at moderate pace. Elements NOT passed piecemeal over several minutes. Line numbers do not need to be spoken. If lines 1-3 abbreviated (overhead/keyhole), begin with 'Elevation' for L4."
+  },
+  {
+    "step": 6,
+    "name": "Remarks / Restrictions",
+    "whoInitiates": "JTAC/FAC(A)",
+    "requiredElements": [
+      {
+        "id": "rr_ltl",
+        "name": "LTL (Laser-to-Target Line)",
+        "description": "In degrees magnetic if using ground-based laser designator",
+        "required": false,
+        "format": "degrees magnetic"
+      },
+      {
+        "id": "rr_ptl",
+        "name": "PTL (Pointer-to-Target Line)",
+        "description": "In degrees magnetic if using ground-based IR pointer",
+        "required": false
+      },
+      {
+        "id": "rr_ordnance_effects",
+        "name": "Ordnance/Effects",
+        "description": "Desired type/number if not passed in game plan",
+        "required": false
+      },
+      {
+        "id": "rr_sa_threat",
+        "name": "SA Threat for Attack",
+        "description": "Type, direction/distance from L6, SEAD type (continuous/interrupted/nonstandard)",
+        "required": false
+      },
+      {
+        "id": "rr_additional_fires",
+        "name": "Additional Fires",
+        "description": "SA for other explosions on battlefield",
+        "required": false
+      },
+      {
+        "id": "rr_additional_calls",
+        "name": "Additional Radio Calls",
+        "description": "IP inbound, IN with heading, time to roll-in/release",
+        "required": false
+      },
+      {
+        "id": "rr_danger_close",
+        "name": "Danger Close",
+        "description": "RESTRICTION: Declared when ordnance within MSD of friendlies. Includes GFC initials.",
+        "required": false,
+        "format": "Danger close, [GFC initials]"
+      },
+      {
+        "id": "rr_aca",
+        "name": "ACAs",
+        "description": "RESTRICTION: Formal and informal airspace coordination areas",
+        "required": false
+      },
+      {
+        "id": "rr_fah",
+        "name": "Final Attack Headings",
+        "description": "RESTRICTION: Sub-cardinal directions or compass headings. +/- 45 degrees of stated cardinal.",
+        "required": false,
+        "format": "FAH [heading range]"
+      },
+      {
+        "id": "rr_separation",
+        "name": "Lateral/Altitude Separation",
+        "description": "RESTRICTION: If required for deconfliction",
+        "required": false
+      },
+      {
+        "id": "rr_bp_approval",
+        "name": "Approval Out of BP",
+        "description": "RESTRICTION: For RW aircraft",
+        "required": false
+      },
+      {
+        "id": "rr_tot",
+        "name": "TOT/TTT",
+        "description": "RESTRICTION: Passed LAST to indicate end of remarks/restrictions. 'Push when ready' or 'Immediate' if applicable.",
+        "required": false
+      },
+      {
+        "id": "rr_pla",
+        "name": "PLA",
+        "description": "RESTRICTION: Post-Launch Abort point/direction/distance and circumstances",
+        "required": false
+      }
+    ],
+    "mandatoryReadbacks": [
+      "ALL restrictions shall be read back",
+      "Danger close — ALWAYS",
+      "ACAs — ALWAYS",
+      "FAHs — ALWAYS",
+      "TOT/TTT — ALWAYS",
+      "PLA — ALWAYS (if issued)"
+    ],
+    "severity": "HARD",
+    "aiPilotBehavior": "AI pilot reads back ALL restrictions verbatim. Challenges if target grid within MSD of known friendly positions and danger close NOT declared. Validates laser code consistency with check-in. Confirms TOT is achievable given position and fuel. If unable to make TOT, states what TOT can be made.",
+    "detectionKeywords": [
+      "remarks",
+      "restrictions",
+      "danger close",
+      "laser",
+      "LTL",
+      "PTL",
+      "code",
+      "TOT",
+      "TTT",
+      "SEAD",
+      "FAH",
+      "final attack heading",
+      "ACA",
+      "PLA",
+      "push when ready",
+      "immediate",
+      "cleared danger close"
+    ],
+    "jpReference": "Ch V, Para 6",
+    "notes": "Restrictions are the legally binding constraints. ALL passed restrictions SHALL be read back. TOT passed last signals end of remarks/restrictions."
+  },
+  {
+    "step": 7,
+    "name": "Target Correlation / Talk-On",
+    "whoInitiates": "JTAC/FAC(A) + Aircraft",
+    "requiredElements": [
+      {
+        "id": "corr_method",
+        "name": "Correlation Method",
+        "description": "How correlation will be achieved based on mark type and attack method",
+        "required": true
+      },
+      {
+        "id": "corr_positive_id",
+        "name": "Positive Identification",
+        "description": "Aircraft confirms target with TALLY, CAPTURED, or CONTACT. JTAC confirms: 'The [target desc] is your target'",
+        "required": true
+      },
+      {
+        "id": "corr_confirming_questions",
+        "name": "Confirming Questions",
+        "description": "Unique/distinct questions to verify correct target. 2:1 ratio — two directives, then one confirming question.",
+        "required": false,
+        "examples": [
+          "Which direction is the lead vehicle facing?",
+          "How many individuals on north side?"
+        ]
+      }
+    ],
+    "mandatoryReadbacks": [
+      "BOC: Correlation complete with correct L4, L6 readback from system",
+      "BOT: Aircraft calls TALLY / CAPTURED / CONTACT",
+      "Ground IR sparkle: Must call VISUAL AND (TALLY or CONTACT SPARKLE) before clearance"
+    ],
+    "severity": "HARD",
+    "aiPilotBehavior": "AI pilot executes correlation per method in Line 7. For BOC, correlation complete with system readback. For BOT, uses FIDO talk-on (From-In direction-Distance-Object). Calls TALLY/CAPTURED/CONTACT. Provides target grid from system when captured. Asks confirming questions. Will NOT call IN without positive correlation. If unable to correlate, requests alternate mark or additional talk-on.",
+    "detectionKeywords": [
+      "correlate",
+      "correlation",
+      "talk on",
+      "tally",
+      "no joy",
+      "contact",
+      "captured",
+      "tracking",
+      "visual",
+      "spot",
+      "sparkle",
+      "match sparkle",
+      "slew",
+      "steady",
+      "FIDO",
+      "from your tally",
+      "is your target",
+      "contact sparkle",
+      "negative laser"
+    ],
+    "jpReference": "Ch V, Para 7",
+    "notes": "Correlation is REQUIRED on each and every CAS attack. Simply saying 'That's your target' is ambiguous and should be avoided. For BOT, JTAC should say 'The [specific description] is your target.' FIDO mnemonic: From, In direction, Distance, Object."
+  },
+  {
+    "step": 8,
+    "name": "Attack Clearance",
+    "whoInitiates": "Aircraft calls IN → JTAC issues clearance",
+    "requiredElements": [
+      {
+        "id": "atk_in_call",
+        "name": "IN Call",
+        "description": "Aircraft calls 'IN from [direction/heading]'. For Type 1, adds 'wings level' when applicable.",
+        "required": true,
+        "examples": [
+          "Razor 53, IN from the south",
+          "Latch 65, IN from the west, wings level"
+        ]
+      },
+      {
+        "id": "atk_clearance",
+        "name": "Clearance",
+        "description": "JTAC issues CLEARED HOT, CONTINUE DRY, or ABORT based on type of control requirements.",
+        "required": true
+      }
+    ],
+    "mandatoryReadbacks": [],
+    "severity": "HARD",
+    "aiPilotBehavior": "AI pilot calls 'IN from [heading/direction]'. Waits for clearance. Will NOT release ordnance without 'CLEARED HOT' for Type 1/2. For Type 3, attacks within pre-approved parameters. If no clearance received by release point, calls 'OFF DRY [direction]'. Once IN is called, all other calls held until clearance or abort — except ABORT which anyone can call anytime.",
+    "detectionKeywords": [
+      "cleared hot",
+      "cleared to engage",
+      "continue dry",
+      "abort",
+      "in from",
+      "wings level",
+      "off safe",
+      "off dry",
+      "off target"
+    ],
+    "jpReference": "Ch V, Para 8",
+    "notes": "Once aircraft calls IN, TAD net is silenced until clearance/abort. Anyone can call ABORT at any time. JTAC shall abort if GFC directs termination."
+  },
+  {
+    "step": 9,
+    "name": "Weapons Release / Attack",
+    "whoInitiates": "Aircraft",
+    "requiredElements": [
+      {
+        "id": "wpn_release_call",
+        "name": "Weapon Release Call",
+        "description": "RIFLE (guided missile), PICKLE (bomb), GUNS (cannon)",
+        "required": true
+      },
+      {
+        "id": "wpn_off_call",
+        "name": "Off-Target Call",
+        "description": "Aircraft reports OFF [direction] after release",
+        "required": true,
+        "examples": [
+          "OFF south"
+        ]
+      },
+      {
+        "id": "wpn_laser_sequence",
+        "name": "Laser Sequence",
+        "description": "For LGWs: TEN SECONDS → LASER ON → LASING [code] → SPOT → CEASE LASER",
+        "required": false
+      }
+    ],
+    "mandatoryReadbacks": [],
+    "severity": "SOFT",
+    "aiPilotBehavior": "AI pilot calls weapon release with proper brevity (RIFLE/PICKLE/GUNS). Reports OFF with egress direction. For LGW attacks, executes laser communication sequence. System calculates time of flight, impact point, and checks against friendly positions for fratricide.",
+    "detectionKeywords": [
+      "rifle",
+      "pickle",
+      "guns",
+      "weapon away",
+      "rounds away",
+      "off target",
+      "off safe",
+      "off dry",
+      "splash",
+      "lasing",
+      "laser on",
+      "spot",
+      "cease laser",
+      "ten seconds"
+    ],
+    "jpReference": "Ch V, Para 8",
+    "notes": "SPOT and CAPTURE are NOT synonymous. JTAC should not cease laser until directed by aircrew."
+  },
+  {
+    "step": 10,
+    "name": "Assess Effects / BHA",
+    "whoInitiates": "JTAC/FAC(A) + Aircraft",
+    "requiredElements": [
+      {
+        "id": "eff_assessment",
+        "name": "Effects Assessment",
+        "description": "Determine if commander's desired effects achieved",
+        "required": true
+      },
+      {
+        "id": "eff_decision",
+        "name": "Follow-on Decision",
+        "description": "Continue attack, corrections, abort sequential, reattack, or new game plan",
+        "required": true
+      },
+      {
+        "id": "eff_corrections",
+        "name": "Corrections",
+        "description": "Cardinal direction + distance in meters from previous impact point",
+        "required": false,
+        "format": "From [reference], [cardinal] [distance meters]",
+        "examples": [
+          "From lead's hits, north 100"
+        ]
+      }
+    ],
+    "mandatoryReadbacks": [],
+    "severity": "SOFT",
+    "aiPilotBehavior": "AI pilot reports observed effects. For reattack: 'CONTINUE for reattack, restrictions remain the same' if same target. If new target in close proximity, JTAC ensures correlation but does not require new 9-line. AI calculates if ordnance effects achieved desired result based on weapon type vs target type.",
+    "detectionKeywords": [
+      "effects",
+      "BHA",
+      "battle hit assessment",
+      "impact",
+      "good hits",
+      "shack",
+      "splash",
+      "no observed",
+      "re-attack",
+      "reattack",
+      "continue",
+      "correction",
+      "from lead's hits"
+    ],
+    "jpReference": "Ch V, Para 9.a",
+    "notes": "Obscuration may preclude assessment for several minutes. Corrections for sequential attacks must be timely. Type 3 aircraft free to reattack while 'cleared to engage' is in effect."
+  },
+  {
+    "step": 11,
+    "name": "Battle Damage Assessment",
+    "whoInitiates": "JTAC/FAC(A) + Aircraft",
+    "requiredElements": [
+      {
+        "id": "bda_size",
+        "name": "Size",
+        "description": "Number and type of equipment/personnel observed",
+        "required": true
+      },
+      {
+        "id": "bda_activity",
+        "name": "Activity",
+        "description": "Movement direction, stationary, dug-in",
+        "required": true
+      },
+      {
+        "id": "bda_location",
+        "name": "Location",
+        "description": "Where effects were observed",
+        "required": true
+      },
+      {
+        "id": "bda_time",
+        "name": "Time",
+        "description": "Time of assessment",
+        "required": true
+      },
+      {
+        "id": "bda_remarks",
+        "name": "Remarks",
+        "description": "Munitions expended, observed damage (destroyed, functional kill, mobility kill), recommendation, mission number, mission accomplished",
+        "required": true
+      }
+    ],
+    "mandatoryReadbacks": [],
+    "severity": "SOFT",
+    "aiPilotBehavior": "AI pilot reports BDA using SALTR format (Size, Activity, Location, Time, Remarks). System updates target status. If multiple targets remain, cycle returns to Step 4 (Game Plan). BDA given for flight, not individual aircraft. JTAC must not overestimate BDA.",
+    "detectionKeywords": [
+      "BDA",
+      "battle damage",
+      "damage assessment",
+      "destroyed",
+      "functional kill",
+      "mobility kill",
+      "percent",
+      "casualties",
+      "mission accomplished",
+      "SALTR"
+    ],
+    "jpReference": "Ch V, Para 9.b",
+    "notes": "Accurate BDA critical for reattack decisions. BDA reports may be passed throughout TOS or prior to aircraft egress. Given for a flight, not individual aircraft."
+  },
+  {
+    "step": 12,
+    "name": "Routing / Safety of Flight (Egress)",
+    "whoInitiates": "JTAC/FAC(A)",
+    "requiredElements": [
+      {
+        "id": "egress_routing",
+        "name": "Egress Routing",
+        "description": "Safe routing out of the area, deconflicted from threats and other aircraft",
+        "required": true
+      },
+      {
+        "id": "egress_handoff",
+        "name": "Handoff/RTB",
+        "description": "Aircraft handed off to next controller, returned to holding, or released to RTB",
+        "required": true
+      }
+    ],
+    "mandatoryReadbacks": [],
+    "severity": "SOFT",
+    "aiPilotBehavior": "AI pilot follows egress instructions. Reports fuel and ordnance state. If playtime remains and targets exist, returns to holding for next tasking. If WINCHESTER or BINGO, requests RTB. If scenario ends, transitions to DEBRIEF.",
+    "detectionKeywords": [
+      "RTB",
+      "egress",
+      "departing",
+      "bingo",
+      "winchester",
+      "off station",
+      "returning",
+      "handoff",
+      "released"
+    ],
+    "jpReference": "Ch V, Para 3.c (applies to egress as well)",
+    "notes": "Aircraft fuel and ordnance state tracked by system. WINCHESTER = out of ordnance. BINGO = minimum fuel for RTB."
+  }
+]

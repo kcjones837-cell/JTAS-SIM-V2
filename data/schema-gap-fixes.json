@@ -1,0 +1,370 @@
+{
+  "source": "JP 3-09.3, JFIRE, FM 3-09, subject matter knowledge",
+  "description": "Gap fixes addressing fuel management, talk-on procedures, BDA effects, correlation decision trees, and multi-aircraft interval guidance",
+
+  "fuelManagement": {
+    "description": "Fuel conversion data for AI pilot BINGO/JOKER calls and playtime computation. Playtime = (current fuel - BINGO fuel) / burn rate. BINGO is fuel needed to RTB + reserve. JOKER is fuel state where pilot should begin RTB planning.",
+    "formula": {
+      "playtime_minutes": "(currentFuel_lbs - bingoFuel_lbs) / fuelBurn_lbs_per_hr * 60",
+      "joker_minutes_before_bingo": 10,
+      "notes": "Burn rate varies with altitude, speed, loadout, and configuration. Values below are CAS loiter estimates (clean config, medium altitude, ~350 KTAS)."
+    },
+    "aircraftFuelProfiles": {
+      "FA-18E": {
+        "internalFuel_lbs": 14400,
+        "casBurnRate_lbs_hr": 5000,
+        "bingoFuel_lbs": 4000,
+        "jokerFuel_lbs": 5200,
+        "maxPlaytime_min": 125,
+        "typicalPlaytime_min": 90,
+        "notes": "With 2x external tanks: +7,200 lbs. Afterburner triples burn rate."
+      },
+      "FA-18F": {
+        "internalFuel_lbs": 14400,
+        "casBurnRate_lbs_hr": 5200,
+        "bingoFuel_lbs": 4200,
+        "jokerFuel_lbs": 5500,
+        "maxPlaytime_min": 118,
+        "typicalPlaytime_min": 85,
+        "notes": "Slightly higher burn rate than E model due to weight of second crew station."
+      },
+      "A-10C": {
+        "internalFuel_lbs": 11000,
+        "casBurnRate_lbs_hr": 2800,
+        "bingoFuel_lbs": 2500,
+        "jokerFuel_lbs": 3500,
+        "maxPlaytime_min": 182,
+        "typicalPlaytime_min": 120,
+        "notes": "Excellent loiter time. Low fuel burn at CAS speeds. TF34 engines very efficient."
+      },
+      "MQ-9A": {
+        "internalFuel_lbs": 3900,
+        "casBurnRate_lbs_hr": 200,
+        "bingoFuel_lbs": 400,
+        "jokerFuel_lbs": 600,
+        "maxPlaytime_min": 1050,
+        "typicalPlaytime_min": 900,
+        "notes": "27+ hour endurance. Fuel is rarely the limiting factor. Crew swap is the constraint."
+      },
+      "F-15E": {
+        "internalFuel_lbs": 13455,
+        "casBurnRate_lbs_hr": 7000,
+        "bingoFuel_lbs": 5000,
+        "jokerFuel_lbs": 6500,
+        "maxPlaytime_min": 73,
+        "typicalPlaytime_min": 55,
+        "notes": "High fuel burn. With CFTs: +9,750 lbs extends playtime significantly."
+      },
+      "F-16C": {
+        "internalFuel_lbs": 7000,
+        "casBurnRate_lbs_hr": 4500,
+        "bingoFuel_lbs": 2500,
+        "jokerFuel_lbs": 3500,
+        "maxPlaytime_min": 60,
+        "typicalPlaytime_min": 45,
+        "notes": "Limited internal fuel. External tanks critical for CAS playtime."
+      },
+      "AH-64E": {
+        "internalFuel_lbs": 2550,
+        "casBurnRate_lbs_hr": 900,
+        "bingoFuel_lbs": 500,
+        "jokerFuel_lbs": 750,
+        "maxPlaytime_min": 137,
+        "typicalPlaytime_min": 90,
+        "notes": "External tanks add 920 lbs. Shorter range but excellent on-station time."
+      },
+      "AC-130J": {
+        "internalFuel_lbs": 61364,
+        "casBurnRate_lbs_hr": 6500,
+        "bingoFuel_lbs": 15000,
+        "jokerFuel_lbs": 20000,
+        "maxPlaytime_min": 428,
+        "typicalPlaytime_min": 300,
+        "notes": "Extended loiter. Can refuel in flight. Night operations primary."
+      }
+    },
+    "aiPilotFuelCalls": {
+      "checkIn": "Report playtime in hours+minutes (e.g., 'playtime 1+30')",
+      "jokerCall": "[Callsign] is JOKER — [X] minutes playtime remaining. Recommend prioritize targets.",
+      "bingoCall": "[Callsign] is BINGO. Departing [direction] for [base]. Request handoff or release.",
+      "emergencyFuel": "[Callsign] is EMERGENCY FUEL. Proceeding direct [base]. Request priority handling."
+    }
+  },
+
+  "talkOnProcedures": {
+    "description": "Talk-on and walk-on procedures for JTAC guiding pilot eyes onto target. Addresses gap in HR-005/005A laser logic for IR sparkle walk-on (Step 7 detail).",
+    "methods": [
+      {
+        "method": "IR Pointer/Sparkle Walk-On",
+        "procedure": [
+          "JTAC: 'From the sparkle...' (establishes reference point)",
+          "JTAC: '...[cardinal direction] [distance]...' (directs pilot's eyes from sparkle to target)",
+          "JTAC: '...[target description]' (tells pilot what to look for)",
+          "Pilot: 'CONTACT [description]' or 'LOOKING' if no joy"
+        ],
+        "example": "From the sparkle, north 200 meters, compound with 3 buildings, target is the southern-most building with the flat roof.",
+        "rules": [
+          "Sparkle must be active BEFORE the IN call for Type 1 control (HR-008)",
+          "JTAC must specify distance and direction FROM the sparkle TO the target",
+          "Never sparkle directly on the target if friendlies are nearby — offset and talk-on",
+          "If pilot cannot correlate from sparkle, JTAC may snake the pointer toward the target",
+          "CEASE SPARKLE when pilot calls CONTACT to avoid laser hazard during weapon release"
+        ],
+        "requiredFor": ["LGB employment with ground lase", "Target correlation when no other mark is available"]
+      },
+      {
+        "method": "Talk-On from Terrain Feature",
+        "procedure": [
+          "JTAC: 'From [identifiable feature]...' (road intersection, river bend, hilltop)",
+          "JTAC: '...[cardinal direction] [distance]...'",
+          "JTAC: '...[target description]'",
+          "Pilot: 'CONTACT' or 'LOOKING'"
+        ],
+        "example": "From the road intersection at your 11 o'clock, south 300 meters, row of 4 vehicles along the tree line."
+      },
+      {
+        "method": "Talk-On from Previous Target",
+        "procedure": [
+          "JTAC: 'From last target...'",
+          "JTAC: '...[cardinal direction] [distance]...'",
+          "JTAC: '...[new target description]'",
+          "Pilot: 'CONTACT' or 'LOOKING'"
+        ]
+      },
+      {
+        "method": "Sensor-to-Sensor Handoff (ROVER/VDL)",
+        "procedure": [
+          "JTAC viewing pilot's TGP feed via ROVER/VDL",
+          "JTAC: 'I have your feed. Slew [direction] [amount]'",
+          "JTAC: 'STOP. Target is [description] center of your field of view'",
+          "Pilot: 'CAPTURED' when TGP is tracking target"
+        ],
+        "notes": "Most precise method. Requires ROVER or VDL capability. Eliminates talk-on ambiguity."
+      }
+    ],
+    "correlationConfirmation": {
+      "description": "After talk-on, the pilot must confirm correlation before weapons release",
+      "pilotCalls": {
+        "CONTACT": "Pilot has visually or sensor acquired the described reference point",
+        "CAPTURED": "Pilot's TGP is tracking the target",
+        "TALLY": "Pilot has visual on the target",
+        "LOOKING": "Pilot does not have the reference point or target — JTAC must re-describe",
+        "NO JOY": "Pilot cannot acquire the target — may need different mark or talk-on method"
+      }
+    }
+  },
+
+  "bdaEffectsTable": {
+    "description": "Expected BDA outcomes by weapon type vs target type. Used by AI debriefer to assess whether JTAC requested appropriate weapon for the target and by AI pilot to report observed effects.",
+    "targetCategories": [
+      {
+        "category": "personnel_in_open",
+        "examples": ["Dismounts", "Troops in open", "Observation post"],
+        "effectiveWeapons": [
+          { "weapon": "Mk-82 (500 lb GP)", "effect": "DESTROYED", "notes": "Lethal radius 70m. Highly effective." },
+          { "weapon": "GBU-12 (500 lb LGB)", "effect": "DESTROYED", "notes": "Precision placement + blast/frag" },
+          { "weapon": "GBU-38 (500 lb JDAM)", "effect": "DESTROYED", "notes": "GPS precision + blast/frag" },
+          { "weapon": "GBU-39 (SDB)", "effect": "DESTROYED", "notes": "Focused blast. Good near friendlies." },
+          { "weapon": "M61/GAU-8 (gun)", "effect": "NEUTRALIZED-DESTROYED", "notes": "Effective for strafe. Multiple passes may be needed." },
+          { "weapon": "AGM-114 Hellfire", "effect": "DESTROYED", "notes": "Shaped charge — overkill for personnel but effective" },
+          { "weapon": "2.75\" Rockets (HE)", "effect": "NEUTRALIZED-DESTROYED", "notes": "Area effect. Good for dispersed personnel." }
+        ],
+        "ineffectiveWeapons": ["CBU on hard surface — submunitions bounce", "Single SDB if personnel are dispersed over wide area"]
+      },
+      {
+        "category": "light_vehicles",
+        "examples": ["Technical", "HMMWV", "Truck", "SUV"],
+        "effectiveWeapons": [
+          { "weapon": "Mk-82", "effect": "DESTROYED", "notes": "Direct hit or near miss destroys" },
+          { "weapon": "GBU-12", "effect": "DESTROYED", "notes": "Precision ensures direct hit" },
+          { "weapon": "GBU-38", "effect": "DESTROYED", "notes": "Precision ensures direct hit" },
+          { "weapon": "AGM-65 Maverick", "effect": "DESTROYED", "notes": "Overkill but effective" },
+          { "weapon": "GAU-8 (30mm)", "effect": "DESTROYED", "notes": "A-10 gun shreds light vehicles" },
+          { "weapon": "AGM-114 Hellfire", "effect": "DESTROYED", "notes": "Shaped charge penetrates easily" }
+        ]
+      },
+      {
+        "category": "armored_vehicles",
+        "examples": ["T-72", "BMP-2", "BTR-80", "T-90"],
+        "effectiveWeapons": [
+          { "weapon": "AGM-65 Maverick", "effect": "DESTROYED", "notes": "Designed for armor. Shaped charge." },
+          { "weapon": "AGM-114 Hellfire", "effect": "DESTROYED", "notes": "Tandem HEAT warhead defeats ERA" },
+          { "weapon": "GBU-12 (direct hit)", "effect": "DESTROYED", "notes": "Blast overpressure kills through hatches and optics" },
+          { "weapon": "Mk-84 (2000 lb)", "effect": "DESTROYED", "notes": "Blast/frag overwhelms even heavy armor" },
+          { "weapon": "GBU-38 (direct hit)", "effect": "DESTROYED", "notes": "Precision + blast" },
+          { "weapon": "GAU-8 (30mm API)", "effect": "DAMAGED-DESTROYED", "notes": "A-10 specific. Effective on top/rear armor at close range." }
+        ],
+        "ineffectiveWeapons": [
+          { "weapon": "Mk-82 (near miss)", "effect": "DAMAGED only", "notes": "500 lb near miss may disable but not destroy MBT" },
+          { "weapon": "2.75\" Rockets (HE)", "effect": "MINIMAL", "notes": "Insufficient penetration vs armor plate" },
+          { "weapon": "M61 (20mm)", "effect": "INEFFECTIVE", "notes": "Cannot penetrate MBT armor" }
+        ]
+      },
+      {
+        "category": "fortified_position",
+        "examples": ["Bunker", "Hardened fighting position", "Cave entrance"],
+        "effectiveWeapons": [
+          { "weapon": "Mk-84 (2000 lb)", "effect": "DESTROYED", "notes": "Heavy blast. Best for bunkers." },
+          { "weapon": "GBU-10 (2000 lb LGB)", "effect": "DESTROYED", "notes": "Precision + penetration" },
+          { "weapon": "GBU-31 (2000 lb JDAM)", "effect": "DESTROYED", "notes": "Precision + penetration" },
+          { "weapon": "GBU-24 (2000 lb LGB penetrator)", "effect": "DESTROYED", "notes": "Hardened penetrator variant" }
+        ],
+        "ineffectiveWeapons": [
+          { "weapon": "GBU-39 SDB", "effect": "MINIMAL", "notes": "Insufficient blast for hardened targets" },
+          { "weapon": "2.75\" Rockets", "effect": "INEFFECTIVE", "notes": "Cannot penetrate fortification" },
+          { "weapon": "Gun (any caliber)", "effect": "SUPPRESSION ONLY", "notes": "May suppress but cannot destroy fortified position" }
+        ]
+      },
+      {
+        "category": "building_structure",
+        "examples": ["Compound", "Multi-story building", "Warehouse"],
+        "effectiveWeapons": [
+          { "weapon": "GBU-12", "effect": "DESTROYED", "notes": "Standard building strike weapon. Precision + adequate blast." },
+          { "weapon": "GBU-38", "effect": "DESTROYED", "notes": "Standard building strike weapon." },
+          { "weapon": "GBU-39 SDB", "effect": "DAMAGED-DESTROYED", "notes": "Focused blast. Reduced collateral. Good for urban." },
+          { "weapon": "Mk-84/GBU-31", "effect": "DESTROYED", "notes": "Complete destruction but excessive collateral risk in urban" },
+          { "weapon": "AGM-114 Hellfire", "effect": "PARTIAL", "notes": "Penetrates and destroys single room/floor. Building may remain standing." }
+        ]
+      },
+      {
+        "category": "air_defense_system",
+        "examples": ["SA-8 TELAR", "ZSU-23-4", "SA-11 TELAR", "MANPADS team"],
+        "effectiveWeapons": [
+          { "weapon": "AGM-88 HARM", "effect": "DESTROYED", "notes": "Anti-radiation missile. Homes on radar emission. Primary SEAD weapon." },
+          { "weapon": "GBU-12/38 (after SEAD)", "effect": "DESTROYED", "notes": "Precision strike on suppressed/located ADA" },
+          { "weapon": "AGM-65 Maverick", "effect": "DESTROYED", "notes": "Standoff range. EO/IR acquisition." },
+          { "weapon": "GBU-39 SDB", "effect": "DESTROYED", "notes": "Standoff + small footprint" }
+        ]
+      }
+    ]
+  },
+
+  "correlationDecisionTree": {
+    "description": "Maps mark type + weapon type to the correct correlation method. Used by doctrine engine to validate Step 7 target correlation.",
+    "rules": [
+      {
+        "markType": "LASER",
+        "weaponType": "LGB",
+        "laseSource": "ground",
+        "correlationMethod": "SPOT",
+        "pilotAction": "Pilot calls SPOT when TGP acquires reflected laser energy. Confirms CAPTURED.",
+        "jtacRequirement": "Line 7 must include laser code. LTL in remarks. JTAC lases at TEN SECONDS call.",
+        "hardRequirement": "HR-005A"
+      },
+      {
+        "markType": "LASER",
+        "weaponType": "LGB",
+        "laseSource": "self_lase",
+        "correlationMethod": "CAPTURED",
+        "pilotAction": "Pilot acquires target with own TGP, places laser on target, calls CAPTURED.",
+        "jtacRequirement": "No laser code in Line 7. Pilot sets own code on deck. SR-023 applies.",
+        "softRequirement": "SR-023"
+      },
+      {
+        "markType": "LASER",
+        "weaponType": "JDAM/GPS",
+        "laseSource": "any",
+        "correlationMethod": "CAPTURED",
+        "pilotAction": "Pilot uses TGP to acquire target at laser-designated point. Updates GPS coordinates from TGP. Calls CAPTURED.",
+        "jtacRequirement": "Laser used for correlation only — weapon is GPS-guided, not laser-guided."
+      },
+      {
+        "markType": "IR_POINTER",
+        "weaponType": "any",
+        "correlationMethod": "CONTACT then talk-on to TALLY/CAPTURED",
+        "pilotAction": "Pilot acquires IR pointer (CONTACT). JTAC talks pilot from pointer to target. Pilot calls TALLY or CAPTURED.",
+        "jtacRequirement": "IR pointer active before IN call. Walk-on talk-on procedure. CEASE pointer before weapon release if near target."
+      },
+      {
+        "markType": "WP",
+        "weaponType": "any",
+        "correlationMethod": "CONTACT then talk-on to TALLY",
+        "pilotAction": "Pilot acquires WP mark (CONTACT). JTAC provides direction and distance from mark to target. Pilot calls TALLY.",
+        "jtacRequirement": "MARK call with WP. Direction and distance from mark to target in remarks."
+      },
+      {
+        "markType": "SMOKE",
+        "weaponType": "any",
+        "correlationMethod": "CONTACT then talk-on to TALLY",
+        "pilotAction": "Pilot identifies smoke color WITHOUT being told (anti-deception). Reports color. JTAC confirms. Pilot calls TALLY after talk-on.",
+        "jtacRequirement": "NEVER tell pilot the smoke color before pilot reports it. Pilot identifies color first."
+      },
+      {
+        "markType": "TALK_ON_ONLY",
+        "weaponType": "any",
+        "correlationMethod": "TALLY (visual) or CAPTURED (sensor)",
+        "pilotAction": "Pilot acquires target through JTAC verbal description referencing terrain, coordinates, or previous targets.",
+        "jtacRequirement": "Detailed target description with reference to identifiable terrain features. Bearing and distance from a known point."
+      },
+      {
+        "markType": "COORDINATES_ONLY",
+        "weaponType": "GPS (JDAM/SDB)",
+        "correlationMethod": "CAPTURED",
+        "pilotAction": "Pilot loads coordinates, acquires on TGP, confirms target matches description, calls CAPTURED.",
+        "jtacRequirement": "Grid coordinates in Line 6. Target description must be detailed enough for pilot to visually confirm on TGP."
+      }
+    ]
+  },
+
+  "intervalGuidanceExpanded": {
+    "description": "Expanded multi-aircraft interval and spacing guidance for stack management. Replaces the thin 3-entry interval-guidance.json.",
+    "attackIntervals": {
+      "type1_unguided_low_alt": {
+        "min_interval_sec": 30,
+        "typical_interval_sec": 45,
+        "notes": "Type 1, unguided ordnance, low altitude. JTAC must have visual on each aircraft."
+      },
+      "type1_guided_low_alt": {
+        "min_interval_sec": 45,
+        "typical_interval_sec": 60,
+        "notes": "Type 1, LGB/JDAM, low altitude delivery."
+      },
+      "type2_lgb_medium_alt": {
+        "min_interval_sec": 60,
+        "typical_interval_sec": 90,
+        "notes": "Type 2, LGB from medium altitude (10,000-20,000ft). Pilot correlation required."
+      },
+      "type2_jdam_medium_alt": {
+        "min_interval_sec": 45,
+        "typical_interval_sec": 60,
+        "notes": "Type 2, JDAM. Shorter interval because no laser coordination needed."
+      },
+      "type3_jdam_high_alt": {
+        "min_interval_sec": 30,
+        "typical_interval_sec": 45,
+        "notes": "Type 3, JDAM from high altitude. Pilot has full targeting responsibility. Fastest interval."
+      },
+      "type2_lgb_high_alt": {
+        "min_interval_sec": 90,
+        "typical_interval_sec": 120,
+        "notes": "Type 2, LGB from high altitude. Longer TOF increases interval. Need 2+ minutes for follow-on PGM decisions."
+      },
+      "gun_strafe": {
+        "min_interval_sec": 20,
+        "typical_interval_sec": 30,
+        "notes": "Gun strafe passes. Fast turnaround. Altitude deconfliction critical."
+      },
+      "mixed_weapons_same_target": {
+        "min_interval_sec": 60,
+        "typical_interval_sec": 90,
+        "notes": "Different weapon types on same target. Allow time for BDA between strikes."
+      },
+      "simultaneous_different_targets": {
+        "min_interval_sec": 0,
+        "notes": "Aircraft attacking different targets simultaneously. Requires separate laser codes for LGBs. Altitude/geographic deconfliction required."
+      }
+    },
+    "stackDeconfliction": {
+      "altitudeSeparation_ft": 1000,
+      "holdingPatterns": ["Racetrack", "Figure-8", "Wheel (overhead)"],
+      "holdingAltitude_increments_ft": 1000,
+      "lowestAltitude": "Assigned to next aircraft to attack",
+      "notes": "Stack from lowest (next to attack) to highest (last to attack). Each aircraft holds at assigned altitude with 1,000ft separation minimum. Aircraft descend through the stack as lower aircraft egress after attack."
+    },
+    "laserCodeDeconfliction": {
+      "rule": "Each aircraft using LGBs simultaneously MUST have a unique laser code",
+      "codeRange": "1111-1788 (first and last digits odd, middle digits 1-7)",
+      "notes": "JTAC assigns codes. If only one laser designator, aircraft attack sequentially, not simultaneously."
+    }
+  }
+}

@@ -1,0 +1,90 @@
+[
+  {
+    "id": "RP-001",
+    "name": "Routing Hold Directive",
+    "description": "JTAC establishes control of aircraft upon initial contact",
+    "format": "[Aircraft callsign], maintain [location] [altitude block]",
+    "example": "Razor 53, maintain Chevy-Dodge 14-15",
+    "who": "JTAC",
+    "when": "Upon initial aircraft contact",
+    "relatedStep": 1,
+    "jpReference": "Ch V, Para 3.c(2), Figure V-4"
+  },
+  {
+    "id": "RP-002",
+    "name": "CAS Check-In",
+    "description": "Aircraft delivers MNPOPCA check-in to JTAC",
+    "format": "[JTAC callsign], this is [Aircraft callsign], Mission number [MSN], [#] by [type], currently [position], block [alt], [ordnance with codes], [playtime] minutes, [capabilities], abort code [code]",
+    "example": "Heartless 52, this is Rumble 31. Mission number 1541. 2 by F/A-18C. Currently 20nm north of Ford, block 20-21. 500 rounds 20mm, 1 by GBU-12, 1 by GBU-38 each aircraft, laser codes Rumble 31-1688, Rumble 32-1731, instantaneous and delayed fuzing. 25 minutes time on station. ATFLIR, CAT II capable, Timber Sweet, VDL code 4927. Abort code none.",
+    "who": "PILOT",
+    "when": "When directed by JTAC: 'Send your check-in'",
+    "relatedStep": 2,
+    "jpReference": "Ch V, Para 3.d, Figure V-5"
+  },
+  {
+    "id": "RP-003",
+    "name": "Game Plan Call",
+    "description": "JTAC passes minimum attack plan to aircrew",
+    "format": "[Callsign], Type [1/2/3], [BOT/BOC], [ordnance/effects]; advise when ready for 9-line",
+    "example": "Deuce 21, Type 1, bomb on target; advise when ready for 9-line.",
+    "who": "JTAC",
+    "when": "After situation update, before 9-line",
+    "relatedStep": 4,
+    "jpReference": "Ch V, Para 4.b"
+  },
+  {
+    "id": "RP-004",
+    "name": "Laser Handoff Sequence",
+    "description": "Step-by-step laser handoff for target correlation",
+    "format": "1) JTAC: '[Callsign] proceed inbound heading [XXX] to [XXX], stare [code] [grid]'\n2) Pilot: 'TEN SECONDS... [JTAC callsign], LASER ON'\n3) JTAC: '[Callsign], LASING, [code]'\n4) Pilot: '[callsign] SPOT, CEASE LASER'\n5) JTAC: '[Callsign], what do you have under your crosshairs?'\n6) Pilot: '[describes target]'\n7) JTAC: 'The [target] is your target'\n8) Pilot: 'CAPTURED'",
+    "example": "Latch 65 proceed inbound heading 230 to 260, stare 1688 Papa Uniform 123 456... TEN SECONDS, Broadsword 11, LASER ON... Broadsword 11, LASING, 1688... Latch 65 SPOT, CEASE LASER... What do you have under your crosshairs?... Single armored vehicle oriented north-south... That armored vehicle is your target... Latch 65 CAPTURED.",
+    "who": "BOTH",
+    "when": "During target correlation when Line 7 specifies laser",
+    "relatedStep": 7,
+    "jpReference": "Ch V, Para 7.b(3)(a)"
+  },
+  {
+    "id": "RP-005",
+    "name": "IN and Clearance Exchange",
+    "description": "Aircraft commences attack run and receives clearance",
+    "format": "Pilot: '[Callsign], IN from the [direction]'\nJTAC: '[Callsign], CLEARED HOT'\nPilot: '[weapon call]'\nPilot: '[Callsign], OFF [direction]'",
+    "example": "Razor 53, IN from the south. Razor 53, CLEARED HOT. PICKLE. Razor 53, OFF west.",
+    "who": "BOTH",
+    "when": "Attack phase — after correlation complete",
+    "relatedStep": 8,
+    "jpReference": "Ch V, Para 8"
+  },
+  {
+    "id": "RP-006",
+    "name": "Abort Call",
+    "description": "Aborting an attack using challenge-reply or standard call",
+    "format": "With abort code: '[Callsign], ABORT [code letter], ABORT [code], ABORT [code]'\nWithout abort code: 'ABORT, ABORT, ABORT'",
+    "example": "SPIKE 41, NAIL 11, ABORT DELTA, ABORT DELTA, ABORT DELTA.",
+    "who": "JTAC (typically, but anyone can call)",
+    "when": "Any time safety or mission requires — aircraft not aligned, friendlies endangered, noncombatants in area, GFC directs",
+    "relatedStep": 8,
+    "jpReference": "Ch V, Para 8.e, Figure V-10"
+  },
+  {
+    "id": "RP-007",
+    "name": "Reattack Directive",
+    "description": "JTAC directs reattack on same target",
+    "format": "[Callsign], CONTINUE for a reattack, restrictions remain the same",
+    "example": "Razor 53, CONTINUE for a reattack, restrictions remain the same.",
+    "who": "JTAC",
+    "when": "After effects assessment determines re-attack needed on same target",
+    "relatedStep": 10,
+    "jpReference": "Ch V, Para 9.a(3)(e)"
+  },
+  {
+    "id": "RP-008",
+    "name": "Sequential Correction",
+    "description": "Correction given to follow-on aircraft based on previous impact",
+    "format": "[Callsign], from [reference], [cardinal direction] [distance meters]",
+    "example": "Razor 02, from lead's hits, north 100.",
+    "who": "JTAC",
+    "when": "Sequential attacks where adjustment from previous impact needed",
+    "relatedStep": 10,
+    "jpReference": "Ch V, Para 9.a(2)"
+  }
+]

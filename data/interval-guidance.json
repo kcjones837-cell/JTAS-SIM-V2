@@ -1,0 +1,16 @@
+{
+  "type1_unguided": {
+    "seconds": 30,
+    "description": "30 seconds for Type 1 controls of unguided ordnance"
+  },
+  "lgb_medium_alt": {
+    "seconds": 60,
+    "description": "About 1 minute for LGBs delivered from medium altitude"
+  },
+  "pgm_medium_high": {
+    "seconds": 120,
+    "description": "More than 2 minutes to decide on follow-on attacks for PGMs from medium to high altitude"
+  },
+  "note": "LGWs require different laser codes to conduct simultaneous attacks",
+  "jpReference": "Ch V, Para 2.b(3)(d)"
+}

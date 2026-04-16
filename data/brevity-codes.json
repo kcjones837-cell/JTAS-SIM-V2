@@ -1,0 +1,2924 @@
+[
+  {
+    "term": "ABORT",
+    "definition": "Cease action or terminate the attack prior to weapons release or event or mission. [High or Low] ACCURACY ** Prebriefed criteria is met during geolocation; must be briefed by package commander (or outlined in the special instructions (SPINS)/standards)."
+  },
+  {
+    "term": "ACTION",
+    "definition": "[A/A] [A/S] [S/A] [AIR-MAR] Initiate a briefed attack sequence or maneuver. [system] ACTIVE [location, direction] * [A/A] [EW] Referenced emitter is radiating at the stated location or along the stated bearing. Electronic intelligence derived. ADD [system or category] ** [EW] Add a specific (system) or (electromagnetic order of battle (EOB) category) to search responsibilities. [weapon] AFFIRM * [S/A] FRIENDLY surface-to-air weapons platform are prepared to engage specified target(s) (e.g., BIRD(S) AFFIRM). Opposite of NEGATE.",
+    "categories": [
+      "S/A",
+      "AIR-MAR",
+      "A/S",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "ALARM",
+    "definition": "[A/A] [EW] [MAR] [SO] Terminate or terminating emissions control procedures. Opposite of SNOOZE.",
+    "categories": [
+      "MAR",
+      "SO",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "ALLIGATOR",
+    "definition": "Link-11A or tactical data link Alpha."
+  },
+  {
+    "term": "ALPHA CHECK",
+    "definition": "* Request for confirmation of bearing and range from aircraft to described point. ANCHOR [location] 1. Orbit about a specific point. 2. Refueling track flown by tanker. ANCHORED [location] * [A/A] Turning engagement at the specified location.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "AND",
+    "definition": "(2) Correlated to a shot by FRIENDLY forces. VECTOR [heading] Alter heading to indicated."
+  },
+  {
+    "term": "ANGELS",
+    "definition": "Height of FRIENDLY aircraft in thousands of feet from mean sea level (MSL)."
+  },
+  {
+    "term": "ANYFACE",
+    "definition": "FRIENDLY command and control (C2) agency when call sign is not known."
+  },
+  {
+    "term": "ARIZONA",
+    "definition": "[A/S] [EW] No antiradiation missile ordnance remaining. [direction] ARM [A/A] [AIR-MAR] CONTACT(S) within a single GROUP that maneuvers outside of the GROUP criteria. 2 AS FRAGGED * Unit or element will be performing exactly as briefed or scheduled.",
+    "categories": [
+      "A/S",
+      "EW",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "AS FRAGGED",
+    "definition": "Unit or element will be performing exactly as briefed or scheduled.",
+    "nato_differs": true
+  },
+  {
+    "term": "ASLEEP",
+    "definition": "** [EW] No longer detecting land or surface emitter activity via communications intelligence. Opposite of AWAKE.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "ATTACK",
+    "definition": "* [A/S] An informative call indicating aircraft are committed to air-to-surface delivery on a specific ground target. Not to be used in a close air support (CAS) engagement.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "AUTHENTICATE",
+    "definition": "To request or provide a response for a coded challenge."
+  },
+  {
+    "term": "AUTOCAT",
+    "definition": "Any communications relay using automatic retransmissions."
+  },
+  {
+    "term": "AVALANCHE",
+    "definition": "** [A/A] [AIR-MAR] Informative call indicating friendly forces require reinforcement in a specific location.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "AWAKE",
+    "definition": "** [EW] Land or surface emitter activity detected via communications intelligence. Opposite of ASLEEP. [number, weapon type]",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "AWAY",
+    "definition": "[A/S] [AIR-MAR] [S/A] Release or launch of specified weapon (e.g., 1 AWAY, 2 PIGS AWAY, BIRDS AWAY, etc.). At minimum, number or weapon type required. Include launch location in BULLSEYE format and weapons track direction when appropriate.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "AZIMUTH",
+    "definition": "1. [A/A] [AIR-MAR] A picture label describing two GROUPS separated laterally. GROUP names will be referenced by cardinal directions (e.g., NORTH GROUP, SOUTH GROUP, or EAST GROUP, WEST GROUP). 2. ** [A/A] [S/A] Direction to the threat. 25 APRIL 3 BAD MAP ** [A/S] Call that the displayed map is unusable due to the following: Terrain - call that shadows obstruct the target area and a map must be taken from a different axis or graze angle. Image - call that the displayed image quality prevents target identification (ID).",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR",
+      "A/S"
+    ]
+  },
+  {
+    "term": "BANDIT",
+    "definition": "1. [A/A] [AIR-MAR] Positively identified as an enemy in accordance with (IAW) theater ID criteria. The term does not imply direction or authority to engage. 2. * [SO] A SUSPECT whose orbital parameters are such that it may become a collection and/or counterspace concern to a spacecraft in the relative near-term, therefore limiting decision space.",
+    "categories": [
+      "SO",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "BANZAI",
+    "definition": "* [A/A] Execute(ing) launch and decide tactics with the intent to maneuver into the visual arena. BASE [+/- number] Reference number used to indicate such information as headings, altitude, fuels, etc.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "BAT(S)",
+    "definition": "** [A/S] FRIENDLY net-enabled glide weapon(s) with a multi-mode seeker (e.g., standoff weapon, guided bomb unit, small diameter bomb).",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "BAY",
+    "definition": "[EW] Carry out deception plan indicated or IAW previous orders.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "BEAD WINDOW",
+    "definition": "* Last transmission potentially disclosed unauthorized information. BEAM [direction] [A/A] CONTACT stabilized within 60-109 degrees angle of trail or 71-120 degrees angle from nose. BEAM RIDER [direction] ** [A/A] [A/S] Potential JAMMER along the stated azimuth from a ground unit or aircraft stated from the unit or aircraft\u2019s location. Usually followed by a request to search using an alternate radar source. [system] BENT * System indicated is inoperative. Cancelled by SWEET. 4 BERETTA ** [A/S] Aircraft is out of or unable to employ remaining air-to-ground ordnance, not to include gun (if equipped).",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "BIG STICK",
+    "definition": "** [S/A] FRIENDLY long-range surface-to-air missile(s) (SAM(s)). Modifiers include: AWAY, NEGATE, AFFIRM.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "BINGO",
+    "definition": "* Prebriefed fuel state needed for recovery."
+  },
+  {
+    "term": "BIRD(S)",
+    "definition": "[S/A] FRIENDLY SAM(s). Modifiers include: AWAY, NEGATE, AFFIRM.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "BIRDDOG",
+    "definition": "** Call to configure sensors IAW mission planning/brief."
+  },
+  {
+    "term": "BITTERSWEET",
+    "definition": "** Notification of potential for blue-on-blue (friendly fire) or blue-on-neutral situation."
+  },
+  {
+    "term": "BLACKOUT",
+    "definition": "** 1. [A/A] Turn off all external lighting. ** 2. [MAR] Surface ship radar is unable to effectively search or transition tracking to a new object due to over saturation.",
+    "categories": [
+      "MAR",
+      "A/A"
+    ]
+  },
+  {
+    "term": "BLANK",
+    "definition": "** [SO] Signal is on the air with zero content.",
+    "categories": [
+      "SO"
+    ]
+  },
+  {
+    "term": "BLIND",
+    "definition": "No visual contact with FRIENDLY aircraft, ship, or ground position. Opposite of VISUAL."
+  },
+  {
+    "term": "BLOCK",
+    "definition": "** [MAR] An inherently defensive tactic used to force a vessel to alter course away from the defended asset or stop its closure. It is accomplished by maneuvering a unit directly in front of the closing vessel and maintaining position. The possibility of collision exists, depending on the intent of the closing vessel.",
+    "categories": [
+      "MAR"
+    ]
+  },
+  {
+    "term": "BLOTTER",
+    "definition": "[EW] Electromagnetic countermeasure receiver.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "BLOW(ING) THROUGH",
+    "definition": "1. [A/A] Continue straight ahead at the MERGE and do not become ANCHORED with target(s). 2. ** [A/A] Intercepting aircraft is dropping targeting responsibility and commencing a BLOW THROUGH.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "BLUR",
+    "definition": "** Radar being jammed. 25 APRIL 5 BOGEY [A/A] [S/A] [SO] A CONTACT whose identity is unknown.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "SO"
+    ]
+  },
+  {
+    "term": "BOGEY DOPE",
+    "definition": "* [A/A] [S/A] Request for information on indicated or closest GROUP in bearing, range, altitude, and aspect (BRAA) format (with appropriate fill-ins).",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "BOOSTER",
+    "definition": "** [S/A] Track identified as a separated booster phase component of a ballistic missile.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "BOX",
+    "definition": "[A/A] [AIR-MAR] Picture label with GROUPS in a square or offset square.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "BRAA",
+    "definition": "[A/A] [S/A] 1. Provides target BRAA relative to the specified FRIENDLY aircraft (tactical control format). 2. Switch to BRAA format to a specific GROUP or CONTACT. BRACKET [direction] [A/A] [A/S] Maneuver to a position on opposite sides, either laterally or vertically from the target. BREAK [direction] [A/A] Perform an immediate maximum performance turn in the indicated direction (default is a 180-degree turn).",
+    "categories": [
+      "S/A",
+      "A/A",
+      "A/S"
+    ]
+  },
+  {
+    "term": "BREAK AWAY",
+    "definition": "Tanker or receiver call indicating immediate vertical and nose-to-tail separation between tanker and receiver is required."
+  },
+  {
+    "term": "BROKEN SPUR",
+    "definition": "** [A/S] Helicopter buddy or self-extraction is not possible.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "BROWNING",
+    "definition": "** [S/A] SAM platform has reached low missile state.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "BRUISER",
+    "definition": "* [AIR-MAR] [A/S] Employment of FRIENDLY airlaunched, short range (e.g., <100 nautical miles [NM]), subsonic anti-ship weapon(s). Option to add follow-on modifiers for number of munitions and/or time of flight. Include launch location in BULLSEYE format and weapons track direction when appropriate. 6 BUCKET ** [EW] C2 is experiencing radar electromagnetic deceptive jamming in a specified geographic area. BUDDY [LASE or GUIDE] * [A/S] Request or informative communication to have weapon guidance from a source other than delivering aircraft. BUDDY LOCK [position, heading, altitude] [A/A] Radar locked to a known FRIENDLY aircraft. Normally, a response to a SPIKED or BUDDY SPIKE calls. BUDDY SPIKE [position or heading or altitude] [A/A] FRIENDLY system radar lock-on indication on radar warning receiver. BUGOUT [direction] [A/A] [A/S] [AIR-MAR] Separation from a particular engagement, attack, or operation with no intent to reengage or return.",
+    "categories": [
+      "NM",
+      "AIR-MAR",
+      "A/S",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "BULLDOG",
+    "definition": "* [MAR] [S/S] FRIENDLY surface- or submarinelaunched antiship missile.",
+    "categories": [
+      "MAR",
+      "S/S"
+    ]
+  },
+  {
+    "term": "BULLRING",
+    "definition": "[AIR-MAR] Maritime aircraft patrol zone.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "BULLSEYE",
+    "definition": "An established reference point from which the position of an object can be referenced by bearing (magnetic) and range (nautical miles) from this point."
+  },
+  {
+    "term": "BUMP",
+    "definition": "* [SO] Change power, plus or minus, from current power.",
+    "categories": [
+      "SO"
+    ]
+  },
+  {
+    "term": "BUSTER",
+    "definition": "Fly at maximum continuous speed."
+  },
+  {
+    "term": "BUTTON",
+    "definition": "Radio channel setting."
+  },
+  {
+    "term": "BUZZER",
+    "definition": "** [EW] Electromagnetic communications jamming. Same as North Atlantic Treaty Organization (NATO) term, CHATTER",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "BUZZSAW",
+    "definition": "** [A/S] A chemical light-stick tied to a string and swung overhead; used to mark a FRIENDLY position. 25 APRIL 7 CANDYGRAM [EW] Informative call that EW targeting information is available on a briefed secure net.",
+    "categories": [
+      "A/S",
+      "EW"
+    ]
+  },
+  {
+    "term": "CANYON",
+    "definition": "[EW] Use electromagnetic jamming on radar frequency indicated or IAW previous orders or informative call for execution of electromagnetic attack (EA) list or EA against designated group. CAP(PING) [location] 1. [A/A] Establish a combat air patrol at a specified point, used prior to committing forces in support of a defensive operation. 2. [A/A] Aircraft is established in an orbit. [target or object] CAPTURED * [A/S] Object has been acquired and is being tracked.",
+    "categories": [
+      "A/S",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "CAPTURED",
+    "definition": "[A/S] Object has been acquired and is being tracked.",
+    "categories": [
+      "A/S"
+    ],
+    "nato_differs": true
+  },
+  {
+    "term": "CATALOG",
+    "definition": "** [A/A] [A/S] [AIR-MAR] A directive call to record a potential target\u2019s description, location, and elevation information on a potential target. CEASE [activity] * Discontinue stated activity (e.g., CEASE BUZZER, LASER, SPARKLE, TORCH).",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "CEASE ENGAGEMENT",
+    "definition": "* A fire control order used to direct air defense units to stop tactical action against a specified target. [A/A] Break the engagement on the target specified and prepare to engage another target. Missiles in flight will continue to intercept.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "CEASE FIRE",
+    "definition": "Stop firing, do not open fire. Missiles in flight will continue to intercept; continue to track."
+  },
+  {
+    "term": "CHAMELEON",
+    "definition": "** [EW] [SO] An EW target identified as operating on a known frequency with changes to external parameters. The term does not imply direction or authority to engage. 8 CHAMPAGNE [A/A] [AIR-MAR] A picture label of three distinct GROUPS with two in front and one behind. GROUP names should be NORTH LEAD GROUP and SOUTH LEAD GROUP or WEST LEAD GROUP and EAST LEAD GROUP and TRAIL GROUP.",
+    "categories": [
+      "SO",
+      "EW",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "CHARLIE",
+    "definition": "[AIR-MAR] A signal to land aboard the ship. A number suffix indicates a time delay in minutes before the landing is anticipated (e.g., CHARLIE ten). CHATTERMARK [comm type] Begin using briefed communication procedures to counter communications jamming. If no modifier specified, \u201cradio\u201d is understood.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "CHEAPSHOT",
+    "definition": "* [A/A] Active missile data link terminated prior to achieving an active state. CHECK [number, left or right] * [A/A] Turn (number) degrees left or right and maintain new heading.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "CHECK CAPTURE",
+    "definition": "[A/S] Target appears to be no longer tracked by sensor. CHECK DATA [source] Reference specified medium for message traffic (e.g., Internet relay chat, J28.2 [Link-16 free text message]).",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "CHECK FIRE(ING)",
+    "definition": "** [A/S] [MAR] [S/S] Immediate pause of direct or indirect fires. May require coordination to continue.",
+    "categories": [
+      "MAR",
+      "A/S",
+      "S/S"
+    ]
+  },
+  {
+    "term": "CHECK FOCUS",
+    "definition": "Sensor image appears to be out of focus. CHECKPRINT [track number] 1. [AIR-MAR] Request from the air defense commander for unit(s) to provide amplifying information on a specified track. 2. [AIR-MAR] Reply to the air defense commander followed by positive track information using format specified in applicable operation task document.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "CHECK SOLUTION",
+    "definition": "** [MAR] [S/S] Order sent by the spotter for the ship to check the fire control solution when an excessive initial or salvo-to-salvo error is observed. 25 APRIL 9 CHECK TIDS ** Directive or descriptive call to reference data link display and may be followed by amplifying information.",
+    "categories": [
+      "MAR",
+      "S/S"
+    ]
+  },
+  {
+    "term": "CHERRY",
+    "definition": "** [A/A] [A/S] [S/A] Call to inbound aircraft the landing zone (LZ), helicopter landing zone, or drop zone (DZ) has enemy activity above the prebriefed risk tolerance. Opposite of and cancels ICE.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "CHERUBS",
+    "definition": "Height of a FRIENDLY aircraft in hundreds of feet above ground level."
+  },
+  {
+    "term": "CHICK(S)",
+    "definition": "* Term used to denote FRIENDLY aircraft on the safe flight or mission."
+  },
+  {
+    "term": "CHRISTMAS TREE",
+    "definition": "** [A/A] Turn on all external lighting.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "CLAM",
+    "definition": "1. [EW] Cease emissions on specified equipment. 2. * [EW] Directive or informative call that jamming has stopped on current assignment. Assumed when COLD.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "CLEAN",
+    "definition": "1. [A/A] No sensor information on a GROUP of interest. 2. No visible battle damage. 3. Aircraft not carrying external stores.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "CLEARED",
+    "definition": "Requested action is authorized. [A/A] Engaged support roles not established or transferred.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "CLEARED HOT",
+    "definition": "[A/S] Term used by a joint terminal attack controller (JTAC) / forward air controller (airborne) (FAC(A)) during Type 1 and 2 CAS terminal attack control when granting weapons release clearance to an aircraft attacking a specific target. CLEARED TO ENGAGE 1. ** [A/S] Term used by a JTAC/FAC(A) during Type 3 control, granting a weapons release clearance to an aircraft or flight to attack a target or targets within the parameters prescribed by the JTAC/FAC(A). 2. ** [A/A] [A/S] Clearance to fire on designated GROUP or target.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "CLEARED TO ENGAGE",
+    "definition": "1. [A/S] Term used by a JTAC/FAC(A) during Type 3 control, granting a weapons release clearance to an aircraft or flight to attack a target or targets within the parameters prescribed by the JTAC/FAC(A). 2. [A/A] [A/S] Clearance to fire on designated GROUP or target.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ],
+    "not_nato": true
+  },
+  {
+    "term": "CLIFF",
+    "definition": "* [EW] Jamming signal.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "CLOAK(ING)",
+    "definition": "** Switch(ing) from normal or overt external lighting to covert night-vision device only compatible lighting."
+  },
+  {
+    "term": "CLOSING",
+    "definition": "[A/A] Decreasing separation. CLOVER [left or right] ** [A/S] Rotary-wing directive call to establish clover patterns in stated direction (e.g., \u201cTaz 31, CLOVER left\u201d).",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "CLUSTER",
+    "definition": "** [S/A] Multiple ballistic missile objects within a small volume of space.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "COLD",
+    "definition": "1. [A/A] Initiate(ing) a turn in the combat air patrol away from the anticipated threats. 2. * [A/S] Defined area is not expected to receive fire (enemy or FRIENDLY). 3. [A/A] Intercept geometry will result in a pass or roll out behind the target. 4. * [A/A] [AIR-MAR] Contact aspect stabilized 0\u201320 degrees from the tail or 160\u2013180 degrees from the nose (or from the stern or bow for a ship respectively). 5. * [A/S] Contact aspect stabilized 0-20 degrees or 160-180 degrees from referenced position (e.g., friendly forward operating base, named area of interest, target area). COLOR [system, position] [EW] Request for information on a type (system) at stated location; implies a request for ambiguity resolution. May be used with data link data message (e.g., color, data). COMEBACK [direction] Directive call to reverse course. COME OFF [direction] 1. [A/A] Maneuver as indicated to either regain mutual support or to deconflict flight paths. Implies both VISUAL and TALLY. 2. [A/S] Maneuver or execute a specific instruction.",
+    "categories": [
+      "A/S",
+      "EW",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "COMMIT",
+    "definition": "1. * [A/A] Intercept the GROUP(S) of interest. 2. * [A/A] Set briefed intercept geometry. CONFIDENCE [level] * Confidence indication IAW operational directives.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "CONS/CONNING",
+    "definition": "* [A/A] Aircraft producing contrails.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "CONTACT(S)",
+    "definition": "1. Sensor information at the stated position. 2. [A/S] Acknowledges sighting of a specified reference point (either visually or via sensor). 3. [A/A] Individual radar return within a GROUP or ARM.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "CONTAINER",
+    "definition": "[A/A] [AIR-MAR] Inner GROUP formation with four CONTACTs oriented in a square or offset square.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "CONTINUE",
+    "definition": "Continue present maneuver, does not imply a change in clearance to engage or expend ordnance."
+  },
+  {
+    "term": "CONTINUE DRY",
+    "definition": "[A/S] Continue present maneuver, ordnance release not authorized. Used to provide approval to aircraft to continue the pass without expending ordnance during Type 1, 2, or 3 control. (JTAC must use \u201cType 3, CONTINUE DRY\u201d for dry Type 3 control). Simulated weapons deliveries may be performed.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "COVER",
+    "definition": "1. [A/A] [S/A] Assign surface-to-air weapons or establish an air-to-air posture that will allow engagement of a specified track or threat if required. 2. [A/S] [AIR-MAR] Directive call to be ready for reattack/re-engage if weapons effects not achieved. 3. [SO] Assign weapons or establish posture that allows engagement of a specified track or threat. COVEY ** [A/S] [S/S] Two or more QUAIL. CRANK [direction] [A/A] Maneuver in the direction indicated. Implies illuminating target at or near radar GIMBAL limits. CRATER [location] ** [S/A] [S/S] Expected threat ballistic missile impact point.",
+    "categories": [
+      "SO",
+      "AIR-MAR",
+      "S/S",
+      "A/S",
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "CREEP",
+    "definition": "** [SO] [EW] Characterize signal.",
+    "categories": [
+      "SO",
+      "EW"
+    ]
+  },
+  {
+    "term": "CRISS CROSS",
+    "definition": "[EW] A position or track derived from the plotting of direction finding bearings.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "CROSSING",
+    "definition": "[A/A] Two GROUPs initially separated in azimuth decreasing azimuth separation to pass each other.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "CROW(S)",
+    "definition": "** Detainees or prisoners."
+  },
+  {
+    "term": "CRUISE",
+    "definition": "Return to cruise speed (after BUSTER or GATE)."
+  },
+  {
+    "term": "CURVE",
+    "definition": "[EW] Deception signal. CUTOFF [direction] [A/A] Request for, or directive to, intercept using cutoff geometry.",
+    "categories": [
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "DAISY",
+    "definition": "** [SO] [EW] Notification that signal characteristics are within validated parameters.",
+    "categories": [
+      "SO",
+      "EW"
+    ]
+  },
+  {
+    "term": "DARK STAR",
+    "definition": "** [S/S] An illumination round that fails to properly ignite. DASH [number] Aircraft position within a flight. Use if specific call sign is unknown. DATA [object, position] Data link message concerning object at stated location. [weapon] DAZZLE (ON/OFF) ** Suppressive nonlethal fire on a target to degrade sensor performance below the level needed to fulfill its mission objectives.",
+    "categories": [
+      "S/S"
+    ]
+  },
+  {
+    "term": "DEADEYE",
+    "definition": "Laser designator system inoperative. DECLARE * [A/A] [S/A] [AIR-MAR] Inquiry as to the ID of specified track(s), target(s), or correlated GROUP. Responses may include: FRIENDLY, BOGEY, BANDIT, HOSTILE, NEUTRAL, UNABLE, CLEAN, or FURBALL. Full positional data (BULLSEYE) or TRACK NUMBER must accompany responses.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "DECLUTTER",
+    "definition": "1. [A/S] Request for the pilot or operator to remove targeting symbology to allow the user to see a better picture of the target area. 2. * [A/A] Minimize on-screen graphics to prevent an object of interest from being obscured.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "DEEP",
+    "definition": "[A/A] [AIR-MAR] Indicates separation between the nearest and farthest GROUPS in range in a relative formation of three or more GROUPS, used to describe a LADDER, VIC, CHAMPAGNE, or BOX. DEFENDING [direction] [A/A] [A/S] Aircraft is in a defensive position and maneuvering with reference to a radar threat.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "DEFENSIVE",
+    "definition": "[A/A] Aircraft is under attack, maneuvering defensively, and unable to ensure deconfliction or mutual support.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "DELOUSE",
+    "definition": "[A/A] [S/A] [SO] Detect, identify, and engage (if required) unknown platform trailing FRIENDLY platform. DELTA [altitude] [position] [AIR-MAR] Hold and conserve fuel at altitude and position indicated during shipboard operations.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR",
+      "SO"
+    ]
+  },
+  {
+    "term": "DEPLOY",
+    "definition": "[A/A] [A/S] [SO] Maneuver to briefed positioning.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "SO"
+    ]
+  },
+  {
+    "term": "DETAILS",
+    "definition": "Request for attack or execution brief. DIAMONDS [position] A surface infrared (IR) event location."
+  },
+  {
+    "term": "DIRT",
+    "definition": "** [A/S] [EW] Radar warning receiver indication of surface threat in search mode. See MUD and SINGER. DIRTY 1. Link is not encrypted. 2. * [A/A] Aircraft in landing configuration. 3. * [A/A] Aircraft equipped with external stores (i.e., \u201cDIRTY wings\u201d).",
+    "categories": [
+      "A/S",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "DIVERT",
+    "definition": "Proceed to alternate base. DOG [status] [A/A] [S/A] Air towed decoy. ** (COLLARED): Decoy is retracted. ** (LEASHED): Decoy is extended. ** (SNIPPED): Decoy is severed from aircraft.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "DONORIZE(D)",
+    "definition": "** Aircraft data has been input into the host aircraft as a flight, team, or donor to enable target and/or data sharing among tactical data link participants."
+  },
+  {
+    "term": "DOUBLE TAP",
+    "definition": "** [A/A] Shoot two (2) air-to-air missiles (AAMs) into designated CONTACT, or 2 AAMs per CONTACT within a GROUP. [system] DOWN [location, direction] [EW] Referenced emitter has stopped radiating at the stated location or along the stated bearing. DOWN does not mean system destroyed. DRAG [cardinal direction] * [A/A] Contact aspect stabilized at 0\u201359 degrees angle from tail or 121\u2013180 degrees angle from nose.",
+    "categories": [
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "DRIVE-BY",
+    "definition": "** [A/A] [A/S] Threat aircraft sensors or systems observed or in use (e.g., threat aircraft AAM shots observed).",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "DROP(PING)",
+    "definition": "1. [A/A] [A/S] Stop or stop(ing) monitoring of specified emitter or target or GROUP and resume(ing) search responsibilities. 2. [S/A] (TRACK number) Remove the emitter or target from tactical picture or track stores. 3. [EW] Remove a specific system or EOB category from search responsibilities.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A",
+      "EW"
+    ]
+  },
+  {
+    "term": "DUFFER",
+    "definition": "[EW] Direction finding equipped unit. DUST ** [S/A] Launch or post intercept debris from a ballistic missile. Location given in digital BULLSEYE format.",
+    "categories": [
+      "S/A",
+      "EW"
+    ]
+  },
+  {
+    "term": "DUSTOFF",
+    "definition": "** Military medical aircraft."
+  },
+  {
+    "term": "EAGLE",
+    "definition": "* [S/A] United States Navy ballistic defense missile. ECHELON [subcardinal direction] [A/A] [AIR-MAR] Fill-in to a picture label describing GROUPS aligned behind and to the side of the closest GROUP.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "ECHO",
+    "definition": "[A/A] [S/A] Positive System M or Mode X (or comparable systems) reply. ELEVATOR [altitude] ** Directive or request call to change altitude to the specified altitude in thousands of feet MSL.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "EMPTY",
+    "definition": "[EW] No emitters of interest detected.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "ENGAGE",
+    "definition": "A fire control order used to direct or authorize units to fire on a designated target. Not to be utilized in a Terminal Attack Control Type I or II CAS engagement. See CLEARED TO ENGAGE."
+  },
+  {
+    "term": "ENGAGED",
+    "definition": "[A/A] Call from an aircraft maneuvering in the visual arena to relinquish deconfliction responsibilities.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "ENGAGEMENT COMPLETE",
+    "definition": "** [A/S] Mandatory call from the attack aircraft to the JTAC or FAC(A) during Type 3 CAS terminal control indicating completion of ordnance release. See also CLEARED TO ENGAGE. EXPECT HOLLOW [time] * [A/S] A condition will likely exist that limits video data link reception (e.g., maneuvers, terrain). Pass expected time of hollow in minutes. EXTEND(ING) [direction] [A/A] [A/S] Short-term maneuver to gain energy, distance, or separation with the intent of reengaging. EYEBALL 1. [A/A] Fighter with primary visual ID responsibility. 2. [A/A] Electro-optical (EO), IR, or night vision device acquisition of an aircraft. Normally followed by number of aircraft observed (if more than one).",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "EYEBALL NARROW",
+    "definition": "** [A/A] EO or IR contacts are viewed in narrow field of view (FOV) and are too close for resolution via radar.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "FADED",
+    "definition": "* [A/A] [S/A] [AIR-MAR] Sensor data is lost on GROUP or CONTACT. Requires information of last known position to include number of CONTACTS and TRACK direction.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "FAKER",
+    "definition": "[A/A] [AIR-MAR] A FRIENDLY track acting as a HOSTILE for exercise purposes.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "FALCON(S)",
+    "definition": "* Partner nation forces. FAN __ TACK __ [EW] Left and right hand edges of jammed sector are___and___.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "FARM",
+    "definition": "** [A/S] Helicopter status of fuel (expressed in PLAYTIME), ammunition, rocket, and missile (e.g., \u201cTaz 31, FARM 2+00, 300, 14, 4\u201d). See WHAT STATE.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "FAST",
+    "definition": "[A/A] [S/A] Target speed of 600\u2013900 knots ground speed or Mach 1.0 to 1.5.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "FATHER",
+    "definition": "* [AIR-MAR] Surface tactical air navigation station.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "FEELER",
+    "definition": "[EW] Shipborne fire control radar. FEET [WET/DRY] Flying over water or land. FENCE [IN/OUT] Set cockpit switches as appropriate before entering or exiting the combat area.",
+    "categories": [
+      "IN/OUT",
+      "EW",
+      "WET/DRY"
+    ]
+  },
+  {
+    "term": "FERRET",
+    "definition": "[EW] Airborne electromagnetic reconnaissance activity or aircraft.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "FIREBALL",
+    "definition": "** [S/S] Threat ballistic missile. FLANK [direction] * [A/A] CONTACT aspect stabilized at 110\u2013149 degrees angle from tail or 31\u201370 degrees angle from nose.",
+    "categories": [
+      "S/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "FLASH",
+    "definition": "1. [A/A] [state system] Temporarily activate specified system for ID purposes (e.g., identification, friend or foe (IFF)), afterburner, flare or chaff, etc.). 2. * Clear the net immediately, critical information to follow (e.g., \u201cFLASH, FLASH, FLASH this is Frontier 6, immediate MEDEVAC, grid to follow.\u201d).",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "FLASHLIGHT",
+    "definition": "[A/S] [AIR-MAR] Directive term for helicopter to turn on IR floodlight (pointed at ground to aid visual acquisition by escort aircraft).",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "FLAVOR",
+    "definition": "Visually identified nationality of a CONTACT."
+  },
+  {
+    "term": "FLOAT(ING)",
+    "definition": "[A/A] Expand(ing) the formation laterally within visual limits to maintain radar contact or prepare for a defensive response.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "FLOCK",
+    "definition": "** [A/S] [EW] [S/A] Two or more ROOSTERS. FLOW [direction or heading] [A/A] Maneuver in stated direction or heading. Can be used to begin cold operations.",
+    "categories": [
+      "A/S",
+      "EW",
+      "A/A",
+      "S/A"
+    ]
+  },
+  {
+    "term": "FLY-BY",
+    "definition": "** [A/S] [AIR-MAR] Aircraft conduct low altitude pass abeam or overhead the vessel or location. See THUMP, PEPPER.",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "FOREST",
+    "definition": "** Variable message format network. FOX [number] [A/A] Simulated or actual launch of air-to-air weapons. (ONE): Semi-active radar-guided missile. (TWO): IR-guided missile. (THREE): Active radar-guided missile. FOX MIKE Frequency modulation (FM) radio. [2nd] FOX THREE/TWO/ONE [number] SHIP [A/A] Simulated or actual missile launch against separate targets (assumes one missile per target) (e.g., \u201cSWORD 12, FOX THREE 2 SHIP\u201d). When 2nd prefix is used indicates simulated or actual launch of multiple missiles on the same target.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "FRIENDLY",
+    "definition": "** A positively identified FRIENDLY aircraft, ship, spacecraft, or ground position. FUEL STATE [time or pounds] * Aircraft fuel quantity, expressed in time or pounds, remaining until BINGO. FUEL STATE can be used as request for information. \u201cFUEL STATE [time or pounds]\u201d represents current status of platform."
+  },
+  {
+    "term": "FULL",
+    "definition": "** [S/A] Weapons system cannot support additional engagements due to reaching maximum allowable missiles away limit.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "FUMBLE",
+    "definition": "** [A/A] [A/S] Observed weapons missing target or impacting without desired weapons effects (DWE).",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "FURBALL",
+    "definition": "1. [A/A] Non-FRIENDLY aircraft and FRIENDLY aircraft are inside of 5 nautical miles of each other. Can be response to a DECLARE request. 2. * [SO] Spacecraft are so close together that offboard sensors cannot distinguish relative positions.",
+    "categories": [
+      "SO",
+      "A/A"
+    ]
+  },
+  {
+    "term": "FUZZY",
+    "definition": "** [SO] [EW] Degradation of signal is occurring. GADABOUT [number] Upper limit of height sanctuary for fighters in the missile engagement zone. (\u201cGADABOUT 25\u201d means the upper limit of the height sanctuary is 25,000 feet (ft); \u201cGADABOUT 16\u201324\u201d means the height sanctuary is between 16,000 and 24,000 ft.",
+    "categories": [
+      "SO",
+      "EW"
+    ]
+  },
+  {
+    "term": "GADGET",
+    "definition": "Radar or emitter equipment."
+  },
+  {
+    "term": "GATE",
+    "definition": "Fly as quickly as possible, using after-burner or maximum power. GENESIS [location] ** [S/A] [S/S] Threat ballistic missile launch point. GENEVA ** A positively identified aircraft, ship, or ground position whose markings or signals indicate it is protected under the Geneva Conventions.",
+    "categories": [
+      "S/A",
+      "S/S"
+    ]
+  },
+  {
+    "term": "GENIE",
+    "definition": "[EW] Emitter is employing electromagnetic protection measures.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "GIMBAL",
+    "definition": "* [A/A] Sensor target is approaching azimuth or elevation tracking limits.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "GINGERBREAD",
+    "definition": "Voice imitative deception is suspected on this net."
+  },
+  {
+    "term": "GO ACTIVE",
+    "definition": "* Initiate frequency hopping [e.g., HAVE QUICK II/Second Generation Anti-Jam Tactical Ultrahigh Frequency (UHF) Radio for North Atlantic Treaty Organization (SATURN)] operations."
+  },
+  {
+    "term": "GOALIE",
+    "definition": "** [A/S] A back-up guidance capable platform appointed to guide a weapon to the target if the primary platform\u2019s guidance system fails after weapons release. GOALIE, GOALIE, GOALIE [CALL SIGN] ** [A/S] Directive call from the primary weapon guidance platform for the appointed GOALIE to assume weapon guidance responsibilities. Only add CALL SIGN modifier if required.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "GOGGLE/DE-GOGGLE",
+    "definition": "** [A/A] [A/S] Directive call for aircrew to put on or take off night vision-goggles. GOGGLES [on/off] ** [A/A] [A/S] An informative call that night-vision goggles are on/off.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "GOODWILL",
+    "definition": "* Boundary of an active FRIENDLY missile engagement zone."
+  },
+  {
+    "term": "GOPHER",
+    "definition": "* [A/A] [S/A] A BOGEY that has not conformed to safe passage routing, airspeed, or altitude procedures. Will only be used when safe passage or minimum risk routing procedures are part of an ID matrix.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "GORILLA",
+    "definition": "[A/A] [AIR-MAR] [S/A] Large force of indeterminate numbers and formation of unknown or non-friendly aircraft. GRANDSLAM All HOSTILE CONTACT(S) of a designated track (or against which a mission was tasked) are destroyed.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "GREEN",
+    "definition": "1. [A/A] [A/S] [AIR-MAR] Direction of no known enemy threats; requires [direction] modifier. 2. * [A/A] [A/S] [AIR-MAR] Aircraft is at a weapon and/or fuel state that allows continued execution of the mission. A specific loadout or fuel state should be determined during mission planning.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "GREYHOUND",
+    "definition": "FRIENDLY surface-launched cruise missile (e.g., Tomahawk land-attack missile)."
+  },
+  {
+    "term": "GRIDIRON",
+    "definition": "[EW] Jamming signal appears on my precise position indicator scope or jamming signal prevents determination of range and bearing _____% of time.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "GROUP",
+    "definition": "1. [A/A] Any number of air CONTACTS within 3 nautical miles in azimuth and range of each other. 2. * [AIR-MAR] Any number of surface CONTACTS within 1 nautical mile of each other. GUIDE [cardinal direction, location] ** [A/A] Directive term to intercept and move track of interest (TOI) as directed using International Civil Aviation Organization procedures.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "GUNS",
+    "definition": "[A/A] [A/S] Aircraft gun is being employed.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "HANDSHAKE",
+    "definition": "1. Link 16 Air Control network participation group (NPG) initiation between air control unit and controlled aircraft. 2. [A/S] Video data link established. HARD [left, right, direction] High-G-force, energy sustaining turn in the indicated direction (default is a 180-degree turn). HEADBUTT [direction] ** [A/A] Directive term to immediately divert a TOI clear of a restricted or prohibited area. HEADS UP Alert of an activity of interest.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "HEAVY",
+    "definition": "[A/A] [AIR-MAR] A GROUP known to contain three or more CONTACTS.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "HIGH",
+    "definition": "[A/A] [S/A] CONTACT is greater than 40,000 ft MSL.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "HIT(S)",
+    "definition": "1. Momentary radar return(s). 2. [A/A] (altitude) Indicates approximate altitude (e.g., GROUP BULLSEYE 360/10, HITS 15 thousand). 3. * Weapons created the desired effects on the intended target.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "HOLD DOWN",
+    "definition": "Key transmitter for direction-finding steer."
+  },
+  {
+    "term": "HOLD FIRE",
+    "definition": "* An emergency fire control order to stop firing on a designated target and destroy missiles in flight. CEASE FIRE does not destroy missiles in flight."
+  },
+  {
+    "term": "HOLDING HANDS",
+    "definition": "* [A/A] Aircraft in visual formation.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "HOLLOW",
+    "definition": "1. Any data link message not received. 2. * [A/S] Lost video data link.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "HOLSTER",
+    "definition": "** [A/A] Directive call to cancel shoot communications/shoot priorities.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "HOME PLATE",
+    "definition": "Home airfield or ship."
+  },
+  {
+    "term": "HOMING",
+    "definition": "Friends returning for recovery."
+  },
+  {
+    "term": "HOOK",
+    "definition": "1. [A/A] (direction) Perform an in-place, 180-degree turn. 2. (track # or descriptor) Data link directive call to cue sensors to described point (e.g., point of interest, SAM, MARKPOINT, track number, etc.).",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "HOOTER",
+    "definition": "[EW] FRIENDLY jammer. HOSTILE ** A contact identified as enemy upon which clearance to fire is authorized IAW theater rules of engagement (ROE). This use of HOSTILE is as a brevity term for air engagements and should not be confused with the same term in tactical data link identification.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "HOT",
+    "definition": "1. [A/A] Initiate or initiating a turn in the combat air patrol toward the anticipated threats. 2. [A/A] Intercept geometry will result in passing in front of the target. 3. * CONTACT aspect stabilized at 150\u2013180 degrees angle from tail or 0\u201330 degrees angle from nose. 4. Defined area is expected to receive fire (enemy or FRIENDLY). 5. Ordnance employment intended or completed. HOTDOG [color] ** FRIENDLY aircraft is approaching or is at a specified standoff distance. (Color may indicate additional standoff distance). Follow briefed procedures.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "HOTEL FOX",
+    "definition": "High frequency radio."
+  },
+  {
+    "term": "HOUNDDOG",
+    "definition": "** [A/A] [A/S] [AIR-MAR] Call made by an aircraft indicating aircraft is in a position to employ weapons. Used in response to COVER.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "HUSKY",
+    "definition": "[A/A] Active radar missile is at high pulse repetition frequency active range.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "ICE",
+    "definition": "** [A/A] [A/S] [S/A] Call that the LZ or DZ has enemy activity below the prebriefed risk. Opposite of and cancels CHERRY. ID 1. [A/A] [AIR-MAR] Directive call to identify the target or track. 2. [A/A] (type) ID is accomplished, followed by type.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "IDLE",
+    "definition": "Surface vehicles and/or vessels are stationary. IMPACT [time] 1. ** [A/S] Weapons observed impacting with unknown effects. 2. ** Preemptive call with estimated time of impact. IN [direction] 1. [A/A] Turning toward a known threat. Opposite of OUT. 2. [A/S] Entering terminal phase of an air-to-ground attack. Opposite of OFF.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "IN",
+    "definition": "1. [A/A] Turning toward a known threat. Opposite of OUT. 2. [A/S] Entering terminal phase of an air-to-ground attack. Opposite of OFF.",
+    "categories": [
+      "A/A",
+      "A/S"
+    ]
+  },
+  {
+    "term": "IN THE BLIND",
+    "definition": "** A radio term indicating an agency/aircraft/unit is transmitting without having established two way communications with desired participants. May be utilized if experiencing radio jamming. IN THE DARK CONTACT is in known radar blind zone."
+  },
+  {
+    "term": "INDEX",
+    "definition": "** Unique number assigned to a tactical data link J12.6 message to differentiate between more than one POINT or MARKPOINT (e.g., \u201cSCREWTOP 23, POINT INDEX 2 is disabled vehicle\u201d). IN PLACE [direction] [A/A] Perform indicated maneuver simultaneously.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "INSPECT",
+    "definition": "** [A/A] Establish visual contact with cockpit of TOI (implies closure inside 500 feet). Attempt communications and report all observations of activity. Multiple passes may be required depending on TOI airspeed. Observed activities may include airspeed and altitude changes, structural damage, external lights, and aircraft configuration (gear or flaps).",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "INTERROGATE",
+    "definition": "Interrogate the designated contact of the IFF mode indicated."
+  },
+  {
+    "term": "INTRUDER",
+    "definition": "An individual, unit, or weapon system in or near an operational or exercise area, which represents the threat of intelligence gathering or disruptive activity."
+  },
+  {
+    "term": "INVESTIGATE",
+    "definition": "1. [A/S] Verify specified element(s) of ROE, positive identification (PID), collateral damage estimation (CDE), and/or coordination of forces on the referenced target or track. 2. ** [AIR-MAR] Verify specified element(s) of ROE, PID, clear field of fire, and/or coordination of forces on the referenced target or track.",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "JACKAL",
+    "definition": "Surveillance Network Participating Group 7 (NPG 7) of Link 16 tactical digital information link."
+  },
+  {
+    "term": "JAM",
+    "definition": "** [EW] Directive call to initiate jamming.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "JAMMER",
+    "definition": "[EW] Non-friendly jammer.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "JELLO",
+    "definition": "Inverse synthetic aperture radar (SAR). JESTER [color] Joint Range Extension Applications Protocol (JREAP). (AMBER): JREAP-A (BROWN): JREAP-B (COPPER): JREAP-C"
+  },
+  {
+    "term": "JINK",
+    "definition": "[A/A] [A/S] Perform an unpredictable maneuver to negate a tracking solution.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "JOINED",
+    "definition": "** [A/A] Two or more radar returns have come together.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "JOKER",
+    "definition": "* Fuel state above BINGO at which separation, BUGOUT, or event termination should begin."
+  },
+  {
+    "term": "JONESING",
+    "definition": "** [A/S] Informative call requiring additional time to analyze current SAR map.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "JUDY",
+    "definition": "[A/A] Aircrew has taken control of the intercept and only requires situation awareness information; controller will minimize radio transmissions. KICK [appropriate frequency] * Change radio or data link to a specified net or frequency, typically used for an unplanned change in frequency (e.g., CHATTERMARK). Also see PUSH.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "KILL",
+    "definition": "* [A/A] [S/A] In training, shooters are TALLY at assessed missile timeout.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "KNOCK-IT-OFF",
+    "definition": "Cease all air combat maneuvers, attacks, activities, or exercises (training use only)."
+  },
+  {
+    "term": "KOBE",
+    "definition": "** [A/S] [S/S] [AIR-MAR] Employment of FRIENDLY air-launched or surface-launched hypersonic weapon(s).",
+    "categories": [
+      "A/S",
+      "S/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "KOMODO",
+    "definition": "** [SO] A known EW target operating at a migrated frequency. The term does not imply direction or authority to engage.",
+    "categories": [
+      "SO"
+    ]
+  },
+  {
+    "term": "KRAKEN",
+    "definition": "** [AIR-MAR] Employment of FRIENDLY airlaunched, long-range (e.g., \u2265100NM), subsonic antiship weapon(s). Option to add follow-on modifiers for number of munitions and/or time of flight. Include launch location in BULLSEYE format and weapons track direction when appropriate.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "LADDER",
+    "definition": "[A/A] [AIR-MAR] Picture label with three or more GROUPS on the same azimuth but separated by range. GROUP names should be LEAD GROUP, SECOND GROUP, THIRD GROUP, and TRAIL GROUP or LEAD GROUP, MIDDLE GROUP, and TRAIL GROUP.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "LAME DUCK",
+    "definition": "An aircraft in a minor state of emergency (e.g., an aircraft is troubleshooting a non-critical systems malfunction)."
+  },
+  {
+    "term": "LASER ON",
+    "definition": "[A/S] [S/S] Directive call to start lasing.",
+    "categories": [
+      "A/S",
+      "S/S"
+    ]
+  },
+  {
+    "term": "LASING",
+    "definition": "[A/S] [S/S] The speaker is firing the laser in response to LASER ON. LAST [A/A] C2 term that provides the last contact altitude from a high fidelity source (e.g., fighter radar).",
+    "categories": [
+      "A/S",
+      "S/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "LEAD-TRAIL",
+    "definition": "[A/A] [A/S] [AIR-MAR] Inner GROUP formation of two CONTACTS separated in range.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "LEAKER(S)",
+    "definition": "[A/A] [S/A] [AIR-MAR] Airborne threat has passed through a defensive layer. Call should include amplifying information. LEAN [direction] [A/A] [A/S] Offset package or element in specified direction maintaining briefed altitude, airspeed, and formation.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR",
+      "A/S"
+    ]
+  },
+  {
+    "term": "LEANING ON",
+    "definition": "** [A/A] A GROUP shows bias to one element over another.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "LEEROY",
+    "definition": "** Timeline adjustment in minutes for entire mission; always referenced from original preplanned mission time; always means earlier. Opposite of ROLEX."
+  },
+  {
+    "term": "LEVEL",
+    "definition": "1. Contact is co-altitude (inter-flight call). 2.** Briefed altitude has been reached. [status] LIGHT ** [S/A] Mission status. ** (RED): Prebriefed threats have not been mitigated for further mission execution. Aircraft should evaluate their position relative to the threat and take appropriate actions. ** (YELLOW): Designated assets can continue to operate relative to the prebriefed threat while other assets should continue to hold. ** (GREEN): All aircraft are cleared to execute prebriefed missions. LIGHTS [ON/OFF] ** [EW] Active radar system intentionally emitting/ceasing emissions. May be IAW briefed emissions control plan.",
+    "categories": [
+      "S/A",
+      "EW",
+      "ON/OFF"
+    ]
+  },
+  {
+    "term": "LIGHTBULB",
+    "definition": "Turn all position lights to bright. LINE ABREAST [A/A] [AIR-MAR] Inner GROUP formation of two or more contacts separated in azimuth.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "LINER",
+    "definition": "Fly at speed giving maximum cruising range."
+  },
+  {
+    "term": "LOCKED",
+    "definition": "1. [A/A] (with GROUP label) Radar lock-on; SORT is not assumed. 2. [A/A] (with position) Radar lock-on; correct targeting is not assumed.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "LONG RIFLE",
+    "definition": "** [A/S] Employment of long range (e.g., \u2265100 NM maximum range) air-to-surface munition with sustained propulsion (e.g., air-launched cruise missile). Option to add follow-on modifiers for number of munitions and/or time of flight. Include launch location in BULLSEYE format and weapons track direction when appropriate.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "LOOK-THROUGH",
+    "definition": "** [SO] To disengage to ensure parameters are still current.",
+    "categories": [
+      "SO"
+    ]
+  },
+  {
+    "term": "LOOKING",
+    "definition": "[A/S] [AIR-MAR] Aircrew does not have the ground or surface object, reference point, or target in sight (opposite of CONTACT).",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "LOST LOCK",
+    "definition": "* [A/A] Loss of host radar or IR lock-on.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "LOW",
+    "definition": "* [A/A] A CONTACT less than 5,000 ft above ground level.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "LOWDOWN",
+    "definition": "** [EW] A request for the tactical electromagnetic support or ground/surface picture in an area of interest. MAGNUM [system, location] [A/S] [EW] Launch of FRIENDLY antiradiation missile. MANEUVER [azimuth, range, [A/A] [AIR-MAR] Specified GROUP is maneuvering in altitude] azimuth, range, and/or altitude. MAP ** [A/S] Directive call to initiate SAR mapping event on a specified point of interest.",
+    "categories": [
+      "A/S",
+      "EW",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "MAP COMPLETE",
+    "definition": "** [A/S] Informative call that air-to-surface radar completed mapping and waiting for the map to process/display. JONESING assumed.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "MAPPING",
+    "definition": "[A/S] Multifunction radar in an air-to-ground mode.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "MARK",
+    "definition": "1. Record the location of a point or object of interest. 2. ** [A/S] [S/S] Spotting round, normally white phosphorus or illumination on the deck to indicate targets to aircraft, ground troops, or fire support. 3. ** [A/A] Challenge and response term for requested aircraft to report contrails.",
+    "categories": [
+      "A/S",
+      "S/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "MARKPOINT",
+    "definition": "Data link non-designated geographic point of interest (J12.6 status information discrete (SID) 9 message)."
+  },
+  {
+    "term": "MARSHAL(LING)",
+    "definition": "Establish(ing) at a specific point, typically used to posture forces in preparation for an offensive operation. MATCH [type] * [A/S] [S/S] [AIR-MAR] Overlay requested target designator type (e.g., MATCH SPARKLE, MATCH LASER).",
+    "categories": [
+      "A/S",
+      "S/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "MATE",
+    "definition": "** Positively identified as an ASSUMED FRIEND IAW theater ID criteria."
+  },
+  {
+    "term": "MELD",
+    "definition": "1. * [A/A] Bias radar coverage IAW briefed parameters. 2. * [A/A] Shift radar responsibilities from sanitizing to gaining situational awareness on the assigned GROUP. 3. [A/S] [AIR-MAR] Directive call to another aircraft to match sensor location.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "MERGE(D)",
+    "definition": "[A/A] FRIENDLIES and targets have arrived in the visual arena. METALLICA 1. ** Informative call that contact cannot be targeted due to EA. 2. ** [A/A] Radar indication of jamming of A/A beyond visual range (BVR) employment.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "MICKEY",
+    "definition": "UHF radio frequency hopping time of day signal (e.g., HAVEQUICK II, SATURN)."
+  },
+  {
+    "term": "MIDNIGHT",
+    "definition": "[A/A] [S/A] C2 sensors are unavailable due to degradation. Opposite of SUNRISE.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "MILLER TIME",
+    "definition": "[A/S] Completion of A/S ordnance delivery. Generally used by the last striker in conjunction with a precoordinated egress plan.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "MINIMIZE",
+    "definition": "The radio frequency is becoming saturated, degraded, or jammed and briefer transmissions must follow."
+  },
+  {
+    "term": "MIRROR BEAM",
+    "definition": "** [A/A] [AIR-MAR] GROUPs in azimuth that maneuver to a beam opposite each other. MONITOR(ING) [GROUP or object] 1. [A/A] [A/S] Maintain(ing) sensor awareness on specified GROUP or object. Implies that tactically significant changes will be communicated. 2. * [AIR-MAR] Maintain contact or targeting information on a maritime surface contact.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "MOON BEAM",
+    "definition": "** After-the-fact advisory report to indicate a spillover or reflection of laser energy that occurred on a specific target."
+  },
+  {
+    "term": "MOSQUITO",
+    "definition": "* [A/A] [S/A] Slow speed and low radar cross section target.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "MOTHER",
+    "definition": "[AIR-MAR] Parent ship.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "MOVER(S)",
+    "definition": "Unidentified surface vehicle(s) in motion. MUD [type with direction, range if able] 1. [A/S] [EW] Radar warning receiver ground threat displayed with no launch indication. 2. * [A/S] [EW] Radar warning receiver indication of surface threat in track mode. See DIRT and SINGER. MUDDY ** [SO] Denial on all channels of multiplexed signal.",
+    "categories": [
+      "A/S",
+      "EW",
+      "SO"
+    ]
+  },
+  {
+    "term": "MUSIC",
+    "definition": "* [A/A] Radar electromagnetic deceptive jamming. NAILS [direction] 1. [A/A] Radar warning receiver indication of airborne interceptor radar in search. 2. * [A/S] 2.75-inch flechette rockets.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "NAKED",
+    "definition": "[A/A] No radar warning receiver indications. [weapon] NEGATE ** [S/A] FRIENDLY surface-to-air weapons platform is unable to engage specified target (e.g., EAGLES NEGATE). Opposite of AFFIRM.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "NEGATIVE LASER",
+    "definition": "[A/S] Laser energy has not been acquired.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "NEGLECT",
+    "definition": "** [S/S] Used by ship to indicate the last salvo was fired on incorrect data.",
+    "categories": [
+      "S/S"
+    ]
+  },
+  {
+    "term": "NEUTRAL",
+    "definition": "** A positively identified aircraft, ship, or ground position whose characteristics, behavior, origin, or nationality indicate it is neither supporting nor opposing FRIENDLY forces."
+  },
+  {
+    "term": "NEW PICTURE",
+    "definition": "[A/A] [A/S] [AIR-MAR] Used by controller or aircrew when tactical PICTURE has changed. Supersedes all previous calls and reestablishes PICTURE for all players. [object] NO FACTOR [A/A] [A/S] [S/A] Stated [object] is not a threat.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "NO JOY",
+    "definition": "1.* [A/A] [A/S] [S/A] [SO] Aircrew does not have visual contact with the TARGET or BANDIT. Opposite of TALLY. 2.* Indicates that radio communications could not be established with the distant end on a specified radio net. NOTCH(ING) [direction] * [A/A] [A/S] [S/A] Aircraft is in a defensive position. Maneuver(ing) with reference to a threat.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A",
+      "SO"
+    ]
+  },
+  {
+    "term": "OCCUPIED",
+    "definition": "[A/S] Ground equipment present at tasked target location. Opposite of VACANT. OFF [direction] [A/A] [A/S] Attack is terminated, and maneuvering to the indicated direction. OFFSET [direction] Maneuver in a specified direction with reference to the target.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "OPENING",
+    "definition": "[A/A] Increasing separation. OUT [direction] * [A/A] Directive or informative call indicating a turn to a cold aspect relative to the known threat. Used in launch-and-leave tactics and for all flight members to execute.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "OUTLAW",
+    "definition": "[A/A] [S/A] CONTACT has met point of origin criteria for ROE.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "PACKAGE",
+    "definition": "[A/A] Geographically isolated collection of GROUPs outside of briefed range.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "PACMAN",
+    "definition": "Fighters have found the end of the threat formation and are converting; given in bearing and range from the BULLSEYE (e.g., \u201cBLUE 44 is PACMAN 290/5\u201d)."
+  },
+  {
+    "term": "PADLOCKED",
+    "definition": "Aircrew cannot take eyes off an aircraft, ground target, or surface position without risk of losing TALLY or VISUAL."
+  },
+  {
+    "term": "PAINT(S)",
+    "definition": "[A/A] [AIR-MAR] [MAR] An interrogated GROUP or radar contact that is responding with any of the specified IFF, or selective ID feature modes and correct codes established for the ID criteria.",
+    "categories": [
+      "MAR",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "PANCAKE",
+    "definition": "Land or request to land (reason may be specified; e.g., PANCAKE AMMO, PANCAKE FUEL)."
+  },
+  {
+    "term": "PARROT",
+    "definition": "* IFF selective ID feature transponder."
+  },
+  {
+    "term": "PASSING",
+    "definition": "[A/A] Two GROUPs initially separated in range, decrease range separation and are passing each other.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "PEDRO",
+    "definition": "* Combat search and rescue helicopter."
+  },
+  {
+    "term": "PEPPER",
+    "definition": "* [AIR-MAR] Directive call for an aircraft to strafe 1,000 feet ahead of the bow of a vessel. PHANTOM [EW] A position track derived from the triangulation of SPIKES originating from HOSTILE jamming.",
+    "categories": [
+      "EW",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "PICTURE",
+    "definition": "* [A/A] [A/S] [AIR-MAR] A request to provide information pertinent to the mission in a digital bullseye format unless briefed otherwise.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "PIG(S)",
+    "definition": "* [A/S] [AIR-MAR] FRIENDLY glide weapon(s) (e.g., standoff weapon, guided bomb unit, small diameter bomb). See (weapon) AWAY. PIGEONS [bearing, range] Bearing in magnetic and range in nautical miles to HOME PLATE.",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "PILLOW",
+    "definition": "[EW] Pulse repetition interval.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "PINBALL",
+    "definition": "** [A/A] [A/S] Laser guided munition has separated from its launching vehicle and captured laser designator.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "PINCE",
+    "definition": "** [A/A] Threat maneuvering for a bracket attack.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "PING",
+    "definition": "** [A/S] Precision-guided munition has established communication link with supporting vehicle.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "PINNACLE",
+    "definition": "[EW] An emission believed to originate from a platform assumed to be FRIENDLY.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "PINPOINT",
+    "definition": "** [AIR-MAR] Request that the maritime air controller provide target coordinates via latitude and longitude.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "PITBULL",
+    "definition": "[A/A] Active radar guided missile (e.g., air intercept missile [AIM]-120) is at medium pulse repetition frequency (also known as MPRF) active range.",
+    "categories": [
+      "AIM",
+      "A/A"
+    ]
+  },
+  {
+    "term": "PITCH / PITCHBACK",
+    "definition": "[left/right] [A/A] Execute a nose-high heading reversal.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "PLAYMATE",
+    "definition": "* Cooperating aircraft."
+  },
+  {
+    "term": "PLAYTIME",
+    "definition": "Amount of time aircraft can remain on station, given in hours plus minutes (e.g., ONE PLUS THIRTY equals 1 hour and 30 minutes). [freq] POGO [freq] Switch to communication channel number preceding POGO. If unable to establish communications, switch to channel number following POGO. If no channel number follows POGO, return to this channel. [type] POINT Data link sensor point or TOI, such as the J12.6 SID 10 data link message. ** CONTACT POINT: Indicates the aircraft has acquired the TOI TRACK NUMBER on their data link. ** DROP POINT: Data link target sorting message is no longer needed or desired. ** HOLD POINT: Maintain weapons quality track data. ** SHOOT POINT: Directive call to shoot data link targeting message; does not imply targeting responsibility. ** TARGET POINT: Target the referenced data link TARGET sorting message. (Example: \u201cIRON FOUR, TARGET IRON ONE\u2019S POINT\u201d)."
+  },
+  {
+    "term": "POND",
+    "definition": "[EW] Carry out jamming plan indicated or IAW previous orders.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "POP",
+    "definition": "1. [A/S] Starting climb for A/S attack. 2. [A/A] Maximum performance climb out of lowaltitude structure.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "POP-UP",
+    "definition": "1. * [A/A] GROUP that has suddenly appeared between the MELD and threat range. 2. ** [S/A] Criteria used as a self-defense method, within the ROE, to protect FRIENDLY air defense elements from HOSTILE aircraft. POSIT Request for FRIENDLY position; response in terms of a geographic landmark or from a common reference point. POST ATTACK [direction, directive] Desired direction or directives after completion of intercept or engagement.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "POPCORN",
+    "definition": "Combat search and rescue aircraft departing the LZ. Usually followed by a number of recovered personnel, (e.g., \"STING 1, POPCORN PLUS 2\")."
+  },
+  {
+    "term": "POPEYE",
+    "definition": "1. Flying in clouds or an area of reduced visibility. 2. * Reduced EO/IR visibility due to atmospherics."
+  },
+  {
+    "term": "POST HOLE",
+    "definition": "[A/A] Rapid descending spiral. [type] POSTURE ** [A/S] Communicates sensor posture type (offensive, defensive, or neutral) by the JTAC to assets. Does not imply the FRIENDLY ground forces\u2019 tactical situation.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "PRESS",
+    "definition": "1. [A/A] Requested action is approved and mutual support will be maintained, assumes VISUAL. 2. [A/S] Requested action is approved and mutual support will be maintained. PRINT [type] [A/A] [S/A] Valid non-cooperative target recognition reply.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "PULSE",
+    "definition": "Illuminate(ing) a position with flashing IR energy."
+  },
+  {
+    "term": "PUMP",
+    "definition": "* [A/A] A briefed maneuver to minimize closure on the threat or geographical boundary with the intent to reengage.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "PUPPIES",
+    "definition": "[EW] Emission control plan is modified as follows.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "PURE",
+    "definition": "[A/A] Pure pursuit is being used or a directive to go pure pursuit. PUSH [channel] Switch to designated frequency; no acknowledgment required.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "PUSH",
+    "definition": "Switch to designated frequency; no acknowledgment required."
+  },
+  {
+    "term": "PUSHING",
+    "definition": "[A/A] Departing designated point.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "QUAIL",
+    "definition": "** [A/S] [S/S] HOSTILE air- or surface-launched cruise missile.",
+    "categories": [
+      "A/S",
+      "S/S"
+    ]
+  },
+  {
+    "term": "RACKET",
+    "definition": "[EW] Intercepted electromagnetic emission which has been assigned to a number of the track block. RANGE [A/A] [AIR-MAR] A PICTURE label describing two GROUPs separated in distance along the same line of bearing. GROUP names will be LEAD GROUP or TRAIL GROUP. RAYGUN [position, heading, altitude] 1. [A/A] Radar lock-on to unknown aircraft. RECYCLE [system] ** Directive call for aircrew to turn IFF or selective ID feature or specified system off and on.",
+    "categories": [
+      "EW",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "RE-STAKE",
+    "definition": "[A/S] Drive a new STAKE at the target centroid reported with direction of travel and elevation. Initiated by aircrew.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "RED",
+    "definition": "** [A/A] [A/S] [AIR-MAR] Aircraft is at weapon and/or fuel state that is insufficient to continue execution of the mission. 2. [A/A] A request for a BUDDY SPIKE reply from FRIENDLY aircraft meeting these parameters. A specific loadout or fuel state should be determined during mission planning. REDWOOD [HOT or COLD] ** [S/A] An informative or directive call to initiate (HOT) or cease (COLD) the integration of FRIENDLY surface-to-air fires into a fighter or joint engagement zone without further coordination. Must include modifier HOT or COLD. Friendly aircraft are expected to maintain an appropriate standoff following a REDWOOD HOT call, unless the acceptable level of risk permits otherwise. REFERENCE [direction or heading] Assume stated direction or heading.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "REFINE",
+    "definition": "** [EW] Request for better location accuracy on an emitter of interest. REMINGTON **1. [A/A] Aircraft is out of, or unable to employ remaining air-to-air ordnance, not to include gun (if equipped). 2. [S/A] [MAR] No ordnance remaining except gun or self-protection ammunition.",
+    "categories": [
+      "MAR",
+      "S/A",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "RENEGADE",
+    "definition": "A civil platform that is assessed as operating in such a manner as to raise suspicion that it might be used as a weapon."
+  },
+  {
+    "term": "RENT",
+    "definition": "[EW] Report of characteristics of an intercepted signal.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "REPEAT",
+    "definition": "1. ** [S/S] (during adjustment) Fire again using the same method and volume of fire. 2. ** [S/S] (during fire for effect) Fire the same number of rounds using the same method and volume of fire. REPORTED [information] Information provided is derived from an off-board source.",
+    "categories": [
+      "S/S"
+    ]
+  },
+  {
+    "term": "RESET",
+    "definition": "[A/A] [S/A] [SO] Proceed to a prebriefed position or area of operations.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "SO"
+    ]
+  },
+  {
+    "term": "RESUME",
+    "definition": "[A/A] Resume last formation, route, or mission ordered.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "RETROGRADE (ING)",
+    "definition": "* Withdraw(ing) while executing defensive procedures in response to a threat."
+  },
+  {
+    "term": "RIDER",
+    "definition": "[A/A] [S/A] A BOGEY that is complying with airspace control order or safe passage procedures. RIFLE [number, time] * [A/S] [AIR-MAR] Employment of short range (e.g., < 100 NM maximum range) air-to-surface munition. Option to add follow-on modifiers for number of munitions and/or time of flight. Include launch location in BULLSEYE format and weapons track direction when appropriate.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR",
+      "A/S"
+    ]
+  },
+  {
+    "term": "RIFLE",
+    "definition": "[A/S] [AIR-MAR] Employment of short range (e.g., <100 NM maximum range) air-to-surface munition. Option to add follow-on modifiers for number of munitions and/or time of flight.",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ],
+    "nato_differs": true
+  },
+  {
+    "term": "RIPPED CHUTE",
+    "definition": "** [S/S] Sent by spotter to indicate that the illumination round parachute was ripped or separated on deployment.",
+    "categories": [
+      "S/S"
+    ]
+  },
+  {
+    "term": "RIPPLE",
+    "definition": "* [A/S] [S/A] [AIR-MAR] Two or more munitions will be released or fired in close succession. Typically associated with number and type of weapon with release interval. Normally discussed during the prestrike game plan between aircraft and/or between aircraft and ground tactical controller.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "ROBBER",
+    "definition": "** [AIR-MAR] A surface vessel that is identified as an enemy IAW theater ID criteria. The term does not necessarily imply clearance to engage.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "ROGER",
+    "definition": "Radio transmission received; does not indicate compliance or reaction."
+  },
+  {
+    "term": "ROLEX",
+    "definition": "* Timeline adjustment in minutes for entire mission; always referenced from original preplanned mission execution time; always means later. Opposite of LEEROY."
+  },
+  {
+    "term": "ROOSTER",
+    "definition": "** [A/S] [EW] [S/A] Enemy antiradiation missile. ROPE [S/A] Circling an IR pointer around an aircraft to help the aircraft identify the FRIENDLY ground position.",
+    "categories": [
+      "A/S",
+      "EW",
+      "S/A"
+    ]
+  },
+  {
+    "term": "ROTATOR",
+    "definition": "[EW] Moving target indicator returns that signifies a high probability of a rotating antenna.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "ROVER",
+    "definition": "Platform is Remotely Operated Video Enhanced Receiver (ROVER) video downlink capable."
+  },
+  {
+    "term": "RUMBA",
+    "definition": "1. * [A/A] Radar has detected jamming or mutual interference but has not resolved the type. 2. Own-ship maneuvering for ranging.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SADDLED",
+    "definition": "[A/A] Wingman or element has returned to briefed formation position. SAM [direction] Visual acquisition of a SAM in flight or a SAM launch; should include position.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SAME",
+    "definition": "Aircrew has the identical information as was just stated."
+  },
+  {
+    "term": "SANDWICHED",
+    "definition": "[A/A] Aircraft or element is between opposing aircraft or elements.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SATURATED",
+    "definition": "** [S/A] Weapons system radar has exhausted all resources. Ability to detect new tracks is minimal.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "SAUNTER",
+    "definition": "Fly at best endurance."
+  },
+  {
+    "term": "SCAN",
+    "definition": "[A/S] Search sector indicated and report any CONTACTS.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "SCORPION",
+    "definition": "** [S/A] Enemy man-portable air defense system (MANPADS). SCRAM [direction] 1. FRIENDLY asset is in immediate danger. Withdraw clear in the direction indicated for survival. No further mission support from the FRIENDLY asset is expected. 2. ** [A/A] [S/A] [EW] Cease the intercept and take immediate evasive action. Implies that the target aircraft is being engaged by SAMs or other air defense fighters. 3. ** [A/A] Directive term to instruct air traffic control to clear all civilian or nonengagement aircraft outside a specific area. TERMINATE SCRAM will resume normal operations.",
+    "categories": [
+      "S/A",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SCRAMBLE",
+    "definition": "[A/A] [S/A] [S/S] Takeoff as quickly as possible.",
+    "categories": [
+      "S/A",
+      "S/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SCRUB",
+    "definition": "[A/A] [S/A] Moving target indicator return that signifies a low, slow (100-250 knots ground speed) or very slow (<100 knots ground speed) airborne target.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SEAD",
+    "definition": "** [A/S] Execute the contracts of prebriefed suppression of enemy air defense (SEAD).",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "SEPARATE (ING)",
+    "definition": "[A/A] Leave(ing) a specific engagement; may or may not reenter.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SEPARATION",
+    "definition": "1. [A/A] Request for separation between two GROUPS. Response will include the follow-on GROUPS separation, altitude, and fill-ins. 2. ** [A/A] (Range/Azimuth) SEPARATION: Indicates relationship between GROUPS and separation if GROUPS and relationships in a label were not defined previously or if relationship between GROUPS has changed.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SET",
+    "definition": "1. Set (or have set) a particular speed. May be indicated in knots or Mach. 2. No longer slewing sensor and awaiting further updates. 3. ** Overwatch aircraft is in position. SHACKLE [A/A] One weave; a single crossing of flight paths; maneuver to adjust or regain formation parameters.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SHACK",
+    "definition": "Bomb hit on target. Direct hit confirmed.",
+    "not_nato": true
+  },
+  {
+    "term": "SHADOW",
+    "definition": "Follow indicated TARGET. SHIFT [direction, track number] [A/S] [AIR-MAR] Shift laser, IR, radar, device energy, or aim point. Can be used to shift from the offset position onto the target. Also used during multi-aircraft attack to shift laser energy or target assignments.",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "SHOOT",
+    "definition": "** [A/A] Directive communication to employ weapons on a contact, does not invoke targeting.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SHOOTER",
+    "definition": "Aircraft or unit designated to employ ordnance."
+  },
+  {
+    "term": "SHOPPING",
+    "definition": "[A/S] An aircraft request to forward air controller, JTAC, or C2 platform for a target or task.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "SHOT",
+    "definition": "** [S/S] Round(s) has/have been fired.",
+    "categories": [
+      "S/S"
+    ]
+  },
+  {
+    "term": "SHOTGUN",
+    "definition": "[A/A] [A/S] [S/A] Prebriefed weapons state.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SHOULDER",
+    "definition": "** [MAR] An inherently offensive tactic used to physically force a vessel to alter course or stop. The goal of shouldering is to gently nudge an uncooperative vessel in a new direction to prevent it from traveling on its intended course, and to comply with orders to stop or change course. Skin-to-skin contact is anticipated.",
+    "categories": [
+      "MAR"
+    ]
+  },
+  {
+    "term": "SHREW",
+    "definition": "** Persistent interference from an undetermined source that is degrading situational awareness on the current radio channel. [system] SICK ** System indicated is degraded or partially operative. Canceled by SWEET. SIDE KICK ** [A/A] A directive call to initiate manned-unmanned teaming if the air-to-air relationship and communications link has not been established. Modifiers include 1 to 4 to describe the level of interoperability. [system] SILENT 1. [A/A] (time) System will be unavailable for time indicated. 2. Data link is, or should be placed, in receive only. 3. [EW] Broadcast station is not transmitting. May also be used as an order and must be followed by a frequency or station designator. If possible, it should be followed by an estimated time of return to the air. SINGER [type, direction] [A/S] [EW] Radar warning receiver indication of SAM launch. See MUD and DIRT.",
+    "categories": [
+      "A/S",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SINGLE",
+    "definition": "One GROUP, CONTACT, etc."
+  },
+  {
+    "term": "SKATE",
+    "definition": "[A/A] Call to execute launch and leave tactics at a prebriefed range. Modifiers include LONG, SHORT, or QUICK.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SKINNY",
+    "definition": "Current survivor coordinates."
+  },
+  {
+    "term": "SKIP IT",
+    "definition": "Directive call for a specific platform to not engage the indicated track. Usually followed with further directions."
+  },
+  {
+    "term": "SKOSH",
+    "definition": "[A/A] Aircraft is out of or unable to employ active radar guided missiles.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SKUNK",
+    "definition": "* [A/S] [AIR-MAR] A maritime or ground CONTACT that has not yet been identified.",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "SLANT",
+    "definition": "** References number of people or objects noted at specified location (men/women/children). For example, in response to a request for SLANT on a target building: \u201cSLANT 4/6/4.\u201d SLAPSHOT [type, bearing] [A/S] [EW] Immediately employ a best available antiradiation missile against a specified threat at the specified bearing.",
+    "categories": [
+      "A/S",
+      "EW"
+    ]
+  },
+  {
+    "term": "SLEDGEHAMMER",
+    "definition": "** [AIR-MAR] Request from a surface vessel for immediate air support. Once SLEDGEHAMMER is called by the defended surface vessel, air assets will be re-rolled from other missions to identify threat intentions and employ if necessary in an armed reconnaissance/air interdiction/strike coordination and reconnaissance role.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "SLEW",
+    "definition": "** Move sensor in direction indicated (usually accompanied with a unit of measure). For example, \u201cSLEW left one half screen.\u201d"
+  },
+  {
+    "term": "SLICE / SLICEBACK",
+    "definition": "[left/right] [A/A] Perform a high-G descending turn in the stated direction, usually 180-degree turn.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SLIDE",
+    "definition": "1. [A/A] [EW] [SO] Continue(ing) present mission while flowing from station in response to perceived threat, implies intent to RESET. 2. * [A/S] Directive or descriptive term to laterally reposition helicopter.",
+    "categories": [
+      "SO",
+      "EW",
+      "A/A",
+      "A/S"
+    ]
+  },
+  {
+    "term": "SLIP(PING)",
+    "definition": "[A/A] [A/S] Time delay to individual flight or element event.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SLOPE",
+    "definition": "[EW] Pulse repetition frequency.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "SLOW",
+    "definition": "* [A/A] [S/A] Target with ground speed of 100\u2013250 knots.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SMACK",
+    "definition": "[A/S] [S/S] [AIR-MAR] Clearance to employ ordnance or fires on surface target coordinates. Link-16 track, ROE, PID, CDE, clear field of fire, coordination of forces, and commander\u2019s guidance requirements on the referenced target or track have been satisfied. Not to be utilized in a CAS engagement. SMASH [ON/OFF] Turn on/off anti-collision lights.",
+    "categories": [
+      "A/S",
+      "S/S",
+      "ON/OFF",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "SMELL",
+    "definition": "** Low confidence identification. SMOKE [A/S] Smoke marker used to mark a position.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "SNAKE",
+    "definition": "[A/S] Oscillate an IR pointer in a figure eight about a target.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "SNAP",
+    "definition": "1. [A/A] Fighter request for immediate BRAA call (with appropriate fill-ins) to the GROUP described. Indicates fighter intent to intercept or join. 2. [heading] Urgent directive call to turn to a heading. SNAPLOCK [BRAA] * [A/A] Informative call indicating fighter has obtained a radar contact inside briefed threat range with BEAM, FLANK, or HOT aspect and is unable to complete sanitization responsibilities implying ownership. A SNAPLOCK call should be responded to with BRAA.",
+    "categories": [
+      "A/A",
+      "BRAA"
+    ]
+  },
+  {
+    "term": "SNEAKER",
+    "definition": "[EW] An intelligence-gathering vessel. SNIFF [type] [A/A] [EW] Passive sensor indication of a radar emitter. SNIPER [type, location (range, bearing)] [A/S] [EW] Aircraft to employ a range known antiradiation missile against a specified threat at the specified location.",
+    "categories": [
+      "A/S",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SNOOZE",
+    "definition": "[A/A] [EW] [SO] Initiate(ing) emission control procedures. Opposite of ALARM.",
+    "categories": [
+      "SO",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SORT",
+    "definition": "1. [A/A] Assignment of responsibility within a GROUP; criteria can be met visually, electromagnetically (e.g., radar), or both. 2. * [A/S] Assignment of specific targeting responsibilities.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SORTED",
+    "definition": "[A/A] [A/S] [AIR-MAR] Sort responsibility within a GROUP has been met. SOUR 1. (mode/type) [A/A] [S/A] Invalid or no response to an administrative IFF or selective ID feature check. 2. (link name) (e.g., \"TIMBER SOUR\") Potential problems with net entry; initiates pre-mission link troubleshooting. Opposite of SWEET.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "SPADES",
+    "definition": "[A/A] [S/A] [AIR-MAR] An interrogated GROUP or radar contact that lacks all of the air tasking order (or equivalent) IFF or selective ID feature modes and codes required for the ID criteria.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "SPARKLE",
+    "definition": "1. [A/S] [S/S] Mark or marking target by IR pointer. 2. Platform is IR pointer capable.",
+    "categories": [
+      "A/S",
+      "S/S"
+    ]
+  },
+  {
+    "term": "SPIDER",
+    "definition": "** Cooperative engagement capability network. SPIKE [direction] * [A/A] Radar warning receiver indication of an air interceptor threat in track or launch.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SPIN",
+    "definition": "[A/A] Execute(ing) a timing or spacing maneuver. SPITTER [direction] [A/A] An aircraft that has departed from the engagement or is departing the engaged fighter\u2019s targeting responsibility.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SPLASH",
+    "definition": "1. [A/A] [A/S] [S/A] Hit observed with valid desired weapons effects against a target. 2. [S/A] [S/S] Informative call to observer or spotter 5 seconds prior to estimated time of impact.",
+    "categories": [
+      "A/A",
+      "A/S",
+      "S/A",
+      "S/S"
+    ],
+    "nato_differs": true
+  },
+  {
+    "term": "SPLASH(ED)",
+    "definition": "1. [A/A] [A/S] [S/A] Hit observed with valid DWE against a target. 2. * [S/A] [S/S] Informative call to observer or spotter 5 seconds prior to estimated time of impact.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A",
+      "S/S"
+    ]
+  },
+  {
+    "term": "SPLIT",
+    "definition": "* Flight member is leaving formation to pursue a separate attack; VISUAL may not be maintained."
+  },
+  {
+    "term": "SPOOFER",
+    "definition": "[A/A] [EW] An entity employing electromagnetic or tactical deception measures.",
+    "categories": [
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SPOOFING",
+    "definition": "[S/A] [EW] Voice deception is being employed.",
+    "categories": [
+      "S/A",
+      "EW"
+    ]
+  },
+  {
+    "term": "SPOT",
+    "definition": "1. [A/S] Acquisition of the reflected laser energy. 2. Platform is laser spot tracker capable. SPREAD ** [A/A] A GROUP maneuver where all contacts remain at a FLANK or HOT aspect.",
+    "categories": [
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SPUR RIDE",
+    "definition": "** [A/S] Attempt helicopter buddy or self-extraction by having downed crew attach themselves to the outside of the helicopter. SQUAWK [mode, code] Operate IFF/selective ID feature as indicated or IFF or selective ID feature is operating as indicated. SQUAWKING [mode number] * BOGEY is responding with an IFF or selective ID feature mode or code other than that prescribed by the air tasking order or ID criteria.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "SQUIRTER",
+    "definition": "** [A/S] [S/S] A ground-borne object of interest departing the objective area.",
+    "categories": [
+      "A/S",
+      "S/S"
+    ]
+  },
+  {
+    "term": "STACK",
+    "definition": "1. [A/A] Two or more CONTACTS within a GROUP criteria with an altitude separation in relation to each other (typically >=10,000 foot separation). 2. * Request all airborne players and their assigned altitude block in the specified area.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "STAKE",
+    "definition": "1. * [A/S] Reference point for A/S targeting operations. 2. * A full-motion video system mark has been set and is used as a frame of reference.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "STALKER",
+    "definition": "** [SO] A BANDIT with counterspace capability that has significantly refined orbital parameters required to engage a high-value asset. STANDOFF [role] ** [A/A] [A/S] [EW] Call to execute stated role (SEAD/SUPPORT/TARGET) and remain outside of a prebriefed coordination range from known SAM locations. STARE [laser code, reference ** Cue the laser spot search or tracker function on the point] specified laser code in relation to the specified reference point. Reference point may include the following: steerpoint, geographic reference, bearing and range, or data link point. STATUS [phase] 1. Request for an individual\u2019s tactical situation. 2. * Request for amplifying information on current task or aircraft state (e.g., respond with WORKING, JONESING, CONTACT, CAPTURE, TARGETED, LOCKED, CLEAN, ENGAGED, FUEL (RED/YELLOW/GREEN), WEAPON (RED/YELLOW/GREEN) ready or plain English).",
+    "categories": [
+      "SO",
+      "EW",
+      "A/A",
+      "A/S"
+    ]
+  },
+  {
+    "term": "STARE",
+    "definition": "Cue the laser spot search or tracker function on the specified laser code in relation to the specified reference point.",
+    "categories": [
+      "A/S"
+    ],
+    "not_nato": true
+  },
+  {
+    "term": "STEADY",
+    "definition": "[A/S] Stop oscillation of IR pointer.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "STERN",
+    "definition": "[A/A] Requests for, or directive to, intercept using STERN geometry.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "STIFF ARM",
+    "definition": "** [A/A] Fighter adjusts intercept flow to avoid package or threat group.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "STINGER",
+    "definition": "1. [A/A] [AIR-MAR] Three-ship inner GROUP formation with two lead CONTACTs line abreast and the SINGLE in trail. 2. * [S/A] A US infrared MANPADS.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "STRADDLE",
+    "definition": "** [S/S] A spotting of STRADDLE is made for a multigun salvo when some rounds fall short and some fall beyond the target. The spotter announces STRADDLE followed by a correction to place the mean point of impact on the target. The term is normally used during a ship adjust or a massed fire mission.",
+    "categories": [
+      "S/S"
+    ]
+  },
+  {
+    "term": "STRANGER",
+    "definition": "[A/A] Unidentified traffic that is not a participant in the action in progress. STRANGLE [system] Turn off system indicated (e.g., STRANGLE PARROT).",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "STRENGTH",
+    "definition": "[A/A] [A/S] [S/A] [AIR-MAR] Numerical strength of a TRACK or GROUP. STRIPPED * [A/A] Aircraft is out of prebriefed formation. STROBE(S) [bearing] [A/A] Radar indication(s) of noise jamming.",
+    "categories": [
+      "A/S",
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "STROKE",
+    "definition": "** [A/S] [AIR-MAR] Directive call for third party track production source to provide best possible continuous track data for weapon targeting purposes.",
+    "categories": [
+      "A/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "SUMMIT",
+    "definition": "** [S/S] The highest point of a shell\u2019s trajectory (also known as maximum ordnance (MAX ORD)). Sent as standard during an air observed mission and if requested by a ground spotter. Units of measurement are specified. A new SUMMIT is sent if it changes by more than 300 ft for an air observer or 100 meters for a ground observer.",
+    "categories": [
+      "S/S"
+    ]
+  },
+  {
+    "term": "SUNRISE",
+    "definition": "[A/A] [S/A] C2 sensors are available. Opposite of MIDNIGHT.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "SUNSHINE",
+    "definition": "[A/S] Illuminating target with artificial illumination.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "SUPPORT",
+    "definition": "** Execute prebriefed support contracts."
+  },
+  {
+    "term": "SUPPORTING",
+    "definition": "[A/A] Speaking unit or element is assuming a supporting role, is in a position to influence the outcome, and assumes deconfliction responsibility.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "SUSPECT",
+    "definition": "An identity applied to a track that is potentially hostile because of its characteristics, behavior, origin, or nationality."
+  },
+  {
+    "term": "SWEET",
+    "definition": "1. [A/A] [S/A] (mode, type) Valid response to an administrative IFF or selective ID feature check request. 2. (link name) (e.g., TIMBER SWEET) Confirms receipt of data link information. 3. Equipment indicated is operating efficiently. (Opposite of SOUR; cancels SICK, BENT). SWEPT [subcardinal direction] [A/A] [AIR-MAR] Inner GROUP formation with the trailer displaced approximately 45 degrees behind the leader. SWITCH [item] 1. * Switch the setting on the referenced item. 2. * (CAMERA) Switch full-motion video to EO or IR. 3. (POLARITY) Switch IR polarity to black hot or white hot. 4. * Formation or element change to preplanned frequency.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "SWITCHED",
+    "definition": "[A/A] Attacker is changing from one aircraft to another.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "TAG",
+    "definition": "1. [EW] Response to an emitter ambiguity resolution request (COLOR). Requires [system, location]. 2. * Call to a helicopter flight lead that the last aircraft of a flight is airborne.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "TALLY",
+    "definition": "Sighting of a target, non-friendly aircraft, or enemy position. Opposite of NO JOY."
+  },
+  {
+    "term": "TALON",
+    "definition": "** [S/A] US Army Terminal High Altitude Area Defense (also known as THAAD) missile.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "TARGET",
+    "definition": "1. [A/A] [A/S] [S/A] [AIR-MAR] Assignment of targeting responsibilities. 2. [A/S] [S/S] [AIR-MAR] ROE, PID, coordination of forces, and commander\u2019s guidance requirements on the referenced target or track have been satisfied. Target or track correlation, CDE, and clear field of fire must be accomplished prior to employing ordnance or fires.",
+    "categories": [
+      "S/A",
+      "AIR-MAR",
+      "S/S",
+      "A/S",
+      "A/A"
+    ]
+  },
+  {
+    "term": "TARGETABLE",
+    "definition": "** [A/S] Advisory call to inform package that the ability to TARGET has been met IAW prebriefed contracts; must be briefed by package commander (or outlined in SPINS/standards).",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "TARGETED",
+    "definition": "* [A/A] Fighter has acquired assigned GROUP and has assumed responsibility for it.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "TECHNICAL",
+    "definition": "** Improvised fighting vehicle (usually civilian vehicles modified with mounted weapons). TEN SECONDS [A/S] Standby for (weapon) ON call in approximately 10 seconds (e.g., LASER ON, TORCH ON).",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "TEN SECONDS",
+    "definition": "[A/S] Standby for weapon ON call in approximately 10 seconds (e.g., LASER ON, TORCH ON).",
+    "categories": [
+      "A/S"
+    ],
+    "not_nato": true
+  },
+  {
+    "term": "TERMINATE",
+    "definition": "[A/A] In training, cease local engagement without affecting the overall exercise.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "TESLA",
+    "definition": "** Mode 5 IFF. THREAT [direction] [A/A] Untargeted HOSTILE, BANDIT, or BOGEY is within a briefed range of a FRIENDLY aircraft.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "THROTTLES",
+    "definition": "[A/A] Reminder to set throttles appropriately considering the IR threat and desired energy state.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "THUMP",
+    "definition": "** [AIR-MAR] Aircraft conducts low-altitude, highspeed pass over or abeam a designated vessel and does not cross the bow. Supersonic airspeed is authorized as long as damage is not anticipated.",
+    "categories": [
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "TIED",
+    "definition": "[A/A] Positive radar contact with element or aircraft.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "TIGER",
+    "definition": "[A/A] Enough fuel and ordnance to accept a commit.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "TIMBER",
+    "definition": "[EW] Link 16 Network.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "TIMECHECK",
+    "definition": "Check or change IFF code."
+  },
+  {
+    "term": "TIMEOUT",
+    "definition": "1. ** [A/A] [S/A] Shooter assesses valid BVR shot parameters have been met and missile has reached termination. 2. ** [A/S] Munition impact is obscured and impact cannot be confirmed and time of flight has elapsed. TOGGLE [system] Execute the briefed setting change on specified system.",
+    "categories": [
+      "S/A",
+      "A/A",
+      "A/S"
+    ]
+  },
+  {
+    "term": "TORCH",
+    "definition": "1. ** Friendly high-energy laser (HEL) weapon fire. 2. ** Platform is HEL weapon capable. 3. ** Request for HEL fires on a specified target (e.g., JTAC Alpha request TORCH). TORCH ON/OFF: Friendly HEL weapon has started/ceased firing. TOY [EW] High-speed antiradiation missile targeting system (also known as HTS) pod. TRACK [direction] 1. ** [A/A] GROUP or CONTACTS direction of flight or movement. 2. ** [A/S] [S/S] Directive call assigning responsibility to an asset for maintaining sensor or visual observation of a defined object or area. 3. ** [A/S] Rotary-wing directive call to establish race track (e.g., \u201cTaz 31, TRACK left). 4. ** [A/S] [AIR-MAR] Information call stating direction of vehicle or CONTACT in motion (e.g., TALLY TECHNICAL TRACK Northwest). TRACKING or [system]",
+    "categories": [
+      "AIR-MAR",
+      "S/S",
+      "A/S",
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "TRACKING",
+    "definition": "1. * [EW] [S/A] IR lock-on. TRACK NUMBER [number] Data link information file.",
+    "categories": [
+      "S/A",
+      "EW"
+    ]
+  },
+  {
+    "term": "TRASHED",
+    "definition": "* [A/A] [S/A] FRIENDLY missile has been defeated.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "TRAVEL",
+    "definition": "[EW] Change radar frequency. 2. * Enemy air defense system is maintaining situational awareness on FRIENDLY. TRESPASS [system, position] [EW] The addressed flight is entering the threat SAM ring of a specific (system) at the stated location. ** [SO] A specified FRIENDLY spacecraft is entering into a collection area and/or weapons engagement zone of a known or suspected threat object.",
+    "categories": [
+      "SO",
+      "EW"
+    ]
+  },
+  {
+    "term": "TROJAN",
+    "definition": "** Deployment of air launch decoy."
+  },
+  {
+    "term": "TSUNAMI",
+    "definition": "** [A/A] Three or more WAVES.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "TUMBLEWEED",
+    "definition": "Request for information due to limited or loss of situational awareness, (e.g., NO JOY, BLIND)."
+  },
+  {
+    "term": "TWEET(ING)",
+    "definition": "** [A/A] An aircraft transmitting Mode S, Automatic Dependent Surveillance-Broadcast (also known as ADS-B), or reference data (e.g., Federal Aviation Administration registration). UNABLE Cannot comply as requested or directed.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "UNIFORM",
+    "definition": "UHF radio."
+  },
+  {
+    "term": "VACANT",
+    "definition": "[A/S] Ground equipment not present at specific or tasked target location. Opposite of OCCUPIED.",
+    "categories": [
+      "A/S"
+    ]
+  },
+  {
+    "term": "VAMPIRE",
+    "definition": "[A/S] [AIR-MAR] [MAR] [S/S] Hostile air- or surfacelaunched antiship missile.",
+    "categories": [
+      "MAR",
+      "A/S",
+      "S/S",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "VANISHED",
+    "definition": "** [A/A] [S/A] Special case of FADED defined as a GROUP or ARM or CONTACT with no available sensor data and is: (1) Not in a known sensor blind zone (terrain masking or Doppler blind zone)",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "VERY FAST",
+    "definition": "[A/A] [S/A] Target speed greater than 900 knots ground speed or Mach 1.5.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "VERY SLOW",
+    "definition": "** [A/A] [S/A] Target speed less than 100 knots.",
+    "categories": [
+      "S/A",
+      "A/A"
+    ]
+  },
+  {
+    "term": "VIC",
+    "definition": "[A/A] [AIR-MAR] Picture label with three GROUPS with the single closest in range and two GROUPS, AZIMUTH split, in trail. GROUP names should be LEAD GROUP and NORTH TRAIL GROUP and SOUTH TRAIL GROUP or EAST TRAIL GROUP and WEST TRAIL GROUP.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "VICTOR",
+    "definition": "Very high-frequency (also known as VHF) / amplitude modulation (also known as AM) radio."
+  },
+  {
+    "term": "VISUAL",
+    "definition": "Sighting of a FRIENDLY aircraft or ground position or ship. Opposite of BLIND. WAGON [left/right] ** [A/S] Rotary-wing directive call to orbit around the target (e.g., \u201cTaz 31, WAGON left\u201d). WALL [A/A] [AIR-MAR] Picture label with three or more GROUPS primarily split in azimuth. GROUP names should be NORTH GROUP, MIDDLE GROUP, SOUTH GROUP or WEST GROUP, MIDDLE GROUP, EAST GROUP. [color] Air defense warning. Hostile attack is: (RED): Imminent or in progress. (YELLOW): Probable. (WHITE): Improbable.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "WATCHING",
+    "definition": "** [S/A] Surface to air defense unit is assigned a target for engagement responsibility; is unable to engage due to threat range; will engage when threat meets engagement criteria. WATCHING is an optional response to COVER when accepting engagement assignment but unable to respond AFFIRM.",
+    "categories": [
+      "S/A"
+    ]
+  },
+  {
+    "term": "WAVE",
+    "definition": "** [A/A] One or more follow-on GROUPS in a coordinated, defense-in-depth tactic. WAVES are numbered sequentially (e.g., \u201cFirst WAVE, second WAVE\u201d). WEAPONS [status] * Weapons control status. Fire only: 1. * FREE: at targets not identified as FRIENDLY IAW current ROE. 2. * TIGHT: at targets positively identified as HOSTILE IAW current ROE. 3. * HOLD/SAFE: in self-defense or in response to a formal order. NATO uses WEAPONS to determine munitions available or remaining, similar to WHAT STATE. WEDGE [A/A] [AIR-MAR] Three-ship inner GROUP formation with a single CONTACT closest in range and two trail CONTACTs line abreast. WEIGHTED [cardinal direction] [A/A] [AIR-MAR] Fill-in for a CHAMPAGNE, VIC, WALL, or LADDER when one or more GROUPS are out of position or offset from the standard picture label.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "WHAT LUCK",
+    "definition": "Request for results of missions or tasks."
+  },
+  {
+    "term": "WHAT STATE",
+    "definition": "[A/A] Request for amount of fuel and missiles remaining. Response to WHAT STATE is: 1. (1st number) number of active radar missiles remaining. (2nd number) number of semi-active radar missiles remaining. (3rd number) number of IR missiles remaining. (MINUS) No gun or not sufficient ammunition for gun attack. BY (4th number) thousands of pounds of fuel (given to one decimal point), or time remaining. Example response to WHAT STATE: \u201cBlue 44 is 3-12 by 7 POINT 5\u201d is equivalent to 3 AIM-120s, 1 AIM-7, 2 AIM-9s, gun with ammunition, and 7,500 lbs. of fuel remaining. 2. (item) Ammunition and oxygen are reported only when specifically requested or critical.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "WIDE",
+    "definition": "[A/A] [AIR-MAR] Separation between the farthest GROUPS in azimuth in a relative formation of three or more GROUPS, used to describe a WALL, VIC, CHAMPAGNE, or BOX.",
+    "categories": [
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "WILCO",
+    "definition": "Will comply with received instructions."
+  },
+  {
+    "term": "WINCHESTER",
+    "definition": "No ordnance remaining."
+  },
+  {
+    "term": "WOOD",
+    "definition": "** Situation awareness data link network."
+  },
+  {
+    "term": "WOOFER",
+    "definition": "[EW] Off board active radar decoy. WORDS Directive calls or interrogative requests regarding further information or directives pertinent to the mission or operating area. Generated by the tactical command and control agencies and outlined in the theater-specific SPINS.",
+    "categories": [
+      "EW"
+    ]
+  },
+  {
+    "term": "WORK",
+    "definition": "1. ** [A/A] Maneuver in the stated cardinal direction. 2. ** [EW] Directive call to command geolocation.",
+    "categories": [
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "WORKING",
+    "definition": "1. [EW] (system with location) Platform gathering EOB on a designated emitter. 2. [A/A] Platform executing electronic ID on a specific aircraft or GROUP to obtain ID necessary for BVR employment.",
+    "categories": [
+      "EW",
+      "A/A"
+    ]
+  },
+  {
+    "term": "YARDSTICK",
+    "definition": "[A/A] Use air tactical air navigation for ranging.",
+    "categories": [
+      "A/A"
+    ]
+  },
+  {
+    "term": "YELLOW",
+    "definition": "** [A/A] [A/S] [AIR-MAR] Aircraft is at a weapon and/or fuel status that is approaching a level insufficient to continue execution of the mission. A specific loadout or fuel state should be determined during mission planning.",
+    "categories": [
+      "A/S",
+      "A/A",
+      "AIR-MAR"
+    ]
+  },
+  {
+    "term": "ZAP",
+    "definition": "Request for data link information."
+  },
+  {
+    "term": "ZIPLIP",
+    "definition": "Limit transmissions to critical information only. ZOOM [in/out] [EW] Increase or decrease the sensor\u2019s focal length. ZOOM IN/OUT is normally followed by \u201cONE, TWO, THREE, or FOUR\u201d to indicate the number of FOVs to change.",
+    "categories": [
+      "EW"
+    ]
+  }
+]

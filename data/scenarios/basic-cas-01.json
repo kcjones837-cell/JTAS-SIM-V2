@@ -1,0 +1,110 @@
+{
+  "id": "basic-cas-01",
+  "name": "Basic CAS — Single Target, Permissive",
+  "description": "Introductory CAS scenario. Single F/A-18E against a static technical with DShK. Clear weather, day, no air threats. One CFL permissive FSCM. Ideal for learning the 12-step CAS execution flow.",
+  "difficulty": "easy",
+  "environment": {
+    "location": "National Training Center, Fort Irwin, CA",
+    "gridZone": "11SNA",
+    "dateTime": "2026-04-10T10:00:00Z",
+    "weather": {
+      "ceiling_ft": 25000,
+      "visibility_nm": 10,
+      "wind_knots": 5,
+      "wind_direction_deg": 270,
+      "temperature_f": 78
+    },
+    "illumination": "day"
+  },
+  "friendlyForces": [
+    {
+      "id": "friendly-01",
+      "callsign": "RAIDER 6",
+      "type": "Infantry Platoon",
+      "position": {
+        "mgrs": "11SNA1520038400",
+        "lat": 35.2625,
+        "lon": -116.6780
+      },
+      "marking": "VS-17 panel",
+      "status": "Established in defensive position, requesting CAS"
+    }
+  ],
+  "enemyTargets": [
+    {
+      "id": "target-01",
+      "targetNumber": "AB0101",
+      "type": "Technical with DShK",
+      "description": "Single technical with DShK mounted, stationary in the open",
+      "position": {
+        "mgrs": "11SNA1560039200",
+        "lat": 35.2697,
+        "lon": -116.6735
+      },
+      "elevation_ft": 2340,
+      "size": "Single vehicle",
+      "activity": "Stationary, gun crew dismounted nearby",
+      "protection": "None — open terrain"
+    }
+  ],
+  "firingUnits": [],
+  "aircraft": [
+    {
+      "id": "aircraft-01",
+      "callsign": "HAWG 01",
+      "platform": "FA-18E",
+      "numAircraft": 1,
+      "position": {
+        "mgrs": "11SNA1200042000",
+        "lat": 35.2950,
+        "lon": -116.7150
+      },
+      "altitude_ft": 20000,
+      "heading_deg": 180,
+      "speed_ktas": 350,
+      "fuel_lbs": 8500,
+      "ordnance": [
+        {
+          "weaponId": "GBU-12",
+          "quantity": 2,
+          "laserCode": "1688",
+          "fuzing": "instantaneous",
+          "status": "available"
+        },
+        {
+          "weaponId": "GBU-38",
+          "quantity": 2,
+          "fuzing": "instantaneous",
+          "status": "available"
+        }
+      ],
+      "sensors": ["ATFLIR", "APG-79"],
+      "capabilities": ["CAT II coordinate generation", "Timber Sweet", "Link-16"],
+      "status": "enroute"
+    }
+  ],
+  "fscms": [
+    {
+      "id": "fscm-01",
+      "type": "CFL",
+      "name": "CFL ALPHA",
+      "establishedBy": "1st BCT",
+      "geometry": {
+        "type": "line",
+        "coordinates": [
+          { "mgrs": "11SNA1400038000", "lat": 35.2589, "lon": -116.6915 },
+          { "mgrs": "11SNA1700038000", "lat": 35.2589, "lon": -116.6580 }
+        ]
+      },
+      "effective": "100800ZAPR2026",
+      "restrictions": "All fires beyond this line require coordination with supported unit"
+    }
+  ],
+  "trainingObjectives": [
+    "Execute complete 12-step CAS procedure",
+    "Deliver accurate 9-line brief",
+    "Achieve pilot readback of Lines 4 and 6",
+    "Issue proper clearance (CLEARED HOT / CONTINUE DRY / ABORT)",
+    "Conduct post-attack BDA"
+  ]
+}

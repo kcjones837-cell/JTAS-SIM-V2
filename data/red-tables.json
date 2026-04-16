@@ -1,0 +1,792 @@
+[
+  {
+    "id": "RED-M224-60mm",
+    "weapon": "M224",
+    "description": "60-mm Mortar (all except M1061)",
+    "table": "Table 94",
+    "category": "MORTAR",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M224-60mm-M1061",
+    "weapon": "M224",
+    "description": "60-mm Mortar (M1061)",
+    "table": "Table 94",
+    "category": "MORTAR",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M252-81mm",
+    "weapon": "M252",
+    "description": "81-mm Mortar (All)",
+    "table": "Table 94",
+    "category": "MORTAR",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M120-120mm",
+    "weapon": "M120/M327",
+    "description": "120-mm Mortar (All)",
+    "table": "Table 94",
+    "category": "MORTAR",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M119-105-PFF",
+    "weapon": "M119/M119A2",
+    "description": "105-mm Howitzer HE PFF (M1130)",
+    "table": "Table 95",
+    "category": "ARTILLERY",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M119-105-HE",
+    "weapon": "M119/M119A2",
+    "description": "105-mm Howitzer HE (M1 Comp B/M760)",
+    "table": "Table 95",
+    "category": "ARTILLERY",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M119-105-HERA",
+    "weapon": "M119/M119A2",
+    "description": "105-mm Howitzer HERA (M913/M927 HERA)",
+    "table": "Table 95",
+    "category": "ARTILLERY",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M109-155-HE",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm Howitzer HE (M795/M795 IM)",
+    "table": "Table 95",
+    "category": "ARTILLERY",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M109-155-DPICM-M483",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm Howitzer DPICM (M483A1)",
+    "table": "Table 95",
+    "category": "ARTILLERY",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M109-155-DPICM-M864",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm Howitzer DPICM (M864)",
+    "table": "Table 95",
+    "category": "ARTILLERY",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M109-155-RAP",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm Howitzer RAP (M549A1 RAP)",
+    "table": "Table 95",
+    "category": "ARTILLERY",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-HIMARS-DPICM",
+    "weapon": "M142 HIMARS/M270A1",
+    "description": "227-mm M26A2 DPICM Rocket",
+    "table": "Table 95",
+    "category": "ROCKET",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-M120-AMPI",
+    "weapon": "M120",
+    "description": "120-mm XM395 AMPI",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "PD"
+  },
+  {
+    "id": "RED-M120-AMPI-PROX",
+    "weapon": "M120",
+    "description": "120-mm XM395 AMPI",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "proximity"
+  },
+  {
+    "id": "RED-155-PGK",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm M549A1 PGK",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "PD"
+  },
+  {
+    "id": "RED-155-PGK-PROX",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm M549A1 PGK",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "proximity"
+  },
+  {
+    "id": "RED-155-M795IM-PGK",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm M795/M795 IM PGK",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "PD"
+  },
+  {
+    "id": "RED-155-M795IM-PGK-PROX",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm M795/M795 IM PGK",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "proximity"
+  },
+  {
+    "id": "RED-EXCALIBUR",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm M982/M982A1 Excalibur",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "PD"
+  },
+  {
+    "id": "RED-EXCALIBUR-PROX",
+    "weapon": "M109A6/M777A2",
+    "description": "155-mm M982/M982A1 Excalibur",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "proximity"
+  },
+  {
+    "id": "RED-GMLRS-AW",
+    "weapon": "M142 HIMARS/M270A1",
+    "description": "M30A1 GMLRS AW",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "proximity"
+  },
+  {
+    "id": "RED-GMLRS-UNITARY",
+    "weapon": "M142 HIMARS/M270A1",
+    "description": "M31A1 GMLRS Unitary",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "PD"
+  },
+  {
+    "id": "RED-GMLRS-UNITARY-PROX",
+    "weapon": "M142 HIMARS/M270A1",
+    "description": "M31A1 GMLRS Unitary",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "proximity"
+  },
+  {
+    "id": "RED-ATACMS-M48",
+    "weapon": "M142 HIMARS/M270A1",
+    "description": "M48 ATACMS QRU",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "PD"
+  },
+  {
+    "id": "RED-ATACMS-M57",
+    "weapon": "M142 HIMARS/M270A1",
+    "description": "M57 ATACMS T2KU",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "PD"
+  },
+  {
+    "id": "RED-ATACMS-M57A1",
+    "weapon": "M142 HIMARS/M270A1",
+    "description": "M57A1 ATACMS",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600,
+    "fuzeType": "proximity"
+  },
+  {
+    "id": "RED-ATACMS-M39A1",
+    "weapon": "M142 HIMARS/M270A1",
+    "description": "M39A1 ATACMS Block 1A",
+    "table": "Table 96",
+    "category": "PGM_SURFACE",
+    "dangerCloseMeters": 600
+  },
+  {
+    "id": "RED-5INCH-NAVAL",
+    "weapon": "5 inch/54/62",
+    "description": "5 inch gun",
+    "table": "Table 97",
+    "category": "NAVAL",
+    "dangerCloseMeters": 750
+  },
+  {
+    "id": "RED-TLAM",
+    "weapon": "Tomahawk (TLAM)",
+    "description": "1,000 pound unitary warhead",
+    "table": "Table 98",
+    "category": "MISSILE",
+    "dangerCloseMeters": 315,
+    "notes": "TLAM REDs are not range dependent"
+  },
+  {
+    "id": "RED-MK82",
+    "weapon": "Mk-82/BLU-111",
+    "description": "500 lb GP bomb",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 285,
+    "fuzeType": "contact",
+    "notes": "Airburst: 375m"
+  },
+  {
+    "id": "RED-MK83",
+    "weapon": "Mk-83/BLU-110",
+    "description": "1,000 lb GP bomb",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 390,
+    "fuzeType": "contact",
+    "notes": "Airburst: 415m"
+  },
+  {
+    "id": "RED-MK84",
+    "weapon": "Mk-84/BLU-117",
+    "description": "2,000 lb GP bomb",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 405,
+    "fuzeType": "contact",
+    "notes": "Airburst: 405m"
+  },
+  {
+    "id": "RED-CBU87",
+    "weapon": "CBU-87",
+    "description": "CEM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 245,
+    "notes": "Not recommended near friendlies"
+  },
+  {
+    "id": "RED-CBU103",
+    "weapon": "CBU-103",
+    "description": "WCMD-CEM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 225
+  },
+  {
+    "id": "RED-GBU10",
+    "weapon": "GBU-10",
+    "description": "2,000 lb LGB",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 380,
+    "fuzeType": "contact"
+  },
+  {
+    "id": "RED-GBU12",
+    "weapon": "GBU-12",
+    "description": "500 lb LGB",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 270,
+    "fuzeType": "contact"
+  },
+  {
+    "id": "RED-GBU16",
+    "weapon": "GBU-16",
+    "description": "1,000 lb LGB",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 345,
+    "fuzeType": "contact"
+  },
+  {
+    "id": "RED-GBU24B",
+    "weapon": "GBU-24/B",
+    "description": "2,000 lb LGB",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 380,
+    "fuzeType": "contact"
+  },
+  {
+    "id": "RED-GBU31",
+    "weapon": "GBU-31",
+    "description": "2,000 lb JDAM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 380,
+    "fuzeType": "contact",
+    "notes": "Airburst: 385m"
+  },
+  {
+    "id": "RED-GBU32",
+    "weapon": "GBU-32",
+    "description": "1,000 lb JDAM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 340,
+    "fuzeType": "contact",
+    "notes": "Airburst: 390m"
+  },
+  {
+    "id": "RED-GBU38",
+    "weapon": "GBU-38",
+    "description": "500 lb JDAM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 270,
+    "fuzeType": "contact",
+    "notes": "Airburst: 350m"
+  },
+  {
+    "id": "RED-GBU38V4",
+    "weapon": "GBU-38v4",
+    "description": "500 lb LCDB (BLU-126)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 185,
+    "fuzeType": "contact",
+    "notes": "Airburst: 230m"
+  },
+  {
+    "id": "RED-GBU38V5",
+    "weapon": "GBU-38v5",
+    "description": "500 lb LCDB (BLU-129)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 145,
+    "fuzeType": "contact",
+    "notes": "Airburst: 160m"
+  },
+  {
+    "id": "RED-GBU39",
+    "weapon": "GBU-39",
+    "description": "250 lb SDB",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 225,
+    "fuzeType": "contact",
+    "notes": "Airburst: 290m"
+  },
+  {
+    "id": "RED-GBU39-FLM",
+    "weapon": "GBU-39 FLM",
+    "description": "250 lb SDB FLM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 100,
+    "fuzeType": "contact",
+    "notes": "Airburst: 140m"
+  },
+  {
+    "id": "RED-GBU49",
+    "weapon": "GBU-49",
+    "description": "500 lb Enhanced Paveway II",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 270,
+    "fuzeType": "contact",
+    "notes": "Airburst: 355m"
+  },
+  {
+    "id": "RED-GBU49-BLU126",
+    "weapon": "GBU-49 (BLU-126)",
+    "description": "500 lb Enhanced Paveway II LCDB",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 190,
+    "fuzeType": "contact",
+    "notes": "Airburst: 235m"
+  },
+  {
+    "id": "RED-GBU49-BLU133",
+    "weapon": "GBU-49 (BLU-133)",
+    "description": "500 lb Enhanced Paveway II",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 565,
+    "fuzeType": "contact",
+    "notes": "Airburst: 690m"
+  },
+  {
+    "id": "RED-GBU51",
+    "weapon": "GBU-51",
+    "description": "500 lb LCDB (BLU-126)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 175,
+    "fuzeType": "contact"
+  },
+  {
+    "id": "RED-GBU54",
+    "weapon": "GBU-54",
+    "description": "500 lb LJDAM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 270,
+    "fuzeType": "contact",
+    "notes": "Airburst: 355m"
+  },
+  {
+    "id": "RED-GBU54V4",
+    "weapon": "GBU-54v4",
+    "description": "500 lb LJDAM LCDB (BLU-126)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 185,
+    "fuzeType": "contact",
+    "notes": "Airburst: 230m"
+  },
+  {
+    "id": "RED-GBU54V5",
+    "weapon": "GBU-54v5",
+    "description": "500 lb LJDAM LCDB (BLU-129)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 145,
+    "fuzeType": "contact",
+    "notes": "Airburst: 160m"
+  },
+  {
+    "id": "RED-GBU58",
+    "weapon": "GBU-58/59",
+    "description": "250 lb LGB (Mk-81)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 210,
+    "fuzeType": "contact",
+    "notes": "Airburst: 290m"
+  },
+  {
+    "id": "RED-AGM65",
+    "weapon": "AGM-65",
+    "description": "Maverick (All variants)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 175
+  },
+  {
+    "id": "RED-AGM84",
+    "weapon": "AGM-84",
+    "description": "SLAM-ER",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 230
+  },
+  {
+    "id": "RED-BLU109",
+    "weapon": "BLU-109 (B/B and C/B)",
+    "description": "2,000 lb penetrator",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 510
+  },
+  {
+    "id": "RED-AGM114-FW",
+    "weapon": "AGM-114 FA/K/L/M/N(4/6)/P(2A)",
+    "description": "Hellfire (FW platform)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 115
+  },
+  {
+    "id": "RED-AGM114R-FW",
+    "weapon": "AGM-114R",
+    "description": "Hellfire R (FW)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 130
+  },
+  {
+    "id": "RED-AGM114R2-FW",
+    "weapon": "AGM-114R2",
+    "description": "Hellfire R2 (FW)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 145
+  },
+  {
+    "id": "RED-AGM158A",
+    "weapon": "AGM-158A",
+    "description": "JASSM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 350
+  },
+  {
+    "id": "RED-AGM176-II",
+    "weapon": "AGM-176 II",
+    "description": "Griffin II",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 120,
+    "fuzeType": "contact",
+    "notes": "Airburst: 130m"
+  },
+  {
+    "id": "RED-AGM176-III",
+    "weapon": "AGM-176 III",
+    "description": "Griffin III",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 165,
+    "fuzeType": "contact",
+    "notes": "Airburst: 230m"
+  },
+  {
+    "id": "RED-PAVEWAY-IV",
+    "weapon": "Paveway IV",
+    "description": "500 lb PGM",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 480
+  },
+  {
+    "id": "RED-SBU64",
+    "weapon": "SBU-64",
+    "description": "500 lb AASM+IR",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 200
+  },
+  {
+    "id": "RED-AGR20-FW",
+    "weapon": "AGR-20A/B/C/D",
+    "description": "2.75 inch rockets (M151/282)",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 105
+  },
+  {
+    "id": "RED-M151-229-FW-UG",
+    "weapon": "M151/229 unguided",
+    "description": "2.75 inch rockets unguided",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 270
+  },
+  {
+    "id": "RED-MK24-FW",
+    "weapon": "Mk-24 unguided",
+    "description": "5 inch Zuni rocket",
+    "table": "Table 99",
+    "category": "FW",
+    "dangerCloseMeters": 250
+  },
+  {
+    "id": "RED-FW-GUN-20mm",
+    "weapon": "FW gun",
+    "description": "20 mm",
+    "table": "Table 99",
+    "category": "GUN_FW",
+    "dangerCloseMeters": 100,
+    "notes": "Gun ricochet fan must be considered"
+  },
+  {
+    "id": "RED-FW-GUN-25-30mm",
+    "weapon": "FW gun",
+    "description": "25 mm or 30 mm",
+    "table": "Table 99",
+    "category": "GUN_FW",
+    "dangerCloseMeters": 100
+  },
+  {
+    "id": "RED-AC130-25mm",
+    "weapon": "AC-130",
+    "description": "25 mm",
+    "table": "Table 99",
+    "category": "GUN_AC130",
+    "dangerCloseMeters": 105
+  },
+  {
+    "id": "RED-AC130-40mm",
+    "weapon": "AC-130",
+    "description": "40 mm",
+    "table": "Table 99",
+    "category": "GUN_AC130",
+    "dangerCloseMeters": 90
+  },
+  {
+    "id": "RED-AC130-105mm",
+    "weapon": "AC-130",
+    "description": "105 mm",
+    "table": "Table 99",
+    "category": "GUN_AC130",
+    "dangerCloseMeters": 155,
+    "fuzeType": "contact",
+    "notes": "Airburst: 195m"
+  },
+  {
+    "id": "RED-AC130W-30mm",
+    "weapon": "AC-130W",
+    "description": "30 mm",
+    "table": "Table 99",
+    "category": "GUN_AC130",
+    "dangerCloseMeters": 100
+  },
+  {
+    "id": "RED-AH1-20mm-300",
+    "weapon": "AH-1 / 20mm (M56)",
+    "description": "20mm at 300m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "300",
+    "dangerCloseMeters": 45
+  },
+  {
+    "id": "RED-AH1-20mm-800",
+    "weapon": "AH-1 / 20mm (M56)",
+    "description": "20mm at 800m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "800",
+    "dangerCloseMeters": 95
+  },
+  {
+    "id": "RED-AH1-20mm-1500",
+    "weapon": "AH-1 / 20mm (M56)",
+    "description": "20mm at 1500m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "1500",
+    "dangerCloseMeters": 155
+  },
+  {
+    "id": "RED-AH64-30mm-500",
+    "weapon": "AH-64 / 30mm (M789)",
+    "description": "30mm at 500m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "500",
+    "dangerCloseMeters": 55
+  },
+  {
+    "id": "RED-AH64-30mm-1000",
+    "weapon": "AH-64 / 30mm (M789)",
+    "description": "30mm at 1000m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "1000",
+    "dangerCloseMeters": 70
+  },
+  {
+    "id": "RED-AH64-30mm-1500",
+    "weapon": "AH-64 / 30mm (M789)",
+    "description": "30mm at 1500m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "1500",
+    "dangerCloseMeters": 100
+  },
+  {
+    "id": "RED-275-HE-300",
+    "weapon": "2.75 inch HE (M151/229)",
+    "description": "HE rockets at 300m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "300",
+    "dangerCloseMeters": 110
+  },
+  {
+    "id": "RED-275-HE-800",
+    "weapon": "2.75 inch HE (M151/229)",
+    "description": "HE rockets at 800m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "800",
+    "dangerCloseMeters": 135
+  },
+  {
+    "id": "RED-275-HE-1500",
+    "weapon": "2.75 inch HE (M151/229)",
+    "description": "HE rockets at 1500m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "1500",
+    "dangerCloseMeters": 170
+  },
+  {
+    "id": "RED-275-FLECH",
+    "weapon": "2.75 inch flechette (M255)",
+    "description": "Flechette at 1000m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "1000",
+    "dangerCloseMeters": 235
+  },
+  {
+    "id": "RED-5IN-HE-1000",
+    "weapon": "5 inch HE (Mk-24)",
+    "description": "5 inch HE at 1000m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "1000",
+    "dangerCloseMeters": 160
+  },
+  {
+    "id": "RED-5IN-HE-1500",
+    "weapon": "5 inch HE (Mk-24)",
+    "description": "5 inch HE at 1500m",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "1500",
+    "dangerCloseMeters": 175
+  },
+  {
+    "id": "RED-AGR1920",
+    "weapon": "AGR-19/20",
+    "description": "Guided 2.75 inch rockets",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "All",
+    "dangerCloseMeters": 105
+  },
+  {
+    "id": "RED-AGM114-RW",
+    "weapon": "AGM-114 FA/K/L/M/N(4/6)/P(2A)",
+    "description": "Hellfire (RW)",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "All",
+    "dangerCloseMeters": 115
+  },
+  {
+    "id": "RED-AGM114R-RW",
+    "weapon": "AGM-114R",
+    "description": "Hellfire R (RW)",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "All",
+    "dangerCloseMeters": 130
+  },
+  {
+    "id": "RED-AGM114R2-RW",
+    "weapon": "AGM-114R2",
+    "description": "Hellfire R2 (RW)",
+    "table": "Table 100",
+    "category": "RW",
+    "firingRange": "All",
+    "dangerCloseMeters": 145
+  }
+]
