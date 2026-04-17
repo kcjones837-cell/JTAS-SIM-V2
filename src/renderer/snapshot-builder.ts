@@ -1,20 +1,21 @@
 // ═══════════════════════════════════════════════════════════════
-// JTAC Simulator — Debrief Builder
-// Assembles the debrief report from two sources:
+// JTAC Simulator — Session Snapshot Builder
+// Assembles the post-session snapshot from two sources:
 //   1. Event log (transcript + step visits) — from the renderer event bus
-//   2. Debrief data (stepResults + violations) — from main process (DB-backed)
+//   2. Snapshot data (stepResults + violations) — from main process (DB-backed)
+// The snapshot is the artifact a human instructor uses to debrief the session.
 // ═══════════════════════════════════════════════════════════════
 
 import type { SimEvent } from '../shared/event-bus';
 import type { CASStep, DoctrineViolation, StepResult, StepResults } from '../shared/types';
-import type { DebriefData } from '../shared/ipc';
+import type { SnapshotData } from '../shared/ipc';
 import { CAS_STEP_ORDER, STEP_LABELS } from '../shared/stores';
 import { computeScore } from '../engine/scoring';
 import type { CASStepId, StepResults as EngineStepResults } from '../engine/types';
 
 export type Grade = 'GO' | 'NO-GO' | 'INCOMPLETE';
 
-export interface DebriefReport {
+export interface SessionSnapshot {
   grade: Grade;
   score: number;
   stepsVisited: CASStep[];
@@ -46,7 +47,7 @@ const REQUIRED_STEPS: CASStep[] = [
 
 const PASSING_THRESHOLD = 70;
 
-export function buildDebrief(events: SimEvent[], data: DebriefData): DebriefReport {
+export function buildSessionSnapshot(events: SimEvent[], data: SnapshotData): SessionSnapshot {
   const jtacTransmissions = events.filter(e => e.type === 'comms:jtac_transmitted').length;
   const pilotTransmissions = events.filter(e => e.type === 'comms:pilot_responded').length;
   const totalTransmissions = jtacTransmissions + pilotTransmissions;
@@ -91,7 +92,7 @@ function determineGrade(score: number, hardViolationCount: number, totalTx: numb
  * StepResults from main process already reflect visits from the comms flow.
  * The event log may contain additional visits (e.g. manual step selection
  * events) that never produced a transmission. Merge those in here so the
- * tracker UI and debrief stay in sync with the session recorder.
+ * tracker UI and snapshot stay in sync with the session recorder.
  */
 function mergeVisitedFromEvents(base: StepResults, events: SimEvent[]): StepResults {
   const merged: StepResults = { ...base };

@@ -14,7 +14,7 @@ import {
   type ScenarioSummary,
   type BrevityCode,
   type DoctrineRule,
-  type DebriefData,
+  type SnapshotData,
 } from '../shared/ipc';
 import type { CASStep, DoctrineViolation } from '../shared/types';
 
@@ -85,8 +85,8 @@ contextBridge.exposeInMainWorld('api', {
   getSessionViolations: (sessionId: string): Promise<DoctrineViolation[]> =>
     ipcRenderer.invoke(IPC_CHANNELS.DB_GET_SESSION_VIOLATIONS, sessionId),
 
-  getDebriefData: (sessionId: string): Promise<DebriefData | null> =>
-    ipcRenderer.invoke(IPC_CHANNELS.SESSION_GET_DEBRIEF_DATA, sessionId),
+  getSnapshotData: (sessionId: string): Promise<SnapshotData | null> =>
+    ipcRenderer.invoke(IPC_CHANNELS.SESSION_GET_SNAPSHOT_DATA, sessionId),
 });
 
 // JTACSimAPI interface lives in shared/ipc.ts — single source of truth

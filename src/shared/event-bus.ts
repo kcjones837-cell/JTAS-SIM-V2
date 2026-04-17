@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════
 // JTAC Simulator — Event Bus
 // Cross-cutting event system that all components emit to.
-// Session recorder, doctrine engine, and debrief all subscribe.
+// Session recorder, doctrine engine, and snapshot all subscribe.
 // Designed as foundation layer — built first, used by everything.
 // ═══════════════════════════════════════════════════════════════
 

@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════
 // JTAC Simulator — Session Recorder Hook
 // Records all session events to the global event bus so the
-// debrief screen can replay and analyze the training session.
+// snapshot screen can replay and analyze the training session.
 // ═══════════════════════════════════════════════════════════════
 
 import { useEffect, useRef } from 'react';

@@ -33,7 +33,7 @@ export const IPC_CHANNELS = {
   // Doctrine validation
   DOCTRINE_VIOLATION: 'doctrine:violation',
   DB_GET_SESSION_VIOLATIONS: 'db:get-session-violations',
-  SESSION_GET_DEBRIEF_DATA: 'session:get-debrief-data',
+  SESSION_GET_SNAPSHOT_DATA: 'session:get-snapshot-data',
 } as const;
 
 // ── API Payload Types ──
@@ -104,7 +104,7 @@ export interface ViolationInput {
   timestamp?: string;
 }
 
-export interface DebriefData {
+export interface SnapshotData {
   stepResults: StepResults;
   violations: DoctrineViolation[];
 }
@@ -166,5 +166,5 @@ export interface JTACSimAPI {
   logViolation: (violation: ViolationInput) => Promise<string>;
   onDoctrineViolation: (callback: (violation: ViolationInput) => void) => () => void;
   getSessionViolations: (sessionId: string) => Promise<DoctrineViolation[]>;
-  getDebriefData: (sessionId: string) => Promise<DebriefData | null>;
+  getSnapshotData: (sessionId: string) => Promise<SnapshotData | null>;
 }

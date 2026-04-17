@@ -280,7 +280,7 @@ export interface StepScore {
  * `visited`  — the step occurred during the session (keyword detected).
  * `correct`  — the step met doctrinal requirements when it ran.
  * `violations` — IDs of doctrine rules broken during this step.
- * `notes` — human-readable notes for the debrief.
+ * `notes` — human-readable notes for the snapshot.
  */
 export interface StepResult {
   visited: boolean;

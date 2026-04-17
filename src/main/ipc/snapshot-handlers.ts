@@ -1,10 +1,10 @@
 // ═══════════════════════════════════════════════════════════════
-// Debrief Handlers — serves step results + violations to renderer
+// Snapshot Handlers — serves step results + violations to renderer
 // ═══════════════════════════════════════════════════════════════
 
 import { ipcMain } from 'electron';
 import { IPC_CHANNELS } from '../../shared/ipc';
-import type { DebriefData } from '../../shared/ipc';
+import type { SnapshotData } from '../../shared/ipc';
 import type { DoctrineViolation } from '../../shared/types';
 import type { StepResults } from '../../engine/types';
 import { createEmptyStepResults } from '../../engine/types';
@@ -66,18 +66,18 @@ function resolveStepResults(sessionId: string): StepResults {
   return fetchStepResultsFromDb(sessionId) ?? createEmptyStepResults();
 }
 
-function handleGetDebriefData(sessionId: string): DebriefData {
+function handleGetSnapshotData(sessionId: string): SnapshotData {
   return {
     stepResults: resolveStepResults(sessionId),
     violations: fetchViolations(sessionId),
   };
 }
 
-export function registerDebriefHandlers(): void {
+export function registerSnapshotHandlers(): void {
   ipcMain.handle(IPC_CHANNELS.DB_GET_SESSION_VIOLATIONS, (_event, sessionId: string) =>
     fetchViolations(sessionId),
   );
-  ipcMain.handle(IPC_CHANNELS.SESSION_GET_DEBRIEF_DATA, (_event, sessionId: string) =>
-    handleGetDebriefData(sessionId),
+  ipcMain.handle(IPC_CHANNELS.SESSION_GET_SNAPSHOT_DATA, (_event, sessionId: string) =>
+    handleGetSnapshotData(sessionId),
   );
 }
