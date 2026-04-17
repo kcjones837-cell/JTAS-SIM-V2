@@ -22,9 +22,7 @@
       "callsign": "RAIDER 6",
       "type": "Infantry Platoon",
       "position": {
-        "mgrs": "11SNA1520038400",
-        "lat": 35.2625,
-        "lon": -116.6780
+        "mgrs": "11SNA1520038400"
       },
       "marking": "VS-17 panel",
       "status": "Established in defensive position, requesting CAS"
@@ -37,9 +35,7 @@
       "type": "Technical with DShK",
       "description": "Single technical with DShK mounted, stationary in the open",
       "position": {
-        "mgrs": "11SNA1560039200",
-        "lat": 35.2697,
-        "lon": -116.6735
+        "mgrs": "11SNA1560039200"
       },
       "elevation_ft": 2340,
       "size": "Single vehicle",
@@ -55,9 +51,7 @@
       "platform": "FA-18E",
       "numAircraft": 1,
       "position": {
-        "mgrs": "11SNA1200042000",
-        "lat": 35.2950,
-        "lon": -116.7150
+        "mgrs": "11SNA1200042000"
       },
       "altitude_ft": 20000,
       "heading_deg": 180,

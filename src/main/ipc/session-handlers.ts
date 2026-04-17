@@ -8,19 +8,20 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { IPC_CHANNELS } from '../../shared/ipc';
 import type { SessionStartResult } from '../../shared/ipc';
-import type { AircraftEntity, CASStep, Engagement, Scenario } from '../../shared/types';
+import type { AircraftEntity, Scenario } from '../../shared/types';
+import type { CASStepId } from '../../engine/types';
+import { createEmptyStepResults, createEmptyDoctrineState } from '../../engine/types';
+import { evaluateSession } from '../../engine/doctrine-evaluator';
 import { CloudLLMProvider, LocalLLMProvider } from '../ai/llm-provider';
-import { PilotEngine } from '../ai/pilot-engine';
+import { PilotAi } from '../ai/pilot-ai';
 import { hydrateScenarioPositions, buildScenarioContext } from '../scenario/context-builder';
-import { DoctrineEvaluator } from '../engines/doctrine-evaluator';
 import { getDatabase } from '../db/database';
 import { AppConfig } from '../config';
-import {
-  getActiveSession, setActiveSession, clearActiveSession,
-  createEmptyStepResults, createEmptyDoctrineState,
-} from './session-state';
-import type { ActiveSession } from './session-state';
-import type { ViolationHit } from '../engines/doctrine-evaluator';
+import { getActiveSession, setActiveSession, clearActiveSession } from '../handlers/session-state';
+import { SessionDao } from '../data/session-dao';
+import { TransmissionDao } from '../data/transmission-dao';
+import { ViolationDao } from '../data/violation-dao';
+import { DoctrineDao } from '../data/doctrine-dao';
 
 const DEFAULT_JTAC_CALLSIGN = 'JTAC 01';
 
@@ -65,43 +66,52 @@ function handleStartScenario(config: AppConfig, scenarioFile: string): SessionSt
   const sessionId = `session_${Date.now()}`;
 
   insertScenarioIfMissing(scenario);
-  createDbSession(sessionId, scenario.id);
+
+  const db = getDatabase();
+  if (!db) throw new Error('Database not initialized');
+
+  const sessionDao = new SessionDao(db);
+  const transmissionDao = new TransmissionDao(db);
+  const violationDao = new ViolationDao(db);
+  const doctrineDao = new DoctrineDao(db);
+
+  sessionDao.createSession(sessionId, scenario.id, 'Trainee');
+  const rules = doctrineDao.getRules();
+  console.log(`  [DOCTRINE] Loaded ${rules.length} rules (${rules.filter(r => r.id?.startsWith('HR')).length} hard, ${rules.filter(r => r.id?.startsWith('SR')).length} soft).`);
 
   const scenarioContext = buildScenarioContext(scenario);
 
-  const engagementId = `eng_${Date.now()}`;
-  const engagement: Engagement = {
-    id: engagementId,
-    engagementNumber: 1,
-    type: 'cas_9line',
-    completedSteps: [],
-    activeStep: 'routing_in',
-    result: 'pending',
-  };
-
-  const evaluator = new DoctrineEvaluator();
-  evaluator.load();
-
   setActiveSession({
     sessionId, scenarioId: scenario.id, scenario, aircraft, jtacCallsign,
-    currentStep: 'routing_in', engagement,
-    pilotEngine: new PilotEngine({ provider: createLlmProvider(config) }),
-    conversationHistory: [], scenarioContext,
+    currentStep: 'routing_in',
+    engagement: { id: `eng_${Date.now()}`, completedSteps: new Set(), activeStep: 'routing_in' },
+    pilotAi: new PilotAi({ provider: createLlmProvider(config) }),
+    conversationHistory: [],
+    scenarioContext,
     stepResults: createEmptyStepResults(),
     doctrineState: createEmptyDoctrineState(),
-    doctrineEvaluator: evaluator,
+    rules,
+    transmissionDao,
+    violationDao,
   });
 
   console.log(`  Session started: ${sessionId} | ${scenario.name} | ${aircraft.callsign} | JTAC: ${jtacCallsign}`);
-  return { sessionId, scenario, aircraft, jtacCallsign, currentStep: 'routing_in', engagementId, completedSteps: [] };
+  return { sessionId, scenario, aircraft, jtacCallsign, currentStep: 'routing_in', engagementId: `eng_${Date.now()}`, completedSteps: [] };
 }
 
-function createDbSession(sessionId: string, scenarioId: string): void {
-  const db = getDatabase();
-  if (!db) return;
-  db.prepare(
-    "INSERT INTO sessions (id, scenario_id, trainee_name, status, current_step) VALUES (?, ?, ?, 'active', 'routing_in')"
-  ).run(sessionId, scenarioId, 'Trainee');
+function finalizeSession(sessionId: string): string | null {
+  const session = getActiveSession();
+  if (!session || session.sessionId !== sessionId) return null;
+  const transcript = session.conversationHistory.map(m => m.content).join('\n');
+  const postHits = evaluateSession(session.rules, session.doctrineState, transcript);
+  session.violationDao.logAll(session.sessionId, null, postHits);
+  for (const hit of postHits) {
+    const sr = session.stepResults[hit.casStep];
+    if (!sr.violations.includes(hit.ruleId)) sr.violations.push(hit.ruleId);
+    sr.correct = false;
+    sr.notes.push(hit.description);
+  }
+  return JSON.stringify({ stepResults: session.stepResults });
 }
 
 export function registerSessionHandlers(config: AppConfig): void {
@@ -115,10 +125,10 @@ export function registerSessionHandlers(config: AppConfig): void {
     return { sessionId: s.sessionId, scenarioId: s.scenarioId, aircraft: s.aircraft, jtacCallsign: s.jtacCallsign, currentStep: s.currentStep };
   });
 
-  ipcMain.handle(IPC_CHANNELS.SESSION_SET_STEP, (_event, step: CASStep) => {
+  ipcMain.handle(IPC_CHANNELS.SESSION_SET_STEP, (_event, step: string) => {
     const s = getActiveSession();
     if (!s) return;
-    s.currentStep = step;
+    s.currentStep = step as CASStepId;
     const db = getDatabase();
     if (db) db.prepare('UPDATE sessions SET current_step = ? WHERE id = ?').run(step, s.sessionId);
   });
@@ -127,8 +137,7 @@ export function registerSessionHandlers(config: AppConfig): void {
     const db = getDatabase();
     if (!db) throw new Error('Database not initialized');
     const sessionId = `session_${Date.now()}`;
-    db.prepare("INSERT INTO sessions (id, scenario_id, trainee_name, status, current_step) VALUES (?, ?, ?, 'active', 'request')")
-      .run(sessionId, scenarioId, traineeName || 'Unknown');
+    new SessionDao(db).createSession(sessionId, scenarioId, traineeName);
     return sessionId;
   });
 
@@ -136,45 +145,7 @@ export function registerSessionHandlers(config: AppConfig): void {
     const db = getDatabase();
     if (!db) return;
     const payload = finalizeSession(sessionId) ?? scoreData ?? null;
-    db.prepare("UPDATE sessions SET status = 'complete', end_time = datetime('now'), score_data = ? WHERE id = ?")
-      .run(payload, sessionId);
+    new SessionDao(db).endSession(sessionId, payload ?? undefined);
     if (getActiveSession()?.sessionId === sessionId) clearActiveSession();
   });
-}
-
-/**
- * Run post-session doctrine evaluation and return a JSON payload that
- * captures final step results. Returns null when the session being
- * ended is not the currently-active one (so renderer-supplied scoreData wins).
- */
-function finalizeSession(sessionId: string): string | null {
-  const session = getActiveSession();
-  if (!session || session.sessionId !== sessionId) return null;
-  const transcript = buildTranscript(session);
-  const postHits = session.doctrineEvaluator.evaluateSession(session, transcript);
-  for (const hit of postHits) {
-    persistPostSessionViolation(session, hit);
-  }
-  return JSON.stringify({ stepResults: session.stepResults });
-}
-
-function buildTranscript(session: ActiveSession): string {
-  return session.conversationHistory.map(m => m.content).join('\n');
-}
-
-function persistPostSessionViolation(session: ActiveSession, hit: ViolationHit): void {
-  const db = getDatabase();
-  if (!db) return;
-  const id = `viol_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
-  db.prepare(`
-    INSERT INTO doctrine_violations (id, session_id, transmission_id, rule_id, rule_name,
-      severity, description, doctrine_reference, cas_step, timestamp)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(id, session.sessionId, null, hit.ruleId, hit.ruleName, hit.severity,
-    hit.description, hit.reference || null, hit.casStep, new Date().toISOString());
-  // Reflect in stepResults too.
-  const result = session.stepResults[hit.casStep];
-  if (!result.violations.includes(hit.ruleId)) result.violations.push(hit.ruleId);
-  result.correct = false;
-  if (!result.notes.includes(hit.description)) result.notes.push(hit.description);
 }

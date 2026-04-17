@@ -9,6 +9,8 @@ import type { SimEvent } from '../shared/event-bus';
 import type { CASStep, DoctrineViolation, StepResult, StepResults } from '../shared/types';
 import type { DebriefData } from '../shared/ipc';
 import { CAS_STEP_ORDER, STEP_LABELS } from '../shared/stores';
+import { computeScore } from '../engine/scoring';
+import type { CASStepId, StepResults as EngineStepResults } from '../engine/types';
 
 export type Grade = 'GO' | 'NO-GO' | 'INCOMPLETE';
 
@@ -42,10 +44,6 @@ const REQUIRED_STEPS: CASStep[] = [
   'checkin', 'situation', 'gameplan', 'nineline', 'remarks', 'readback', 'correlate', 'attack', 'bda',
 ];
 
-const HARD_VIOLATION_PENALTY = 15;
-const SOFT_VIOLATION_PENALTY = 3;
-const COMPLETION_WEIGHT = 30;
-const CORRECTNESS_WEIGHT = 70;
 const PASSING_THRESHOLD = 70;
 
 export function buildDebrief(events: SimEvent[], data: DebriefData): DebriefReport {
@@ -61,7 +59,12 @@ export function buildDebrief(events: SimEvent[], data: DebriefData): DebriefRepo
   const hardViolations = data.violations.filter(v => v.severity === 'hard');
   const softViolations = data.violations.filter(v => v.severity === 'soft');
 
-  const score = computeScore(stepResults, hardViolations.length, softViolations.length);
+  const engineScore = computeScore({
+    stepResults: stepResults as unknown as EngineStepResults,
+    hardViolationCount: hardViolations.length,
+    softViolationCount: softViolations.length,
+  });
+  const score = engineScore.score;
   const grade = determineGrade(score, hardViolations.length, totalTransmissions);
   const stepNotes = buildStepNotes(stepResults);
   const sustains = buildSustains(stepsCorrect, totalTransmissions);
@@ -75,27 +78,6 @@ export function buildDebrief(events: SimEvent[], data: DebriefData): DebriefRepo
 }
 
 // ── Scoring ──
-
-/**
- * New scoring formula (Phase 1 / P1-T7):
- *   completionScore  = (visitedSteps / 12) * 30
- *   correctnessScore = (correctSteps / visitedSteps) * 70   (0 when no visits)
- *   penalties        = hard * -15 + soft * -3
- *   final            = max(0, completion + correctness + penalties)
- *
- * Rationale: a trainee who skips half the steps can only earn 15 of 30
- * on completion. Correctness is measured against what they attempted —
- * doing 6 of 12 steps perfectly cannot carry the whole grade.
- */
-function computeScore(results: StepResults, hardCount: number, softCount: number): number {
-  const totalSteps = CAS_STEP_ORDER.length;
-  const visited = CAS_STEP_ORDER.filter(s => results[s].visited).length;
-  const correct = CAS_STEP_ORDER.filter(s => results[s].visited && results[s].correct).length;
-  const completionScore = (visited / totalSteps) * COMPLETION_WEIGHT;
-  const correctnessScore = visited === 0 ? 0 : (correct / visited) * CORRECTNESS_WEIGHT;
-  const penalties = hardCount * HARD_VIOLATION_PENALTY + softCount * SOFT_VIOLATION_PENALTY;
-  return Math.max(0, Math.round(completionScore + correctnessScore - penalties));
-}
 
 function determineGrade(score: number, hardViolationCount: number, totalTx: number): Grade {
   if (totalTx === 0) return 'INCOMPLETE';

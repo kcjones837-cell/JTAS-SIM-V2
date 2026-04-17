@@ -21,6 +21,6 @@
       "@shared/*": ["src/shared/*"]
     }
   },
-  "include": ["src/renderer/**/*", "src/shared/**/*"],
+  "include": ["src/renderer/**/*", "src/shared/**/*", "src/engine/**/*"],
   "exclude": ["node_modules", "dist"]
 }

@@ -1,13 +1,11 @@
 // ═══════════════════════════════════════════════════════════════
-// JTAC Simulator — CAS Step Prompt & Detection Data
-// System prompts for each of the 12 canonical CAS execution steps.
+// Step Prompts — LLM prompt text for each CAS step
+// These are AI-layer concerns (prompt engineering), not engine logic.
 // ═══════════════════════════════════════════════════════════════
 
-import type { CASStep } from '../../shared/types';
+import type { CASStepId } from '../../engine/types';
 
-// ── Step-Specific System Prompts ──
-
-export const STEP_PROMPTS: Record<CASStep, string> = {
+export const STEP_PROMPTS: Record<CASStepId, string> = {
   routing_in: `You are on ingress to the CAS area or holding off-station.
 - If this is a RADIO CHECK (e.g. "radio check", "comms check", "how do you read"):
   Respond ONLY with signal strength: "[JTAC callsign], [your callsign], Lima Charlie" or "loud and clear."
@@ -30,6 +28,16 @@ export const STEP_PROMPTS: Record<CASStep, string> = {
   4. Ordnance (weapons with codes, include gun if available)
   That is ALL. No mission number, no playtime, no sensors, no abort code, no capabilities.
   Example: "[JTAC callsign], HAWG 01, single FA-18E, overhead, 2 GBU-12 code 1688, 2 GBU-38, full gun."
+
+  CORRECT EXPEDITED CHECK-IN EXAMPLES:
+  "[JTAC], HAWG 01, single FA-18E, overhead, 2 GBU-12 code 1688, 2 GBU-38, full gun."
+  "[JTAC], VIPER 11, 2-ship F-16C, 15 miles south, 4 Mk-82, 2 AGM-65E, full gun."
+  "[JTAC], BONE 21, single B-1B, 30 miles west flight level 250, 12 GBU-38, 12 GBU-31."
+
+  WRONG — TOO MUCH INFORMATION:
+  "[JTAC], HAWG 01, mission number Alpha-Charlie-1, FA-18E, single ship, position 20 miles south, flight level 200, playtime 85 minutes, ordnance 2 GBU-12, sensors ATFLIR, abort code Tango."
+
+  The WRONG example includes mission number, playtime, sensors, and abort code. During TIC the JTAC does not need any of that. ONLY give callsign, number/type, position, and ordnance.
 
 - STANDARD CHECK-IN REQUEST (keywords: "check in", "send check-in", "check in when ready", "send your check-in"):
   Deliver your CAS check-in using the MNPOPCA format:
@@ -157,130 +165,4 @@ Do NOT say "ready to execute" or "standing by for effects" — report what you o
   bda: `Report formal BDA using SALTR format (Size, Activity, Location, Time, Remarks). Report observed effects on target and remaining ordnance state.`,
 
   routing_out: `Follow egress instructions. Report fuel and ordnance state. If playtime remains, report available for re-tasking. If WINCHESTER or BINGO, request RTB. Report passing checkpoints on egress route.`,
-};
-
-// ── Step Detection Patterns ──
-
-export interface StepDetection {
-  jtacPatterns: RegExp[];
-  pilotPatterns: RegExp[];
-}
-
-export const STEP_DETECTION: Record<CASStep, StepDetection> = {
-  routing_in: {
-    jtacPatterns: [
-      /\bpush\s+to\b/i, /\bproceed\s+to\b/i, /\bproceed\s+\w/i,
-      /\bhold\s+at\b/i, /\bmaintain\b/i, /\bangels\s+\d/i,
-      /\bblock\s+\d/i, /\bflight\s+level\s+\d/i,
-      /\brouting\b/i, /\bingress\b/i,
-    ],
-    pilotPatterns: [/\bestablished\b/i, /\bWILCO\b/i],
-  },
-  checkin: {
-    jtacPatterns: [/\bcheck\s*in\b/i, /\bsend\s+(your\s+)?check/i, /\bTIC\b/, /\btroops\s+in\s+contact\b/i, /\bexpedited\s+check/i],
-    pilotPatterns: [
-      /\bmission\s+(number|#)/i, /\bas\s+fragged\b/i,
-      /\bplaytime\b/i, /\babort\s+code\b/i,
-      /\bMNPOPCA\b/i, /\d+\s*(?:by|x)\s*[Ff]\/?A?-?\d/i,
-      /\bGBU-?\d+\b/i, /\bAGM-?\d+\b/i,
-    ],
-  },
-  situation: {
-    jtacPatterns: [
-      /\bsituation\b/i, /\bsit\s*up\b/i, /\bsitrep\b/i,
-      /\bfriendl(y|ies)\b/i, /\benemy\s+sit/i,
-      /\bclearance\s+authority\b/i, /\bthreat[s]?\b/i,
-      /\bcommander[''']?s\s+intent\b/i, /\bFAAT\b/i,
-    ],
-    pilotPatterns: [/\bready\s+for\s+game\s*plan\b/i, /\bcopy\s+(threat|friendly|sit)/i],
-  },
-  gameplan: {
-    jtacPatterns: [
-      /\bgame\s*plan\b/i,
-      /\btype\s*[123]\b/i, /\bt[123]\b/i,
-      /\bbomb\s+on\s+(target|coord)\b/i,
-      /\bBOT\b/, /\bBOC\b/,
-      /\bmethod\s+of\s+attack\b/i,
-    ],
-    pilotPatterns: [/\bready\s+(for|to\s+copy)\s+(9.?line|nine.?line)\b/i],
-  },
-  nineline: {
-    jtacPatterns: [
-      /\bline\s*[1-9]\b/i, /\blines?\s+[1-9](?:\s+(through|thru|to)\s+[1-9])?/i,
-      /\b9.?line\b/i, /\bnine.?line\b/i,
-      /\belev(ation)?\s+\d/i,
-      /\b\d{2}[A-Z]{3}\s*\d{3,5}\s*\d{3,5}/i,  // MGRS pattern
-      /\btarget\s+(elevation|description|location)\b/i,
-    ],
-    pilotPatterns: [/\bcopy\s+9.?line\b/i, /\bgood\s+copy\b/i, /\bready\s+to\s+copy\b/i],
-  },
-  remarks: {
-    jtacPatterns: [
-      /\bremarks?\b/i, /\brestrictions?\b/i,
-      /\bdanger\s+close\b/i, /\bFAH\b/i, /\bfinal\s+attack\s+heading\b/i,
-      /\bTOT\b/i, /\btime\s+on\s+target\b/i, /\bTTT\b/i,
-      /\blaser\s+code\s+\d/i, /\bACA\b/, /\bPLA\b/,
-    ],
-    pilotPatterns: [],
-  },
-  readback: {
-    jtacPatterns: [
-      /\bread\s*back\b/i, /\bsend\s+readback/i,
-      /\bgood\s+readback/i, /\breadbacks?\s+correct\b/i,
-    ],
-    pilotPatterns: [
-      /\breadback\b/i,
-      /\bline\s*4\b/i, /\bline\s*6\b/i,
-      /\belev(ation)?\s*\d/i,
-      /\b\d{2}[A-Za-z]{3}\s*\d{3,5}/i,  // MGRS readback
-      /\bcopy\s+all\s*(?:FAH|final\s+attack\s+heading)/i,
-      /\bcopy\s+(?:FAH|final\s+attack\s+heading)/i,
-      /\bcopy\s+TOT\b/i, /\bcopy\s+immediate\s+TOT\b/i,
-      /\bcopy\s+(?:TTT|time\s+to\s+target)\b/i,
-      /\bfrom\s+my\s+sensor\b/i,
-      /\bdanger\s+close\b/i,
-      /\blaser\s+code\s+\d{4}/i,
-      /\bLTL\b/i, /\blaser\s+to\s+target/i,
-      /\brestricted\s+heading/i,
-      /\babort\b/i,
-    ],
-  },
-  correlate: {
-    jtacPatterns: [/\bcorrelat/i, /\btalk\s*on\b/i, /\bmark\b/i, /\bsparkle\b/i, /\blaser\s+on\b/i],
-    pilotPatterns: [
-      /\btally\b/i, /\bcaptured\b/i, /\bcontact\b/i,
-      /\bspot\b/i, /\bno\s+joy\b/i, /\blooking\b/i,
-    ],
-  },
-  attack: {
-    jtacPatterns: [
-      /\bcleared\s+hot\b/i, /\bcontinue\s+dry\b/i, /\babort\b/i,
-      /\bcall\s+(IP|in)\b/i, /\bpush\s+when\s+ready\b/i,
-      /\bcleared\s+to\s+engage\b/i,
-    ],
-    pilotPatterns: [
-      /\bpushing\b/i, /\bIP\s+inbound\b/i, /\bin\s+from\b/i, /\b(IN)\b/,
-      /\brifl?e\b/i, /\bguns\b/i, /\bweapon\s+away\b/i, /\b\d+\s+away\b/i,
-      /\boff\s+(north|south|east|west|target|dry|safe)\b/i,
-    ],
-  },
-  assess: {
-    jtacPatterns: [/\beffects\b/i, /\bgood\s+hits\b/i, /\bshack\b/i, /\bhit\s+assessment\b/i, /\bBHA\b/i, /\breattack\b/i],
-    pilotPatterns: [/\bsplash\b/i, /\bshack\b/i, /\bhits\b/i, /\bsecondaries\b/i, /\bimpact\b/i],
-  },
-  bda: {
-    jtacPatterns: [
-      /\bBDA\b/i, /\bbattle\s+damage\b/i, /\bSALTR\b/i,
-      /\bgood\s+effects\b/i, /\bGFC.{0,5}intent\s+met\b/i,
-      /\btarget\s+destroyed\b/i, /\btarget\s+neutralized\b/i,
-    ],
-    pilotPatterns: [
-      /\bBDA\b/i, /\bsize\b.*\bactivity\b/i,
-      /\btarget\s+destroyed\b/i, /\btarget\s+neutralized\b/i,
-    ],
-  },
-  routing_out: {
-    jtacPatterns: [/\bRTB\b/i, /\brelease(d)?\b/i, /\bcleared\s+to\s+depart\b/i, /\begress\b/i],
-    pilotPatterns: [/\bwinchester\b/i, /\bbingo\b/i, /\bRTB\b/i, /\bdeparting\b/i],
-  },
 };

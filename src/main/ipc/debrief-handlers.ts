@@ -1,15 +1,15 @@
 // ═══════════════════════════════════════════════════════════════
-// Debrief Handlers
-// Serves the renderer's debrief screen: step results + violations
-// for a finished (or active) session.
+// Debrief Handlers — serves step results + violations to renderer
 // ═══════════════════════════════════════════════════════════════
 
 import { ipcMain } from 'electron';
 import { IPC_CHANNELS } from '../../shared/ipc';
 import type { DebriefData } from '../../shared/ipc';
-import type { DoctrineViolation, StepResults } from '../../shared/types';
+import type { DoctrineViolation } from '../../shared/types';
+import type { StepResults } from '../../engine/types';
+import { createEmptyStepResults } from '../../engine/types';
 import { getDatabase } from '../db/database';
-import { getActiveSession, createEmptyStepResults } from './session-state';
+import { getActiveSession } from '../handlers/session-state';
 
 interface ViolationRow {
   id: string;

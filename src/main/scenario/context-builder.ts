@@ -8,8 +8,8 @@ import type {
   Scenario, FriendlyUnit, EnemyTarget, ActiveFSCM, GridPosition,
 } from '../../shared/types';
 import {
-  ensureLatLon, positionsDistanceMeters, bearingDegrees, bearingCardinal,
-} from '../../shared/mgrs-utils';
+  ensureLatLon, positionsDistanceMeters, bearingDegrees,
+} from '../../engine/mgrs-utils';
 
 export interface ScenarioContextFriendly {
   id: string;
@@ -17,8 +17,8 @@ export interface ScenarioContextFriendly {
   type: string;
   position: GridPosition;
   marking: string;
-  distanceToTargetM: number | null;
-  cardinalFromTarget: string | null;
+  distanceToTargetM?: number;
+  cardinalFromTarget?: string;
 }
 
 export interface ScenarioContextEnemy {
@@ -77,8 +77,8 @@ function hydrateFscm(fscm: ActiveFSCM): ActiveFSCM {
 }
 
 function toContextFriendly(f: FriendlyUnit, target?: GridPosition): ScenarioContextFriendly {
-  const dist = target ? positionsDistanceMeters(f.position, target) : null;
-  const cardinal = computeCardinalFromTarget(f.position, target);
+  const dist = target ? positionsDistanceMeters(f.position, target) ?? undefined : undefined;
+  const cardinal = computeCardinalFromTarget(f.position, target) ?? undefined;
   return {
     id: f.id,
     callsign: f.callsign,
@@ -97,7 +97,8 @@ function computeCardinalFromTarget(friendly: GridPosition, target?: GridPosition
     { lat: target.lat, lon: target.lon },
     { lat: friendly.lat, lon: friendly.lon },
   );
-  return bearingCardinal(brg);
+  const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  return dirs[Math.round(((brg % 360) + 360) % 360 / 45) % 8];
 }
 
 function toContextEnemy(e: EnemyTarget): ScenarioContextEnemy {

@@ -18,7 +18,9 @@
       "Bash(ls node_modules/mgrs/)",
       "Bash(node -e \"const m = require\\('mgrs'\\); const [lon, lat] = m.toPoint\\('11SNA1560039200'\\); console.log\\('grid 11SNA1560039200 ->', lat.toFixed\\(4\\), lon.toFixed\\(4\\)\\); console.log\\('expected ~35.2697 -116.6735'\\);\")",
       "Bash(node -e \"const m = require\\('mgrs'\\); const [lon, lat] = m.toPoint\\('18SUJ2348306643'\\); console.log\\('Washington Monument:', lat.toFixed\\(4\\), lon.toFixed\\(4\\), '\\(expect ~38.8895 -77.0353\\)'\\);\")",
-      "Bash(npm start:*)"
+      "Bash(npm start:*)",
+      "Bash(npm test:*)",
+      "Bash(powershell -Command \"Get-Process node -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue; Get-Process electron -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue\")"
     ]
   }
 }

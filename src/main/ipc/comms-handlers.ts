@@ -1,126 +1,41 @@
 // ═══════════════════════════════════════════════════════════════
 // JTAC Simulator — Communications IPC Handlers
-// JTAC-to-pilot messaging and transmission logging
+// Orchestrates: engine (step detection, doctrine eval, validation)
+//               + AI (pilot response) + data (DB logging)
 // ═══════════════════════════════════════════════════════════════
 
 import { ipcMain } from 'electron';
 import { IPC_CHANNELS } from '../../shared/ipc';
 import type { JtacSendPayload, PilotResponseResult, TransmissionInput } from '../../shared/ipc';
-import type { CASStep } from '../../shared/types';
-import { detectSteps, PilotEngine, PilotRequest } from '../ai/pilot-engine';
-import type { LLMResponse } from '../ai/llm-provider';
-import { getDatabase } from '../db/database';
-import {
-  getActiveSession, generateTxId, addCompletedSteps, markStepVisited,
-  setStepCorrect, addStepViolation, addStepNote, ActiveSession,
-} from './session-state';
-import type { ViolationHit } from '../engines/doctrine-evaluator';
-import { validateStep } from '../engines/step-validator';
+import type { CASStepId } from '../../engine/types';
+import { detectSteps } from '../../engine/step-detector';
+import { evaluateTransmission, updateDoctrineState } from '../../engine/doctrine-evaluator';
+import { validateStep } from '../../engine/step-validator';
+import { isDangerClose } from '../../engine/danger-close';
+import type { ActiveSession } from '../handlers/session-state';
+import { getActiveSession } from '../handlers/session-state';
 
 const LLM_RETRY_DELAY_MS = 2000;
 const LLM_MAX_ATTEMPTS = 2;
 const LLM_FAILURE_MESSAGE = '[SYSTEM] Pilot transmission lost. Comms degraded — please re-transmit.';
 
-function logTransmissionToDb(
-  sessionId: string, senderRole: string, senderCallsign: string,
-  receiverRole: string, receiverCallsign: string, content: string, step: CASStep,
-): string {
-  const db = getDatabase();
-  if (!db) return '';
-  const id = generateTxId();
-  db.prepare(
-    `INSERT INTO transmissions (id, session_id, timestamp, sender_role, sender_callsign,
-      receiver_role, receiver_callsign, radio_net, content, cas_step)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).run(id, sessionId, new Date().toISOString(),
-    senderRole, senderCallsign, receiverRole, receiverCallsign, 'tad', content, step);
-  return id;
-}
-
-function persistViolation(sessionId: string, transmissionId: string, hit: ViolationHit): void {
-  const db = getDatabase();
-  if (!db) return;
-  const id = `viol_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`;
-  db.prepare(`
-    INSERT INTO doctrine_violations (id, session_id, transmission_id, rule_id, rule_name,
-      severity, description, doctrine_reference, cas_step, timestamp)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `).run(id, sessionId, transmissionId || null, hit.ruleId, hit.ruleName,
-    hit.severity, hit.description, hit.reference || null, hit.casStep,
-    new Date().toISOString());
-}
-
-interface DetectionResult {
-  activeStep: CASStep;
-  matchedSteps: CASStep[];
-  completedSteps: CASStep[];
-}
-
-function processStepDetection(session: ActiveSession, jtacContent: string, pilotContent: string): DetectionResult {
-  const result = detectSteps(jtacContent, pilotContent, session.currentStep);
-  addCompletedSteps(session, result.matchedSteps);
-  for (const step of result.matchedSteps) markStepVisited(session, step);
-  if (result.activeStep) {
-    session.currentStep = result.activeStep;
-    session.engagement.activeStep = result.activeStep;
-    const db = getDatabase();
-    if (db) db.prepare('UPDATE sessions SET current_step = ? WHERE id = ?').run(result.activeStep, session.sessionId);
-  }
-  if (result.matchedSteps.length > 0) {
-    console.log(`  [STEP] Matched: ${result.matchedSteps.join(',')} | Active: ${result.activeStep ?? session.currentStep}`);
-  }
-  return {
-    activeStep: result.activeStep ?? session.currentStep,
-    matchedSteps: result.matchedSteps,
-    completedSteps: [...session.engagement.completedSteps],
-  };
-}
-
-/**
- * Evaluate doctrine rules + step correctness for this exchange.
- * Persists violations and updates stepResults on the session.
- */
-function evaluateExchange(
-  session: ActiveSession, jtacMsg: string, pilotMsg: string,
-  matchedSteps: CASStep[], pilotTxId: string,
-): void {
-  const hits = session.doctrineEvaluator.evaluate(jtacMsg, pilotMsg, session);
-  for (const hit of hits) {
-    persistViolation(session.sessionId, pilotTxId, hit);
-    addStepViolation(session, hit.casStep, hit.ruleId);
-    addStepNote(session, hit.casStep, hit.description);
-    console.log(`  [DOCTRINE] ${hit.severity.toUpperCase()} ${hit.ruleId}: ${hit.description}`);
-  }
-  for (const step of matchedSteps) {
-    const validation = validateStep(step, jtacMsg, pilotMsg, session, hits);
-    if (!validation.correct) {
-      addStepNote(session, step, validation.note);
-      setStepCorrect(session, step, false);
-    } else {
-      setStepCorrect(session, step, true);
-    }
-  }
-}
-
 function delay(ms: number): Promise<void> {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-async function generateWithRetry(engine: PilotEngine, request: PilotRequest): Promise<LLMResponse> {
-  let lastError: unknown;
-  for (let attempt = 1; attempt <= LLM_MAX_ATTEMPTS; attempt++) {
+async function generateWithRetry(session: ActiveSession, jtacMessage: string): Promise<string> {
+  for (let attempt = 0; attempt < LLM_MAX_ATTEMPTS; attempt++) {
     try {
-      return await engine.generateResponse(request);
-    } catch (err: unknown) {
-      lastError = err;
-      const message = err instanceof Error ? err.message : String(err);
-      console.error(`  [COMMS] LLM attempt ${attempt}/${LLM_MAX_ATTEMPTS} failed:`, message);
-      if (attempt < LLM_MAX_ATTEMPTS) {
-        await delay(LLM_RETRY_DELAY_MS);
-      }
+      return await session.pilotAi.generate(
+        jtacMessage, session.currentStep, session.aircraft,
+        session.jtacCallsign, session.scenarioContext, session.conversationHistory
+      );
+    } catch (err) {
+      console.error(`  [LLM] Attempt ${attempt + 1} failed:`, err);
+      if (attempt < LLM_MAX_ATTEMPTS - 1) await delay(LLM_RETRY_DELAY_MS);
     }
   }
-  throw lastError;
+  return LLM_FAILURE_MESSAGE;
 }
 
 function buildFailureResponse(session: ActiveSession): PilotResponseResult {
@@ -138,55 +53,99 @@ function buildFailureResponse(session: ActiveSession): PilotResponseResult {
 async function handleJtacSend(payload: JtacSendPayload): Promise<PilotResponseResult> {
   const session = getActiveSession();
   if (!session) throw new Error('No active session');
-
   const { content, currentStep } = payload;
-  session.currentStep = currentStep;
+  session.currentStep = currentStep as CASStepId;
 
-  logTransmissionToDb(session.sessionId, 'jtac', session.jtacCallsign, 'pilot', session.aircraft.callsign, content, currentStep);
+  // 1. Log JTAC transmission
+  session.transmissionDao.log(
+    session.sessionId, 'jtac', session.jtacCallsign,
+    'pilot', session.aircraft.callsign, content, session.currentStep
+  );
 
   try {
-    const response = await generateWithRetry(session.pilotEngine, {
-      jtacMessage: content, currentStep, aircraft: session.aircraft,
-      jtacCallsign: session.jtacCallsign, conversationHistory: session.conversationHistory,
-      scenarioContext: session.scenarioContext,
-    });
+    // 2. Generate pilot response (AI layer)
+    const pilotResponse = await generateWithRetry(session, content);
 
-    session.conversationHistory.push({ role: 'user', content }, { role: 'assistant', content: response.content });
-    const detection = processStepDetection(session, content, response.content);
-    const pilotTxId = logTransmissionToDb(session.sessionId, 'pilot', session.aircraft.callsign, 'jtac', session.jtacCallsign, response.content, detection.activeStep);
-    evaluateExchange(session, content, response.content, detection.matchedSteps, pilotTxId);
+    // 3. Update conversation history
+    session.conversationHistory.push(
+      { role: 'user', content },
+      { role: 'assistant', content: pilotResponse }
+    );
+
+    // 4. Detect steps (ENGINE layer)
+    const detection = detectSteps(content, pilotResponse);
+    for (const step of detection.matchedSteps) {
+      session.stepResults[step].visited = true;
+      session.engagement.completedSteps.add(step);
+    }
+    if (detection.activeStep) {
+      session.currentStep = detection.activeStep;
+      session.engagement.activeStep = detection.activeStep;
+    }
+
+    // 5. Update doctrine state (ENGINE layer)
+    updateDoctrineState(content, pilotResponse, session.doctrineState);
+
+    // 6. Evaluate doctrine rules (ENGINE layer)
+    const target = session.scenarioContext.primaryTargetPosition;
+    const dcScenario = target ? isDangerClose(target, session.scenarioContext.friendlies) : false;
+    const violations = evaluateTransmission(
+      content, pilotResponse, session.rules, session.doctrineState, dcScenario
+    );
+
+    // 7. Validate step correctness (ENGINE layer)
+    for (const step of detection.matchedSteps) {
+      const result = validateStep(step, content, pilotResponse, session.doctrineState, violations);
+      if (!result.correct) {
+        session.stepResults[step].correct = false;
+        session.stepResults[step].notes.push(result.note);
+      } else if (session.stepResults[step].violations.length === 0) {
+        session.stepResults[step].correct = true;
+      }
+    }
+
+    // 8. Persist violations + pilot transmission (DATA layer)
+    const pilotTxId = session.transmissionDao.log(
+      session.sessionId, 'pilot', session.aircraft.callsign,
+      'jtac', session.jtacCallsign, pilotResponse, session.currentStep
+    );
+    session.violationDao.logAll(session.sessionId, pilotTxId, violations);
+
+    // 9. Record violations in step results
+    for (const v of violations) {
+      const sr = session.stepResults[v.casStep];
+      if (!sr.violations.includes(v.ruleId)) sr.violations.push(v.ruleId);
+      sr.correct = false;
+      console.log(`  [DOCTRINE] ${v.severity.toUpperCase()} ${v.ruleId}: ${v.description}`);
+    }
+
+    if (detection.matchedSteps.length > 0) {
+      console.log(`  [STEP] Matched: ${detection.matchedSteps.join(',')} | Active: ${detection.activeStep ?? session.currentStep}`);
+    }
 
     return {
-      content: response.content,
+      content: pilotResponse,
       pilotCallsign: session.aircraft.callsign,
-      tokensUsed: response.tokensUsed,
-      latency_ms: response.latency_ms,
-      activeStep: detection.activeStep,
+      tokensUsed: 0,
+      latency_ms: 0,
+      activeStep: detection.activeStep ?? session.currentStep,
       matchedSteps: detection.matchedSteps,
-      completedSteps: detection.completedSteps,
+      completedSteps: [...session.engagement.completedSteps],
     };
-  } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : String(err);
-    console.error('  [COMMS] LLM Error after all retries:', message);
+  } catch (err) {
+    console.error('  [COMMS] LLM Error after all retries:', err);
     return buildFailureResponse(session);
   }
 }
 
 function handleCommsSend(transmission: TransmissionInput): string | undefined {
-  const db = getDatabase();
-  if (!db) return undefined;
-
-  const id = generateTxId();
-  db.prepare(
-    `INSERT INTO transmissions (id, session_id, timestamp, sender_role, sender_callsign,
-      receiver_role, receiver_callsign, radio_net, content, cas_step, doctrine_flags)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
-  ).run(id, transmission.sessionId, transmission.timestamp || new Date().toISOString(),
-    transmission.senderRole, transmission.senderCallsign,
-    transmission.receiverRole || null, transmission.receiverCallsign || null,
-    transmission.radioNet || 'tad', transmission.content,
-    transmission.casStep || null, transmission.doctrineFlags || null);
-  return id;
+  const session = getActiveSession();
+  if (!session) return undefined;
+  return session.transmissionDao.log(
+    transmission.sessionId, transmission.senderRole, transmission.senderCallsign,
+    transmission.receiverRole || '', transmission.receiverCallsign || '',
+    transmission.content, transmission.casStep || ''
+  );
 }
 
 export function registerCommsHandlers(): void {

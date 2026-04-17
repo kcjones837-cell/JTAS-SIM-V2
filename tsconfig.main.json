@@ -19,6 +19,6 @@
       "@data/*": ["data/*"]
     }
   },
-  "include": ["src/main/**/*", "src/shared/**/*", "src/preload/**/*"],
+  "include": ["src/main/**/*", "src/shared/**/*", "src/preload/**/*", "src/engine/**/*"],
   "exclude": ["node_modules", "dist"]
 }
