@@ -11,11 +11,11 @@ import { StepSelector } from './components/StepSelector';
 import { TacticalMap } from './components/TacticalMap';
 import { NineLineCard } from './components/NineLineCard';
 import { useSessionState } from './hooks/useSessionState';
-import { DebriefScreen } from './components/DebriefScreen';
+import { SnapshotScreen } from './components/SnapshotScreen';
 
-type View = 'home' | 'session' | 'debrief' | 'review';
+type View = 'home' | 'session' | 'snapshot' | 'review';
 
-interface SessionSnapshot {
+interface SessionReplayState {
   session: SessionData;
   messages: CommsMessage[];
   completedSteps: CASStep[];
@@ -28,9 +28,9 @@ export default function App() {
   const [dbStatus, setDbStatus] = useState<string>('checking...');
   const [categories, setCategories] = useState<string[]>([]);
   const [sessionData, setSessionData] = useState<SessionData | null>(null);
-  const [debriefEvents, setDebriefEvents] = useState<SimEvent[]>([]);
-  const [snapshot, setSnapshot] = useState<SessionSnapshot | null>(null);
-  const snapshotRef = useRef<((s: SessionSnapshot) => void) | null>(null);
+  const [snapshotEvents, setSnapshotEvents] = useState<SimEvent[]>([]);
+  const [replayState, setReplayState] = useState<SessionReplayState | null>(null);
+  const replayStateRef = useRef<((s: SessionReplayState) => void) | null>(null);
 
   useEffect(() => {
     window.api.getCategories().then((cats: string[]) => {
@@ -51,15 +51,15 @@ export default function App() {
     }
   };
 
-  const [debriefSessionId, setDebriefSessionId] = useState<string | null>(null);
+  const [snapshotSessionId, setSnapshotSessionId] = useState<string | null>(null);
 
   const handleEndSession = async () => {
     if (sessionData) {
-      setDebriefSessionId(sessionData.sessionId);
+      setSnapshotSessionId(sessionData.sessionId);
       await window.api.endSession(sessionData.sessionId);
     }
-    setDebriefEvents(eventBus.stopRecording());
-    setView('debrief');
+    setSnapshotEvents(eventBus.stopRecording());
+    setView('snapshot');
   };
 
   const handleAbort = async () => {
@@ -67,17 +67,17 @@ export default function App() {
     eventBus.stopRecording();
     eventBus.clearEventLog();
     setSessionData(null);
-    setSnapshot(null);
-    setDebriefSessionId(null);
+    setReplayState(null);
+    setSnapshotSessionId(null);
     setView('home');
   };
 
   const handleReturnHome = () => {
-    setDebriefEvents([]);
+    setSnapshotEvents([]);
     eventBus.clearEventLog();
     setSessionData(null);
-    setSnapshot(null);
-    setDebriefSessionId(null);
+    setReplayState(null);
+    setSnapshotSessionId(null);
     setView('home');
   };
 
@@ -88,27 +88,27 @@ export default function App() {
     return (
       <SessionScreen
         session={sessionData}
+        onReplayCapture={s => { setReplayState(s); replayStateRef.current = null; }}
         onEnd={handleEndSession}
         onAbort={handleAbort}
-        onSnapshot={s => { setSnapshot(s); snapshotRef.current = null; }}
       />
     );
   }
-  if (view === 'review' && snapshot) {
+  if (view === 'review' && replayState) {
     return (
       <ReviewScreen
-        snapshot={snapshot}
-        onBackToDebrief={() => setView('debrief')}
+        replayState={replayState}
+        onBackToSnapshot={() => setView('snapshot')}
         onBackToHome={handleReturnHome}
       />
     );
   }
   return (
-    <DebriefScreen
-      events={debriefEvents}
-      sessionId={debriefSessionId}
+    <SnapshotScreen
+      events={snapshotEvents}
+      sessionId={snapshotSessionId}
       onReturn={handleReturnHome}
-      onReviewScenario={snapshot ? () => setView('review') : undefined}
+      onReviewScenario={replayState ? () => setView('review') : undefined}
     />
   );
 }
@@ -152,14 +152,14 @@ function HomeScreen({ dbStatus, categories, onStartSession }: {
 
 // ── Session Screen ──
 
-function SessionScreen({ session, onEnd, onAbort, onSnapshot }: {
+function SessionScreen({ session, onEnd, onAbort, onReplayCapture }: {
   session: SessionData; onEnd: () => void; onAbort: () => void;
-  onSnapshot: (s: SessionSnapshot) => void;
+  onReplayCapture: (s: SessionReplayState) => void;
 }) {
   const state = useSessionState(session);
-  // Snapshot state on every render so debrief review has the latest
+  // Capture replay state on every render so snapshot review has the latest
   useEffect(() => {
-    onSnapshot({
+    onReplayCapture({
       session, messages: state.messages, completedSteps: state.completedSteps,
       currentStep: state.currentStep, nineLine: state.nineLine,
     });
@@ -188,8 +188,8 @@ function SessionScreen({ session, onEnd, onAbort, onSnapshot }: {
 
 // ── Review Screen (read-only session view) ──
 
-function ReviewScreen({ snapshot, onBackToDebrief, onBackToHome }: {
-  snapshot: SessionSnapshot; onBackToDebrief: () => void; onBackToHome: () => void;
+function ReviewScreen({ replayState, onBackToSnapshot, onBackToHome }: {
+  replayState: SessionReplayState; onBackToSnapshot: () => void; onBackToHome: () => void;
 }) {
   const noop = () => {};
   return (
@@ -197,8 +197,8 @@ function ReviewScreen({ snapshot, onBackToDebrief, onBackToHome }: {
       <div className="bg-gray-800 border-b border-gray-700 px-4 py-2 flex items-center justify-between">
         <span className="text-blue-400 font-bold">SCENARIO REVIEW (READ-ONLY)</span>
         <div className="flex gap-2">
-          <button onClick={onBackToDebrief} className="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded text-sm">
-            Back to Debrief
+          <button onClick={onBackToSnapshot} className="px-3 py-1 bg-blue-600 hover:bg-blue-500 text-white rounded text-sm">
+            Back to Snapshot
           </button>
           <button onClick={onBackToHome} className="px-3 py-1 bg-gray-600 hover:bg-gray-500 text-white rounded text-sm">
             Back to Home
@@ -206,16 +206,16 @@ function ReviewScreen({ snapshot, onBackToDebrief, onBackToHome }: {
         </div>
       </div>
       <div className="flex flex-1 overflow-hidden">
-        <TacticalMap session={snapshot.session} />
+        <TacticalMap session={replayState.session} />
         <div className="w-1/2 flex flex-col">
-          <CommsPanel session={snapshot.session} messages={snapshot.messages} inputValue=""
+          <CommsPanel session={replayState.session} messages={replayState.messages} inputValue=""
             isSending={false} onInputChange={noop} onSend={noop} readOnly />
           <div className="h-1/3 flex border-t border-gray-700">
             <div className="w-1/2 border-r border-gray-700 overflow-hidden">
-              <StepSelector currentStep={snapshot.currentStep} completedSteps={snapshot.completedSteps} onStepChange={noop} />
+              <StepSelector currentStep={replayState.currentStep} completedSteps={replayState.completedSteps} onStepChange={noop} />
             </div>
             <div className="w-1/2 overflow-hidden">
-              <NineLineCard nineLine={snapshot.nineLine} />
+              <NineLineCard nineLine={replayState.nineLine} />
             </div>
           </div>
         </div>
