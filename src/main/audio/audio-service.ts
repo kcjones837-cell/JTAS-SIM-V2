@@ -30,7 +30,7 @@ export interface TTSProvider {
 }
 
 export interface VoiceProfile {
-  actor: 'pilot' | 'fdo' | 'gfc' | 'instructor';
+  actor: 'pilot' | 'fdo' | 'gfc';
   voiceId: string;            // Provider-specific voice identifier
   speed: number;              // 0.5-2.0, default 1.0
   pitch: number;              // 0.5-2.0, default 1.0

@@ -230,7 +230,7 @@ export interface Transmission {
   doctrineFlags?: DoctrineFlag[];
 }
 
-export type ActorRole = 'jtac' | 'pilot' | 'fdo' | 'gfc' | 'fac_a' | 'instructor';
+export type ActorRole = 'jtac' | 'pilot' | 'fdo' | 'gfc' | 'fac_a';
 
 export type RadioNet = 'tad' | 'fires' | 'ground_tac' | 'guard';
 

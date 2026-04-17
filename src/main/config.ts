@@ -88,8 +88,6 @@ export function loadConfig(): AppConfig {
           pilot: 'claude-sonnet-4-20250514',
           fdo: 'claude-sonnet-4-20250514',
           gfc: 'claude-haiku-4-5-20251001',
-          instructor: 'claude-haiku-4-5-20251001',
-          debriefer: 'claude-opus-4-6',
         },
       },
       local: {
@@ -107,7 +105,6 @@ export function loadConfig(): AppConfig {
           pilot: 'onyx',         // Deep, confident male voice
           fdo: 'echo',           // Calm, measured voice
           gfc: 'fable',          // Urgent, commanding voice
-          instructor: 'nova',    // Clear, instructional voice
         },
       },
     },

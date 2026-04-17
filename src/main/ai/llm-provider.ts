@@ -26,7 +26,7 @@ export interface LLMResponse {
 }
 
 export interface ActorProfile {
-  role: 'pilot' | 'fdo' | 'gfc' | 'instructor';
+  role: 'pilot' | 'fdo' | 'gfc';
   callsign: string;
   platform?: string;         // e.g., "FA-18E" for pilot
   personality: 'strict' | 'standard' | 'relaxed';
